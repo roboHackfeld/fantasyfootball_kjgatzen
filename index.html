@@ -371,10 +371,10 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
   <button class="secondary" type="button" id="openMatchups">Weekly Matchups <span aria-hidden="true">→</span></button>
  </div>
  <div class="grid stats">
-  <div class="card"><div class="stat-label">Regular-Season-Matchups</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note" id="gamesNote">Bekannte Spiele</div></div>
-  <div class="card"><div class="stat-label">Alle Punkte erzielt (Regular Season)</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note" id="pointsNote">Points For über alle Saisons</div></div>
-  <div class="card"><div class="stat-label">Siegreichstes Team</div><div class="stat-value" id="winsStat">—</div><div class="stat-note" id="winsNote">Meiste Siege insgesamt</div></div>
-  <div class="card"><div class="stat-label">Höchster Wochen-Score</div><div class="stat-value" id="highStat">—</div><div class="stat-note" id="highNote">Bisheriger Rekord</div></div>
+  <div class="card"><div class="stat-label" id="gamesLabel">Regular-Season-Matchups · All-Time</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note" id="gamesNote">Bekannte Spiele</div></div>
+  <div class="card"><div class="stat-label" id="pointsLabel">Alle Punkte erzielt (Regular Season) · All-Time</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note" id="pointsNote">Points For über alle Saisons</div></div>
+  <div class="card"><div class="stat-label" id="winsLabel">Siegreichstes Team · All-Time</div><div class="stat-value" id="winsStat">—</div><div class="stat-note" id="winsNote">Meiste Siege insgesamt</div></div>
+  <div class="card"><div class="stat-label" id="highLabel">Höchster Wochen-Score · All-Time</div><div class="stat-value" id="highStat">—</div><div class="stat-note" id="highNote">Bisheriger Rekord</div></div>
  </div>
  <div class="grid walls-grid">
   <div class="card"><h3 id="championsHeading">🏆 Championship Wall</h3><div id="champions" class="empty">Noch keine Daten. Importiere deine erste Sleeper-Saison.</div></div>
@@ -382,8 +382,8 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
   <div class="card"><h3><span id="powerHeading">All-Time Power Ranking</span> <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
  </div>
  <div class="grid two" style="margin-top:14px">
-  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
-  <div class="card"><h3>Legendäre Wochen</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
+  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle · All-Time</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
+  <div class="card"><h3 id="weeklyRecordsHeading">Legendäre Wochen · All-Time</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
  </div>
 </section>
 <section class="page" id="seasonDetails">
@@ -414,13 +414,13 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
   <div class="card"><h3>🔥🔥🔥</h3><div id="offenseRecords" class="empty">Importiere Daten, um Rekorde zu berechnen.</div></div>
   <div class="card"><h3>📉 Die dunkle Seite</h3><div id="darkRecords" class="empty">Noch keine Rekorde verfügbar.</div></div>
  </div>
- <div class="card" style="margin-top:14px"><h3>Team-Statistiken im Überblick <span class="pill">Regular Season</span></h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
+ <div class="card" style="margin-top:14px"><h3><span id="teamStatsHeading">Team-Statistiken im Überblick · All-Time</span> <span class="pill">Regular Season</span></h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
 </section>
 <section class="page" id="rivalries">
  <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2 id="rivalriesHeading">Nemesis (Sleeper) · All-Time</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div>
  <div class="controls season-picker"><label for="rivalrySeasonFilter">Saison auswählen</label><select id="rivalrySeasonFilter"><option value="all">Alle Sleeper-Saisons (All-Time)</option></select><span class="pill" id="rivalrySeasonCount">0 Duelle</span></div></div>
- <div class="card"><h3>Größte Rivalitäten</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
- <div class="card" style="margin-top:14px"><h3>Head-to-Head Matrix</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
+ <div class="card"><h3 id="rivalriesListHeading">Größte Rivalitäten · All-Time</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
+ <div class="card" style="margin-top:14px"><h3 id="matrixHeading">Head-to-Head Matrix · All-Time</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
 </section>
 <section class="page" id="seasons">
  <div class="section-head"><div><div class="eyebrow">The archives</div><h2 id="archiveHeading">Saison-Archiv · All-Time</h2><p>Jede Saison, jede Bilanz, jeder Champion.</p></div>
@@ -622,14 +622,14 @@ function validGame(g) {
 function allGames(identity=identityMap(),seasonList=activeseasons()) {
   return seasonList.flatMap(s => (s.games || []).filter(validGame).map(g=>({...g,year:s.year,homeId:identity.resolve(g.homeId),awayId:identity.resolve(g.awayId),homeScore:Number(g.homeScore),awayScore:Number(g.awayScore)})));
 }
-function aggregate() {
-  const identity=identityMap(), teams=Object.create(null), games=allGames(identity), verifiedRecordKeys=new Set();
+function aggregate(seasonList=activeseasons(),identity=identityMap()) {
+  const teams=Object.create(null), games=allGames(identity,seasonList), verifiedRecordKeys=new Set();
   const recordKey=(year,id)=>String(year)+':'+identity.resolve(id);
   const get=id=> {
     id=identity.resolve(id);
     return teams[id] || (teams[id]={id,name:id,owner:'',logo:'',w:0,l:0,t:0,pf:0,pa:0,gp:0,regGp:0,high:-Infinity,low:Infinity,seasonCount:new Set()});
   };
-  for (const s of activeseasons()) for(const t of s.teams || []) {
+  for (const s of seasonList) for(const t of s.teams || []) {
     const a=get(t.id);
     const p=s.provider==='nfl-archive' ? identity.profiles.get(a.id) : t;
     a.name=p?.name || t.name || a.name;
@@ -663,6 +663,21 @@ function aggregate() {
     }
   }
   return {teams:Object.values(teams).map(t=>({...t,winPct:t.gp?(t.w+.5*t.t)/t.gp:0})),games};
+}
+
+// Single-season records across the selected seasons: never use cumulative career PF/PA.
+function seasonPointRecords(seasonList,identity,excludedIds){
+  const candidates=seasonList.flatMap(season=>aggregate([season],identity).teams
+    .filter(t=>t.regGp>0&&!excludedIds.has(identity.resolve(t.id)))
+    .map(t=>({...t,year:season.year})));
+  const maxRecord=key=>{
+    const sorted=candidates.filter(t=>Number.isFinite(t[key]))
+      .sort((a,b)=>Math.round(b[key]*100)-Math.round(a[key]*100)||b.year-a.year||a.name.localeCompare(b.name));
+    if(!sorted.length)return null;
+    const value=sorted[0][key],cents=Math.round(value*100);
+    return {name:sorted.filter(t=>Math.round(t[key]*100)===cents).map(t=>t.name+' · '+t.year).join(' / '),value};
+  };
+  return {pf:maxRecord('pf'),pa:maxRecord('pa')};
 }
 
 const sortState = {
@@ -1255,7 +1270,12 @@ function syncSeasonFilters(){
   document.getElementById('recordsHeading').textContent='Die Rekorde · '+scope;
   document.getElementById('archiveHeading').textContent='Saison-Archiv · '+scope;
   document.getElementById('powerHeading').textContent=selectedYear==='all'?'All-Time Power Ranking':'Power Ranking · '+selectedYear;
-  document.getElementById('allTimeHeading').textContent=selectedYear==='all'?'Die ewige Tabelle':'Saisontabelle '+selectedYear;
+  document.getElementById('allTimeHeading').textContent=selectedYear==='all'?'Die ewige Tabelle · All-Time':'Saisontabelle '+selectedYear;
+  for(const [id,label] of Object.entries({
+    gamesLabel:'Regular-Season-Matchups',pointsLabel:'Alle Punkte erzielt (Regular Season)',
+    winsLabel:'Siegreichstes Team',highLabel:'Höchster Wochen-Score',
+    weeklyRecordsHeading:'Legendäre Wochen',teamStatsHeading:'Team-Statistiken im Überblick'
+  })) document.getElementById(id).textContent=label+' · '+scope;
   document.getElementById('pointsNote').textContent=selectedYear==='all'?'Points For über alle Saisons':'Points For · Saison '+selectedYear;
   const detail=document.getElementById('detailSeasonFilter');
   detail.innerHTML=all.filter(seasonHasDetails).map(s=>'<option value="'+esc(s.year)+'">Saison '+esc(s.year)+'</option>').join('');
@@ -1341,20 +1361,29 @@ if (logoEl) {
   const worstW = recordTeams.filter(t=>t.gp).sort((a, b) => a.w - b.w);
   const bestPct = recordTeams.filter(t => t.gp).sort((a, b) => b.winPct - a.winPct);
 
+  const allTime=selectedYear==='all';
+  const recordScope=allTime?'All-Time':'Saison '+selectedYear;
+  const regScope='Regular Season · '+recordScope;
+  const annual=allTime?seasonPointRecords(activeseasons(),identity,excludedFormerTeamIds):null;
+  const annualPF=annual?.pf?recordLine('Meiste Points For (Season)',annual.pf,fmtDec(annual.pf.value)):'';
+  const annualPA=annual?.pa?recordLine('Meiste Points Against (Season)',annual.pa,fmtDec(annual.pa.value)):'';
+
   document.getElementById('offenseRecords').innerHTML = bestPF.length && bestW.length
-    ? recordLine('Meiste points for (Regular Season)', bestPF.at(0), fmtDec(bestPF.at(0).pf)) +
-      recordLine('Höchste Win-Rate', topTied(bestPct, t => t.winPct.toFixed(4)), bestPct.length ? (bestPct.at(0).winPct * 100).toFixed(1) + '%' : '—') +
-      recordLine('Meiste Siege', topTied(bestW, t => t.w), bestW.at(0).w) +
-      recordLine('Meiste Punkte in einem Spiel', recordScores.at(0) ? { name: recordScores.at(0).name } : null, recordScores.at(0) ? fmtDec(recordScores.at(0).score) : '—')
+    ? recordLine('Meiste Points For ('+regScope+')', bestPF.at(0), fmtDec(bestPF.at(0).pf)) +
+      annualPF +
+      recordLine('Höchste Win-Rate ('+recordScope+')', topTied(bestPct, t => t.winPct.toFixed(4)), bestPct.length ? (bestPct.at(0).winPct * 100).toFixed(1) + '%' : '—') +
+      recordLine('Meiste Siege ('+recordScope+')', topTied(bestW, t => t.w), bestW.at(0).w) +
+      recordLine('Meiste Punkte in einem Spiel ('+recordScope+')', recordScores.at(0) ? { name: recordScores.at(0).name } : null, recordScores.at(0) ? fmtDec(recordScores.at(0).score) : '—')
     : '<div class="empty">Keine Daten</div>';
 
   document.getElementById('darkRecords').innerHTML = bestPA.length && worstW.length
-    ? recordLine('Meiste Points Against (Regular Season)', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
-      recordLine('Wenigste Siege', topTied(worstW, t => t.w), worstW.at(0).w) +
-      recordLine('Meiste Niederlagen', topTied([...bestW].sort((a,b)=>b.l-a.l),t=>t.l), Math.max(...bestW.map(t=>t.l))) +
-      recordLine('Wenigste points for (Regular Season)', bestPF.at(-1), fmtDec(bestPF.at(-1).pf)) +
-      recordLine('Niedrigster Score', recordScores.at(-1) ? { name: recordScores.at(-1).name } : null, recordScores.length ? fmtDec(recordScores.at(-1).score) : '—') +
-      recordLine('Schlechteste Win-Rate', bestPct.length ? topTied(Array.from(bestPct).reverse(), t => t.winPct.toFixed(4)) : null, bestPct.length ? (bestPct.at(-1).winPct * 100).toFixed(1) + '%' : '—')
+    ? recordLine('Meiste Points Against ('+regScope+')', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
+      annualPA +
+      recordLine('Wenigste Siege ('+recordScope+')', topTied(worstW, t => t.w), worstW.at(0).w) +
+      recordLine('Meiste Niederlagen ('+recordScope+')', topTied([...bestW].sort((a,b)=>b.l-a.l),t=>t.l), Math.max(...bestW.map(t=>t.l))) +
+      recordLine('Wenigste Points For ('+regScope+')', bestPF.at(-1), fmtDec(bestPF.at(-1).pf)) +
+      recordLine('Niedrigster Score ('+recordScope+')', recordScores.at(-1) ? { name: recordScores.at(-1).name } : null, recordScores.length ? fmtDec(recordScores.at(-1).score) : '—') +
+      recordLine('Schlechteste Win-Rate ('+recordScope+')', bestPct.length ? topTied(Array.from(bestPct).reverse(), t => t.winPct.toFixed(4)) : null, bestPct.length ? (bestPct.at(-1).winPct * 100).toFixed(1) + '%' : '—')
     : '<div class="empty">Keine Daten</div>';
 
 const statsSorted = sortTeams(teams, sortState.teamStats);
@@ -1400,7 +1429,10 @@ function renderRivalries() {
   const selector=document.getElementById('rivalrySeasonFilter');
   selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
   selector.value=rivalryYear;
-  document.getElementById('rivalriesHeading').textContent='Nemesis (Sleeper) · '+(rivalryYear==='all'?'All-Time':'Saison '+rivalryYear);
+  const rivalryScope=rivalryYear==='all'?'All-Time':'Saison '+rivalryYear;
+  document.getElementById('rivalriesHeading').textContent='Nemesis (Sleeper) · '+rivalryScope;
+  document.getElementById('rivalriesListHeading').textContent='Größte Rivalitäten · '+rivalryScope;
+  document.getElementById('matrixHeading').textContent='Head-to-Head Matrix · '+rivalryScope;
   const list=rivalryYear==='all'?available:available.filter(s=>String(s.year)===rivalryYear);
   const games=allGames(identity,list).filter(g=>String(g.homeId)!==String(g.awayId));
   const names=new Map();
