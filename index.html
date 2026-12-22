@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>League Legacy — Fantasy Football Hall of Fame</title>
 <style>
+
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--text); }
+
 :root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#26344e;--text:#eef3ff;--muted:#91a0ba;--gold:#e8bd68;--green:#70d6a2;--red:#f18a8a;--blue:#8eb8ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#24385d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:30px max(22px,calc((100% - 1220px)/2)) 22px;border-bottom:1px solid var(--line);background:#0b1020cc;backdrop-filter:blur(12px)}
@@ -55,21 +59,56 @@ footer{color:#7b8780}
 @media(prefers-color-scheme:dark){
  /* Die Seite bleibt absichtlich hell und neutral – unabhängig vom Systemdesign. */
 }
+.team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.team > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.25;
+}
+.champion {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+.trophy {
+  width: 54px;
+  height: 54px;
+  flex: none; /* Verhindert, dass der Pokal bei langen Namen gestaucht wird */
+}
+.champion > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="mark">🏈</div><div><div class="eyebrow">Fantasy Football • Since 2023 (nfl.com, bzw. jetzt ESPN, Historie fehlt noch)</div><h1 id="leagueTitle">LEAGUE LEGACY</h1><p class="sub">The KjG Atzen HAll of Fame</p></div></div>
+ <div class="brand"><div class="mark" id="leagueLogo" style="overflow:hidden">🏈</div><div><div class="eyebrow">Fantasy Football • Since 2023 (nfl.com, bzw. jetzt ESPN, Historie fehlt noch)</div><h1 id="leagueTitle">LEAGUE LEGACY</h1><p class="sub">The KjG Atzen HAll of Fame</p></div></div>
  <nav>
   <button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="records">Rekorde</button><button class="tab" data-page="rivalries">Erzfeinde</button><button class="tab" data-page="seasons">Saisons</button><button class="tab" data-page="import">Daten importieren</button>
  </nav>
 </header>
 <main>
 <section class="page active" id="overview">
- <div class="section-head"><div><div class="eyebrow">The legacy</div><h2>Hall of Fame</h2><p>League History</p></div><span class="pill" id="seasonCount">0 Saisons geladen</span></div>
+ <div class="section-head"><div><div class="eyebrow">The legacy</div><h2>Hall of Fame</h2><p>League History</p></div><div class="controls">
+  <select id="seasonFilter" aria-label="Saison auswählen">
+    <option value="all">Alle Saisons (All-Time)</option>
+  </select>
+  <span class="pill" id="seasonCount">0 Saisons geladen</span>
+</div></div>
  <div class="grid stats">
   <div class="card"><div class="stat-label">Gespielte Matchups</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note">Regular Season + Playoffs</div></div>
-  <div class="card"><div class="stat-label">Alle Punkte erzielt</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note">Punkte For über alle Saisons</div></div>
+  <div class="card"><div class="stat-label">Alle Punkte erzielt (regular season)</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note">Punkte For über alle Saisons</div></div>
   <div class="card"><div class="stat-label">Siegreichstes Team</div><div class="stat-value" id="winsStat">—</div><div class="stat-note" id="winsNote">Meiste Siege insgesamt</div></div>
   <div class="card"><div class="stat-label">Höchster Wochen-Score</div><div class="stat-value" id="highStat">—</div><div class="stat-note" id="highNote">Bisheriger Rekord</div></div>
  </div>
@@ -114,102 +153,511 @@ footer{color:#7b8780}
  </div>
  <div class="grid two" style="margin-top:14px">
   <div class="card"><h3>📁 Backup & Restore</h3><p class="muted" style="font-size:13px">Speichere alle importierten Daten als JSON oder lade ein bestehendes Backup wieder hoch.</p><div class="controls"><button class="secondary" id="exportBtn">JSON exportieren</button><label class="secondary" style="cursor:pointer">JSON importieren<input id="backupFile" type="file" accept=".json,application/json" hidden></label></div></div>
-  <div class="card"><h3>🔌 ESPN-Integration (später)</h3><p class="muted" style="font-size:13px">Die Datenstruktur ist bereits so aufgebaut, dass weitere Provider ergänzt werden können. Für ESPN werden je nach Liga-Einstellung League ID, Saison und ggf. ein ESPN-S2/SWID-Cookie benötigt.</p><span class="pill">Provider-ready</span></div>
+  <div class="card"><h3>🔌 ESPN-Integration (später)</h3><p class="muted" style="font-size:13px">kommt noch</p><span class="pill">Provider-ready</span></div>
  </div>
  <div class="card" style="margin-top:14px"><h3>Was wird erfasst?</h3><div class="grid three"><div><strong>Team & Owner</strong><p class="muted">Teamnamen, Manager und Logos (sofern verfügbar).</p></div><div><strong>Matchups</strong><p class="muted">Siege, Niederlagen, PF, PA und direkte Duelle.</p></div><div><strong>Historie</strong><p class="muted">Saisonwerte, Wochenrekorde und Championship-Historie.</p></div></div></div>
 </section>
 </main>
 <footer>LEAGUE LEGACY · Daten werden lokal in diesem Browser gespeichert. Sleeper-Daten werden live über die öffentliche API abgerufen. Prüfe bei Bedarf die Liga- und Saisonzuordnung.</footer>
 <script>
-const DB_KEY='leagueLegacySleeper_v1';
-let seasons=loadDB();
-let busy=false;
-function loadDB(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'[]')}catch{return[]}}
-function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(seasons))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function n(v){return Number.isFinite(Number(v))?Number(v):0}
-function fmt(v){return n(v).toLocaleString('de-DE',{maximumFractionDigits:2})}
-function teamLogo(t){return t.logo?`<img class="logo" src="${esc(t.logo)}" onerror="this.outerHTML='<span class=logo>${esc((t.name||'?').slice(0,2).toUpperCase())}</span>'">`:`<span class="logo">${esc((t.name||'?').slice(0,2).toUpperCase())}</span>`}
-function allGames(){return seasons.flatMap(s=>s.games.filter(g=>Number.isFinite(Number(g.homeScore))&&Number.isFinite(Number(g.awayScore))&&Number(g.homeScore)>0&&Number(g.awayScore)>0).map(g=>({...g,year:s.year})))}
-function aggregate(){
- const teams={}; const games=allGames();
- const get=id=>teams[id]||(teams[id]={id,name:id,owner:'',logo:'',w:0,l:0,t:0,pf:0,pa:0,gp:0,high:-Infinity,low:Infinity,seasonCount:new Set()});
- seasons.forEach(s=>s.teams.forEach(t=>{let a=get(t.id);a.name=t.name||a.name;a.owner=t.owner||a.owner;a.logo=t.logo||a.logo}));
- games.forEach(g=>{let a=get(g.homeId),b=get(g.awayId);a.gp++;b.gp++;a.pf+=g.homeScore;a.pa+=g.awayScore;b.pf+=g.awayScore;b.pa+=g.homeScore;a.high=Math.max(a.high,g.homeScore);a.low=Math.min(a.low,g.homeScore);b.high=Math.max(b.high,g.awayScore);b.low=Math.min(b.low,g.awayScore);a.seasonCount.add(g.year);b.seasonCount.add(g.year);if(g.homeScore>g.awayScore){a.w++;b.l++}else if(g.awayScore>g.homeScore){b.w++;a.l++}else{a.t++;b.t++}});
- return {teams:Object.values(teams).map(t=>({...t,winPct:t.gp?(t.w+.5*t.t)/t.gp:0})),games};
+const DB_KEY = 'leagueLegacySleeper_v1';
+let seasons = loadDB();
+let busy = false;
+let selectedYear = 'all';
+
+function activeseasons() {
+  return selectedYear === 'all' ? seasons : seasons.filter(s => String(s.year) === String(selectedYear));
 }
-function table(headers,rows){return `<div style="overflow-x:auto"><table><thead><tr>${headers.map((h,i)=>`<th class="${i?'num':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`}
-function teamCell(t){return `<span class="team">${teamLogo(t)}<span>${esc(t.name)}${t.owner?`<small class="muted" style="display:block;font-weight:400">${esc(t.owner)}</small>`:''}</span></span>`}
-function render(){
- const {teams,games}=aggregate();const sorted=[...teams].sort((a,b)=>b.w-a.w||b.winPct-a.winPct||b.pf-a.pf);
- document.getElementById('seasonCount').textContent=`${seasons.length} ${seasons.length===1?'Saison':'Saisons'} geladen`;
- document.getElementById('gamesStat').textContent=fmt(games.length);
- document.getElementById('pointsStat').textContent=fmt(teams.reduce((x,t)=>x+t.pf,0));
- document.getElementById('winsStat').textContent=sorted[0]?`${sorted[0].w}`:'—';
- document.getElementById('winsNote').textContent=sorted[0]?sorted[0].name:'Meiste Siege insgesamt';
- const topGame=[...games].sort((a,b)=>Math.max(b.homeScore,b.awayScore)-Math.max(a.homeScore,a.awayScore))[0];
- document.getElementById('highStat').textContent=topGame?fmt(Math.max(topGame.homeScore,topGame.awayScore)):'—';
- document.getElementById('highNote').textContent=topGame?`${topGame.year} · ${topGame.homeScore>topGame.awayScore?topGame.homeName:topGame.awayName}`:'Bisheriger Rekord';
- const champions=seasons.filter(s=>s.champion).sort((a,b)=>b.year-a.year);
- document.getElementById('champions').innerHTML=champions.length?champions.map(s=>`<div class="champion" style="margin:9px 0"><div class="trophy">🏆</div><div><strong>${esc(s.champion.name)}</strong><small>${s.year} Champion ${s.champion.owner?'· '+esc(s.champion.owner):''}</small></div></div>`).join(''):'<div class="empty">kommt noch.</div>';
- document.getElementById('power').innerHTML=sorted.length?sorted.slice(0,5).map((t,i)=>`<div class="rankrow"><span class="rank">0${i+1}</span><div>${teamCell(t)}<div class="bar"><span style="width:${Math.max(3,t.winPct*100)}%"></span></div></div><strong>${(t.winPct*100).toFixed(1)}%</strong></div>`).join(''):'<div class="empty">Wird nach dem Import berechnet.</div>';
- document.getElementById('allTime').innerHTML=sorted.length?table(['Team','W-L-T','Win %','PF','PA'],sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td><td class="num">${fmt(t.pf)}</td><td class="num">${fmt(t.pa)}</td></tr>`).join('')):'<div class="empty">Noch keine Teams vorhanden.</div>';
- const scores=games.flatMap(g=>[{score:g.homeScore,name:g.homeName,opp:g.awayName,year:g.year},{score:g.awayScore,name:g.awayName,opp:g.homeName,year:g.year}]).sort((a,b)=>b.score-a.score);
- document.getElementById('weeklyRecords').innerHTML=scores.length?`<div class="rankrow"><span class="rank gold">#1</span><div><strong>${esc(scores[0].name)}</strong><div class="record">${scores[0].year} · gegen ${esc(scores[0].opp)}</div></div><strong class="gold">${fmt(scores[0].score)}</strong></div><div class="rankrow"><span class="rank">#2</span><div><strong>${esc(scores[1]?.name||'—')}</strong><div class="record">${scores[1]?.year||''} · gegen ${esc(scores[1]?.opp||'')}</div></div><strong>${scores[1]?fmt(scores[1].score):'—'}</strong></div><div class="rankrow"><span class="rank">Low</span><div><strong>${esc(scores.at(-1).name)}</strong><div class="record">${scores.at(-1).year} · gegen ${esc(scores.at(-1).opp)}</div></div><strong>${fmt(scores.at(-1).score)}</strong></div>`:'<div class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div>';
- const bestPF=[...teams].sort((a,b)=>b.pf-a.pf),bestPA=[...teams].sort((a,b)=>b.pa-a.pa),bestW=[...teams].sort((a,b)=>b.w-a.w),worstW=[...teams].sort((a,b)=>a.w-b.w),bestPct=[...teams].filter(t=>t.gp).sort((a,b)=>b.winPct-a.winPct);
- document.getElementById('offenseRecords').innerHTML=bestPF.length?recordLine('Meiste Punkte For (inkl. PO)',bestPF[0],fmt(bestPF[0].pf))+recordLine('Höchste Win-Rate',bestPct[0],(bestPct[0].winPct*100).toFixed(1)+'%')+recordLine('Meiste Siege',bestW[0],bestW[0].w)+recordLine('Meiste Punkte in einem Spiel',scores[0]?{name:scores[0].name}:null,scores[0]?fmt(scores[0].score):'—'):'<div class="empty">Keine Daten</div>';
- document.getElementById('darkRecords').innerHTML=bestPA.length?recordLine('Meiste Punkte Against (inkl. PO)',bestPA[0],fmt(bestPA[0].pa))+recordLine('Wenigste Siege',worstW[0],worstW[0].w)+recordLine('Niedrigster Score',scores.at(-1)?{name:scores.at(-1).name}:null,scores.length?fmt(scores.at(-1).score):'—')+recordLine('Schlechteste Win-Rate',bestPct.at(-1),bestPct.length?(bestPct.at(-1).winPct*100).toFixed(1)+'%':'—'):'<div class="empty">Keine Daten</div>';
- document.getElementById('teamStats').innerHTML=sorted.length?table(['Team','Spiele','Siege','Niederlagen','PF','PA','Ø PF'],sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${fmt(t.pf)}</td><td class="num">${fmt(t.pa)}</td><td class="num">${fmt(t.gp?t.pf/t.gp:0)}</td></tr>`).join('')):'<div class="empty">Noch keine Daten vorhanden.</div>';
- renderRivalries(teams,games);renderSeasons();renderChips();
-}
-function recordLine(label,t,value){return `<div class="rankrow"><div style="grid-column:1/3"><div class="record">${label}</div><strong>${t?esc(t.name):'—'}</strong></div><strong>${value}</strong></div>`}
-function renderRivalries(teams,games){
- const h={};games.forEach(g=>{
-  const ids=[String(g.homeId),String(g.awayId)].sort(),k=ids.join('|');
-  const x=h[k]||(h[k]={a:ids[0],b:ids[1],aw:0,bw:0,t:0,g:0});
-  x.g++;
-  const scoreA=String(g.homeId)===x.a?Number(g.homeScore):Number(g.awayScore);
-  const scoreB=String(g.homeId)===x.a?Number(g.awayScore):Number(g.homeScore);
-  if(scoreA>scoreB)x.aw++;else if(scoreB>scoreA)x.bw++;else x.t++;
- });
- const lookup=Object.fromEntries(teams.map(t=>[String(t.id),t]));const rival=Object.values(h).map(x=>({...x,ta:lookup[x.a]||{name:x.a},tb:lookup[x.b]||{name:x.b},diff:Math.abs(x.aw-x.bw)})).sort((a,b)=>b.diff-a.diff||b.g-a.g);
- document.getElementById('rivalriesList').innerHTML=rival.length?table(['Rivalität','Bilanz','Spiele','Dominanz'],rival.slice(0,20).map(x=>`<tr><td><strong>${esc(x.ta.name)}</strong><span class="muted"> vs. </span><strong>${esc(x.tb.name)}</strong></td><td class="num">${x.aw}-${x.bw}${x.t?'-'+x.t:''}</td><td class="num">${x.g}</td><td class="num">${x.diff?x.diff+' Siege':'Gleichstand'}</td></tr>`).join('')):'<div class="empty">Noch keine Matchups importiert.</div>';
- const ids=teams.slice(0,12);document.getElementById('matrix').innerHTML=ids.length?`<div style="overflow:auto"><table><thead><tr><th>Team</th>${ids.map(t=>`<th class="num">${esc(t.name.slice(0,9))}</th>`).join('')}</tr></thead><tbody>${ids.map(a=>`<tr><td>${esc(a.name)}</td>${ids.map(b=>{if(a.id===b.id)return '<td class="num muted">—</td>';let x=h[[a.id,b.id].sort().join('|')];if(!x)return '<td class="num muted">·</td>';let wins=a.id===x.a?x.aw:x.bw,loss=a.id===x.a?x.bw:x.aw;return `<td class="num">${wins}-${loss}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div>';
-}
-function renderSeasons(){let el=document.getElementById('seasonArchive');el.innerHTML=seasons.length?table(['Jahr','Liga','Teams','Matchups','Champion','Aktion'],[...seasons].sort((a,b)=>b.year-a.year).map(s=>`<tr><td><strong>${s.year}</strong></td><td class="muted">${esc(s.leagueName||s.leagueId)}</td><td class="num">${s.teams.length}</td><td class="num">${s.games.length}</td><td>${s.champion?esc(s.champion.name):'<span class="muted">Nicht ermittelt</span>'}</td><td class="num"><button class="secondary" onclick="removeSeason(${s.year})">Entfernen</button></td></tr>`).join('')):'<div class="empty">Noch keine Saisons importiert.</div>'}
-function renderChips(){document.getElementById('seasonChips').innerHTML=seasons.map(s=>`<span class="season-chip">${s.year} · ${s.teams.length} Teams <button onclick="removeSeason(${s.year})" title="Entfernen">×</button></span>`).join('')}
-function removeSeason(year){if(!confirm(`Saison ${year} wirklich entfernen?`))return;seasons=seasons.filter(s=>s.year!==year);saveDB();render()}
-async function sleeper(path){const r=await fetch('https://api.sleeper.app/v1'+path);if(!r.ok)throw new Error(`Sleeper API Fehler (${r.status})`);return r.json()}
-async function importSeason(){
- if(busy)return;const year=Number(document.getElementById('year').value),id=document.getElementById('leagueId').value.trim(),status=document.getElementById('importStatus'),btn=document.getElementById('addSeason');
- if(!year||!id){status.textContent='Bitte Saisonjahr und League ID eingeben.';return}
- busy=true;btn.disabled=true;btn.textContent='Import läuft…';status.textContent='Lade Liga, Manager, Rosters und Matchups von Sleeper…';
- try{
-  const imported=[]; let cursor=String(id); const seen=new Set();
-  while(cursor && !seen.has(cursor) && imported.length<20){
-   seen.add(cursor); status.textContent=`Suche Saisonhistorie… ${imported.length+1}. Liga wird geprüft`;
-   const league=await sleeper(`/league/${encodeURIComponent(cursor)}`);
-   if(!league||!league.league_id)throw new Error('League ID nicht gefunden. Bitte prüfen.');
-   const seasonYear=Number(league.season)||year;
-   const [users,rosters]=await Promise.all([sleeper(`/league/${cursor}/users`),sleeper(`/league/${cursor}/rosters`)]);
-   const userMap=Object.fromEntries(users.map(u=>[u.user_id,u]));
-   const teams=rosters.map(r=>{const u=userMap[r.owner_id]||{};const meta=u.metadata||{},rm=r.metadata||{};const avatar=meta.avatar||u.avatar;return{id:String(r.roster_id),name:meta.team_name||u.display_name||`Team ${r.roster_id}`,owner:u.display_name||u.username||'',logo:avatar?`https://sleepercdn.com/avatars/${avatar}`:'',ownerId:r.owner_id}});
-   const weeks=await Promise.all(Array.from({length:18},(_,i)=>sleeper(`/league/${cursor}/matchups/${i+1}`).then(x=>({week:i+1,data:x})).catch(()=>({week:i+1,data:[]}))));
-   const games=[];weeks.forEach(({week,data})=>{const groups={};data.forEach(m=>{if(m.matchup_id==null)return;(groups[m.matchup_id]||(groups[m.matchup_id]=[])).push(m)});Object.values(groups).forEach(pair=>{if(pair.length<2)return;const a=pair[0],b=pair[1];const ta=teams.find(t=>t.id===String(a.roster_id)),tb=teams.find(t=>t.id===String(b.roster_id));if(!ta||!tb)return;const pa=Number(a.points),pb=Number(b.points);if(a.points==null||b.points==null||!Number.isFinite(pa)||!Number.isFinite(pb)||pa<=0||pb<=0)return;games.push({week,homeId:ta.id,awayId:tb.id,homeName:ta.name,awayName:tb.name,homeScore:pa,awayScore:pb,homeRoster:a.roster_id,awayRoster:b.roster_id})})});
-   imported.push({year:seasonYear,leagueId:cursor,leagueName:league.name||`Sleeper ${seasonYear}`,teams,games,champion:null,provider:'sleeper'});
-   cursor=league.previous_league_id||null;
+
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(DB_KEY);
+    return raw ? JSON.parse(raw) : new Array();
+  } catch {
+    return new Array();
   }
-  let added=0; imported.forEach(season=>{const oldIndex=seasons.findIndex(s=>s.year===season.year);if(oldIndex>=0)seasons.splice(oldIndex,1);seasons.push(season);added++});
-  seasons.sort((a,b)=>a.year-b.year);saveDB();render();
-  status.textContent=`Historie importiert: ${added} Saisons, ${imported.reduce((x,s)=>x+s.teams.length,0)} Team-Einträge und ${imported.reduce((x,s)=>x+s.games.length,0)} Matchups. Team-Avatare wurden übernommen, sofern Sleeper sie bereitstellt.`;
- }catch(e){status.textContent=`Import fehlgeschlagen: ${e.message}. Prüfe die League ID und ob die Liga öffentlich erreichbar ist.`}
- finally{busy=false;btn.disabled=false;btn.textContent='Saison importieren'}
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page))}));
-document.getElementById('addSeason').addEventListener('click',importSeason);
-document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(seasons,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='league-legacy-backup.json';a.click();URL.revokeObjectURL(a.href)});
-document.getElementById('backupFile').addEventListener('change',async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw new Error('Ungültiges Backup');seasons=data;saveDB();render();document.getElementById('importStatus').textContent='Backup erfolgreich geladen.'}catch(err){alert('Backup konnte nicht geladen werden: '+err.message)}e.target.value=''});
+
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify(seasons));
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '\u0026amp;',
+    '<': '\u0026lt;',
+    '>': '\u0026gt;',
+    '"': '\u0026quot;',
+    "'": '\u0026#39;'
+  }[c]));
+}
+
+
+function n(v) {
+  return Number.isFinite(Number(v)) ? Number(v) : 0;
+}
+
+function fmt(v) {
+  return n(v).toLocaleString('de-DE', { maximumFractionDigits: 2 });
+}
+
+function fmtDec(v) {
+  return n(v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function teamLogo(t) {
+  return t.logo
+    ? `<img class="logo" src="${esc(t.logo)}" onerror="this.outerHTML='<span class=logo>${esc((t.name || '?').slice(0, 2).toUpperCase())}</span>'">`
+    : `<span class="logo">${esc((t.name || '?').slice(0, 2).toUpperCase())}</span>`;
+}
+
+function allGames() {
+  return activeseasons().flatMap(s =>
+    (s.games || new Array())
+      .filter(g => Number.isFinite(Number(g.homeScore)) && Number.isFinite(Number(g.awayScore)) && Number(g.homeScore) > 0 && Number(g.awayScore) > 0)
+      .map(g => ({ ...g, year: s.year }))
+  );
+}
+
+function aggregate() {
+  const teams = {};
+  const games = allGames();
+  const get = id => teams[id] || (teams[id] = { id, name: id, owner: '', logo: '', w: 0, l: 0, t: 0, pf: 0, pa: 0, gp: 0, regGp: 0, high: -Infinity, low: Infinity, seasonCount: new Set() });
+
+  activeseasons().forEach(s => (s.teams || new Array()).forEach(t => {
+    let a = get(t.id);
+    a.name = t.name || a.name;
+    a.owner = t.owner || a.owner;
+    a.logo = t.logo || a.logo;
+  }));
+
+  games.forEach(g => {
+    let a = get(g.homeId), b = get(g.awayId);
+    a.gp++; b.gp++;
+    a.high = Math.max(a.high, g.homeScore); a.low = Math.min(a.low, g.homeScore);
+    b.high = Math.max(b.high, g.awayScore); b.low = Math.min(b.low, g.awayScore);
+    a.seasonCount.add(g.year); b.seasonCount.add(g.year);
+    if (g.homeScore > g.awayScore) { a.w++; b.l++; }
+    else if (g.awayScore > g.homeScore) { b.w++; a.l++; }
+    else { a.t++; b.t++; }
+
+    if (!g.isPlayoff) {
+      a.regGp++; b.regGp++;
+      a.pf += g.homeScore; a.pa += g.awayScore;
+      b.pf += g.awayScore; b.pa += g.homeScore;
+    }
+  });
+
+  return {
+    teams: Object.values(teams).map(t => ({ ...t, winPct: t.gp ? (t.w + 0.5 * t.t) / t.gp : 0 })),
+    games
+  };
+}
+
+const sortState = {
+  allTime: { key: 'w', dir: -1 },
+  teamStats: { key: 'w', dir: -1 }
+};
+
+function sortTeams(list, state) {
+  return Array.from(list).sort((a, b) => {
+    const valA = state.key === 'avgPf' ? (a.regGp ? a.pf / a.regGp : 0) : a[state.key];
+    const valB = state.key === 'avgPf' ? (b.regGp ? b.pf / b.regGp : 0) : b[state.key];
+    if (typeof valA === 'string') return valA.localeCompare(valB) * state.dir;
+    return ((valA - valB) * state.dir) || (b.w - a.w) || (b.pf - a.pf);
+  });
+}
+
+function setSort(tableId, key) {
+  const s = sortState[tableId];
+  if (s.key === key) {
+    s.dir *= -1;
+  } else {
+    s.key = key;
+    s.dir = key === 'name' ? 1 : -1;
+  }
+  render();
+}
+
+function table(headers, rows, tableId = null) {
+  const s = tableId ? sortState[tableId] : null;
+  return `<div style="overflow-x:auto"><table><thead><tr>${headers.map((h, i) => {
+    const label = typeof h === 'string' ? h : h.label;
+    const key = typeof h === 'object' ? h.key : null;
+    const isNum = typeof h === 'object' && h.align ? h.align === 'num' : i > 0;
+    const active = s && s.key === key;
+    const arrow = active ? (s.dir === -1 ? ' ▼' : ' ▲') : '';
+    const click = (tableId && key) ? ` onclick="setSort('${tableId}', '${key}')"` : '';
+    const cls = `${isNum ? 'num' : ''} ${key ? 'sortable' : ''}`.trim();
+    return `<th class="${cls}"${click}>${label}${arrow}</th>`;
+  }).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function teamCell(t) {
+  return `<span class="team">${teamLogo(t)}<span>${esc(t.name)}${t.owner ? `<small class="muted" style="display:block;font-weight:400">${esc(t.owner)}</small>` : ''}</span></span>`;
+}
+
+function render() {
+  const sel = document.getElementById('seasonFilter');
+  if (sel) {
+    const years = Array.from(seasons).sort((a, b) => b.year - a.year).map(s => String(s.year));
+    if (selectedYear !== 'all' && !years.includes(selectedYear)) selectedYear = 'all';
+    sel.innerHTML = `<option value="all">Alle Saisons (All-Time)</option>` + years.map(y => `<option value="${y}">Saison ${y}</option>`).join('');
+    sel.value = selectedYear;
+  }
+
+  const { teams, games } = aggregate();
+  const sorted = Array.from(teams).sort((a, b) => b.w - a.w || b.winPct - a.winPct || b.pf - a.pf);
+
+  document.getElementById('seasonCount').textContent = `${seasons.length} ${seasons.length === 1 ? 'Saison' : 'Saisons'} geladen`;
+const latestSeason = Array.from(seasons).sort((a, b) => b.year - a.year).find(s => s.avatar);
+const logoEl = document.getElementById('leagueLogo');
+if (logoEl) {
+  logoEl.innerHTML = latestSeason
+    ? `<img src="https://sleepercdn.com{esc(latestSeason.avatar)}" alt="Liga Logo" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.parentElement.textContent='🏈'">`
+    : '🏈';
+
+}
+  document.getElementById('gamesStat').textContent = fmt(games.length);
+  document.getElementById('pointsStat').textContent = fmtDec(teams.reduce((x, t) => x + t.pf, 0));
+  document.getElementById('winsStat').textContent = sorted.at(0) ? `${sorted.at(0).w}` : '—';
+  document.getElementById('winsNote').textContent = sorted.at(0) ? topTied(sorted, t => t.w).name : 'Meiste Siege insgesamt';
+
+  const topGame = Array.from(games).sort((a, b) => Math.max(b.homeScore, b.awayScore) - Math.max(a.homeScore, a.awayScore)).at(0);
+  document.getElementById('highStat').textContent = topGame ? fmtDec(Math.max(topGame.homeScore, topGame.awayScore)) : '—';
+  document.getElementById('highNote').textContent = topGame ? `${topGame.year} · ${topGame.homeScore > topGame.awayScore ? topGame.homeName : topGame.awayName}` : 'Bisheriger Rekord';
+
+  const champions = activeseasons().filter(s => s.champion).sort((a, b) => b.year - a.year);
+  document.getElementById('champions').innerHTML = champions.length
+    ? champions.map(s => `<div class="champion" style="margin:9px 0"><div class="trophy">🏆</div><div><strong>${esc(s.champion.name)}</strong><small>${s.year} Champion ${s.champion.owner ? '· ' + esc(s.champion.owner) : ''}</small></div></div>`).join('')
+    : '<div class="empty">Noch kein Champion ermittelt.</div>';
+
+  document.getElementById('power').innerHTML = sorted.length
+    ? sorted.slice(0, 5).map((t, i) => `<div class="rankrow"><span class="rank">0${i + 1}</span><div>${teamCell(t)}<div class="bar"><span style="width:${Math.max(3, t.winPct * 100)}%"></span></div></div><strong>${(t.winPct * 100).toFixed(1)}%</strong></div>`).join('')
+    : '<div class="empty">Wird nach dem Import berechnet.</div>';
+
+const allTimeSorted = sortTeams(teams, sortState.allTime);
+document.getElementById('allTime').innerHTML = allTimeSorted.length
+  ? table(
+      [
+        { label: 'Team', key: 'name' },
+        { label: 'W-L-T', key: 'w' },
+        { label: 'Win %', key: 'winPct' },
+        { label: 'PF', key: 'pf' },
+        { label: 'PA', key: 'pa' }
+      ],
+      allTimeSorted.map(t => `<tr><td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct * 100).toFixed(1)}%</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td></tr>`).join(''),
+      'allTime'
+    )
+  : '<div class="empty">Noch keine Teams vorhanden.</div>';
+
+
+      const scores = games
+      .flatMap(g => [
+        { score: g.homeScore, name: g.homeName, opp: g.awayName, year: g.year, week: g.week },
+        { score: g.awayScore, name: g.awayName, opp: g.homeName, year: g.year, week: g.week }
+      ])
+      .sort((a, b) => b.score - a.score);
+
+    const topWeeks = scores.slice(0, 5);
+    const lowWeeks = scores.length > 5 ? scores.slice(-3).reverse() : [];
+
+    document.getElementById('weeklyRecords').innerHTML = scores.length
+      ? topWeeks.map((w, i) => `
+          <div class="rankrow">
+            <span class="rank ${i === 0 ? 'gold' : ''}">#${i + 1}</span>
+            <div><strong>${esc(w.name)}</strong><div class="record">${w.year} (Woche ${w.week}) · gegen ${esc(w.opp)}</div></div>
+            <strong class="${i === 0 ? 'gold' : ''}">${fmtDec(w.score)}</strong>
+          </div>`).join('') +
+        lowWeeks.map((w, i) => `
+          <div class="rankrow">
+            <span class="rank" style="color:var(--red)">Low ${i + 1}</span>
+            <div><strong>${esc(w.name)}</strong><div class="record">${w.year} (Woche ${w.week}) · gegen ${esc(w.opp)}</div></div>
+            <strong style="color:var(--red)">${fmtDec(w.score)}</strong>
+          </div>`).join('')
+      : '<div class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div>';
+
+  const bestPF = Array.from(teams).sort((a, b) => b.pf - a.pf);
+  const bestPA = Array.from(teams).sort((a, b) => b.pa - a.pa);
+  const bestW = Array.from(teams).sort((a, b) => b.w - a.w);
+  const worstW = Array.from(teams).sort((a, b) => a.w - b.w);
+  const bestPct = Array.from(teams).filter(t => t.gp).sort((a, b) => b.winPct - a.winPct);
+
+  document.getElementById('offenseRecords').innerHTML = bestPF.length
+    ? recordLine('Meiste Punkte For (Regular Season)', bestPF.at(0), fmtDec(bestPF.at(0).pf)) +
+      recordLine('Höchste Win-Rate', topTied(bestPct, t => t.winPct.toFixed(4)), (bestPct.at(0).winPct * 100).toFixed(1) + '%') +
+      recordLine('Meiste Siege', topTied(bestW, t => t.w), bestW.at(0).w) +
+      recordLine('Meiste Punkte in einem Spiel', scores.at(0) ? { name: scores.at(0).name } : null, scores.at(0) ? fmtDec(scores.at(0).score) : '—')
+    : '<div class="empty">Keine Daten</div>';
+
+  document.getElementById('darkRecords').innerHTML = bestPA.length
+    ? recordLine('Meiste Punkte Against (Regular Season)', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
+      recordLine('Wenigste Siege', topTied(worstW, t => t.w), worstW.at(0).w) +
+      recordLine('Niedrigster Score', scores.at(-1) ? { name: scores.at(-1).name } : null, scores.length ? fmtDec(scores.at(-1).score) : '—') +
+      recordLine('Schlechteste Win-Rate', bestPct.length ? topTied(Array.from(bestPct).reverse(), t => t.winPct.toFixed(4)) : null, bestPct.length ? (bestPct.at(-1).winPct * 100).toFixed(1) + '%' : '—')
+    : '<div class="empty">Keine Daten</div>';
+
+const statsSorted = sortTeams(teams, sortState.teamStats);
+document.getElementById('teamStats').innerHTML = statsSorted.length
+  ? table(
+      [
+        { label: 'Team', key: 'name' },
+        { label: 'Spiele', key: 'gp' },
+        { label: 'Siege', key: 'w' },
+        { label: 'Niederlagen', key: 'l' },
+        { label: 'PF', key: 'pf' },
+        { label: 'PA', key: 'pa' },
+        { label: 'Ø PF', key: 'avgPf' }
+      ],
+      statsSorted.map(t => `<tr><td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${fmtDec(t.regGp ? t.pf / t.regGp : 0)}</td></tr>`).join(''),
+      'teamStats'
+    )
+  : '<div class="empty">Noch keine Daten vorhanden.</div>';
+
+  renderRivalries(teams, games);
+  renderSeasons();
+  renderChips();
+}
+
+function topTied(list, getVal) {
+  if (!list.length) return null;
+  const best = getVal(list.at(0));
+  const tied = list.filter(t => getVal(t) === best);
+  return { name: tied.map(t => t.name).join(' / ') };
+}
+
+function recordLine(label, t, value) {
+  return `<div class="rankrow"><div style="grid-column:1/3"><div class="record">${label}</div><strong>${t ? esc(t.name) : '—'}</strong></div><strong>${value}</strong></div>`;
+}
+
+function renderRivalries(teams, games) {
+  const h = {};
+  games.forEach(g => {
+    const ids = [String(g.homeId), String(g.awayId)].sort();
+    const k = ids.join('|');
+    const x = h[k] || (h[k] = { a: ids.at(0), b: ids.at(1), aw: 0, bw: 0, t: 0, g: 0 });
+    x.g++;
+    const scoreA = String(g.homeId) === x.a ? Number(g.homeScore) : Number(g.awayScore);
+    const scoreB = String(g.homeId) === x.a ? Number(g.awayScore) : Number(g.homeScore);
+    if (scoreA > scoreB) x.aw++;
+    else if (scoreB > scoreA) x.bw++;
+    else x.t++;
+  });
+
+  const lookup = Object.fromEntries(teams.map(t => [String(t.id), t]));
+  const rival = Object.values(h)
+    .map(x => ({ ...x, ta: lookup[x.a] || { name: x.a }, tb: lookup[x.b] || { name: x.b }, diff: Math.abs(x.aw - x.bw) }))
+    .sort((a, b) => b.diff - a.diff || b.g - a.g);
+
+  document.getElementById('rivalriesList').innerHTML = rival.length
+    ? table(['Rivalität', 'Bilanz', 'Spiele', 'Dominanz'], rival.slice(0, 20).map(x => `<tr><td><strong>${esc(x.ta.name)}</strong><span class="muted"> vs. </span><strong>${esc(x.tb.name)}</strong></td><td class="num">${x.aw}-${x.bw}${x.t ? '-' + x.t : ''}</td><td class="num">${x.g}</td><td class="num">${x.diff ? x.diff + ' Siege' : 'Gleichstand'}</td></tr>`).join(''))
+    : '<div class="empty">Noch keine Matchups importiert.</div>';
+
+  const ids = teams.slice(0, 12);
+  document.getElementById('matrix').innerHTML = ids.length
+    ? `<div style="overflow:auto"><table><thead><tr><th>Team</th>${ids.map(t => `<th class="num">${esc(t.name.slice(0, 9))}</th>`).join('')}</tr></thead><tbody>${ids.map(a => `<tr><td><strong>${esc(a.name)}</strong></td>${ids.map(b => {
+        if (a.id === b.id) return '<td class="num muted">—</td>';
+        let x = h[[String(a.id), String(b.id)].sort().join('|')];
+        if (!x) return '<td class="num muted">·</td>';
+        let wins = String(a.id) === x.a ? x.aw : x.bw;
+        let loss = String(a.id) === x.a ? x.bw : x.aw;
+        return `<td class="num">${wins}-${loss}</td>`;
+      }).join('')}</tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div>';
+}
+
+function renderSeasons() {
+  const el = document.getElementById('seasonArchive');
+  if (!el) return;
+  const sorted = Array.from(seasons).sort((a, b) => b.year - a.year);
+  el.innerHTML = sorted.length
+    ? `<div style="overflow-x:auto"><table><thead><tr><th style="text-align:center">Jahr</th><th style="text-align:center">Liga</th><th style="text-align:center">Teams</th><th style="text-align:center;padding-right:28px">Gespielte Spiele</th><th style="text-align:center;padding-left:16px">Champion</th></tr></thead><tbody>${sorted.map(s => {
+        const playedGames = (s.games || []).filter(g => Number(g.homeScore) > 0 && Number(g.awayScore) > 0);
+        return `<tr><td style="text-align:center"><strong>${s.year}</strong></td><td style="text-align:center">${esc(s.name || 'Sleeper Liga')}</td><td style="text-align:center">${s.teams?.length || 0}</td><td style="text-align:center;padding-right:28px">${playedGames.length}</td><td style="text-align:center;padding-left:16px">${s.champion ? esc(s.champion.name) : '—'}</td></tr>`;
+      }).join('')}</tbody></table></div>`
+    : '<div class="empty">Noch keine Saisons importiert.</div>';
+}
+
+function renderChips() {
+  const el = document.getElementById('seasonChips');
+  if (!el) return;
+  el.innerHTML = Array.from(seasons).sort((a, b) => b.year - a.year).map(s =>
+    `<span class="season-chip">${s.year} (${esc(s.leagueId)}) <button type="button" onclick="removeSeason('${esc(s.leagueId)}')" title="Entfernen">✕</button></span>`
+  ).join('');
+}
+
+function removeSeason(id) {
+seasons = seasons.filter(s => String(s.leagueId) !== String(id));
+saveDB();
 render();
+}
+async function sleeper(path) {
+const host = new Array('api', 'sleeper', 'app').join('.');
+const res = await fetch('https://' + host + '/v1' + path);
+if (!res.ok) throw new Error('Sleeper API Fehler (' + res.status + ')');
+return res.json();
+}
+
+async function importSeason() {
+  if (busy) return;
+  const status = document.getElementById('importStatus');
+  let currentId = document.getElementById('leagueId')?.value.trim();
+  if (!currentId) return;
+  busy = true;
+  const btn = document.getElementById('addSeason');
+  if (btn) btn.disabled = true;
+  const cdnHost = ['sleepercdn', 'com'].join('.');
+
+  try {
+    let importedCount = 0;
+    while (currentId && currentId !== '0') {
+      if (status) status.textContent = `Lade Liga ${currentId}...`;
+      const league = await sleeper(`/league/${currentId}`);
+      if (!league?.league_id) break;
+      const year = Number(league.season);
+      if (year < 2015) break;
+
+      const [users, rosters, winnersBracket] = await Promise.all([
+        sleeper(`/league/${currentId}/users`),
+        sleeper(`/league/${currentId}/rosters`),
+        sleeper(`/league/${currentId}/winners_bracket`).catch(() => [])
+      ]);
+
+      const userMap = Object.fromEntries(users.map(u => [u.user_id, u]));
+      const rosterOwnerMap = {};
+      const teams = rosters.map(r => {
+        const u = userMap[r.owner_id] || {};
+        const teamId = r.owner_id || `roster_${r.roster_id}`;
+        const teamObj = {
+          id: String(teamId),
+          rosterId: r.roster_id,
+          name: u.metadata?.team_name || u.display_name || `Team ${r.roster_id}`,
+          owner: u.display_name || '',
+          logo: u.metadata?.avatar || (u.avatar ? `https://${cdnHost}/avatars/thumbs/${u.avatar}` : '')
+        };
+        rosterOwnerMap[r.roster_id] = teamObj;
+        return teamObj;
+      });
+
+      const playoffStart = league.settings?.playoff_week_start || 15;
+      const games = [];
+      for (let week = 1; week <= 18; week++) {
+        const matchups = await sleeper(`/league/${currentId}/matchups/${week}`).catch(() => []);
+        if (!Array.isArray(matchups) || !matchups.length) continue;
+        const byMatchup = {};
+        matchups.forEach(m => {
+          if (!m.matchup_id) return;
+          (byMatchup[m.matchup_id] ||= []).push(m);
+        });
+        Object.values(byMatchup).forEach(pair => {
+          if (pair.length !== 2) return;
+          const [m1, m2] = pair;
+          const t1 = rosterOwnerMap[m1.roster_id] || { id: String(m1.roster_id), name: `Team ${m1.roster_id}` };
+          const t2 = rosterOwnerMap[m2.roster_id] || { id: String(m2.roster_id), name: `Team ${m2.roster_id}` };
+          games.push({
+            week,
+            isPlayoff: week >= playoffStart,
+            homeId: t1.id,
+            homeName: t1.name,
+            homeScore: Number(m1.points || 0),
+            awayId: t2.id,
+            awayName: t2.name,
+            awayScore: Number(m2.points || 0)
+          });
+        });
+      }
+
+
+      let champion = null;
+      if (Array.isArray(winnersBracket) && winnersBracket.length) {
+        const sortedBracket = Array.from(winnersBracket).sort((a, b) => (b.r || 0) - (a.r || 0));
+        const finalMatch = sortedBracket.find(m => m.w && m.p === 1) || sortedBracket.at(0);
+        if (finalMatch?.w && rosterOwnerMap[finalMatch.w]) {
+          champion = rosterOwnerMap[finalMatch.w];
+        }
+      }
+
+const seasonObj = {
+  leagueId: String(league.league_id),
+  year,
+  name: league.name,
+  avatar: league.avatar || '', // <-- NEU
+  teams,
+  games,
+  champion
+};
+      seasons = seasons.filter(s => String(s.leagueId) !== seasonObj.leagueId && Number(s.year) !== year);
+      seasons.push(seasonObj);
+      importedCount++;
+      currentId = league.previous_league_id;
+    }
+
+    saveDB();
+    render();
+    if (status) status.textContent = `${importedCount} Saison(s) erfolgreich synchronisiert.`;
+  } catch (err) {
+    console.error(err);
+    if (status) status.textContent = 'Fehler beim Import: ' + err.message;
+  } finally {
+    busy = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+function activateTab(pageId) {
+  const targetBtn = document.querySelector(`.tab[data-page="${pageId}"]`);
+  const targetPage = document.getElementById(pageId);
+  if (!targetBtn || !targetPage) return;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === targetBtn));
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x === targetPage));
+  history.replaceState(null, '', '#' + pageId);
+}
+document.querySelectorAll('.tab').forEach(b => {
+b.addEventListener('click', () => activateTab(b.dataset.page));
+});
+const initialTab = location.hash.replace('#', '');
+if (initialTab) activateTab(initialTab);
+
+document.getElementById('addSeason')?.addEventListener('click', importSeason);
+
+document.getElementById('seasonFilter')?.addEventListener('change', (e) => {
+  selectedYear = e.target.value;
+  render();
+});
+
+document.getElementById('exportBtn')?.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(seasons, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `league-legacy-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+});
+
+document.getElementById('backupFile')?.addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (Array.isArray(data)) {
+      seasons = data;
+      saveDB();
+      render();
+      document.getElementById('importStatus').textContent = 'Backup erfolgreich wiederhergestellt.';
+    }
+  } catch {
+    document.getElementById('importStatus').textContent = 'Fehler: Ungültige JSON-Datei.';
+  }
+  e.target.value = '';
+});
+
+render();
+
+// Automatischer Import beim Start, falls noch keine Saisons geladen sind
+// (Entferne das "if (!seasons.length)", wenn bei jedem Seitenaufruf neu synchronisiert werden soll)
+if (!seasons.length) {
+  importSeason();
+}
+
 </script>
 </body>
 </html>
