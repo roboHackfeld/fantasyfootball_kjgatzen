@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>League Legacy — Fantasy Football Hall of Fame</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#26344e;--text:#eef3ff;--muted:#91a0ba;--gold:#e8bd68;--green:#70d6a2;--red:#f18a8a;--blue:#8eb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#24385d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:30px max(22px,calc((100% - 1220px)/2)) 22px;border-bottom:1px solid var(--line);background:#0b1020cc;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#f1d18a,#a9752d);display:grid;place-items:center;color:#111827;font-size:23px;font-weight:900}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}.brand h1{margin:0;font-size:23px;letter-spacing:.5px}.sub{color:var(--muted);margin:3px 0 0;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.tab{border:1px solid transparent;color:var(--muted);background:transparent;padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:700}.tab.active,.tab:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}
+main{max-width:1220px;margin:auto;padding:28px 22px 70px}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:linear-gradient(160deg,#17233a,#111a2b);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.stat-label{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}.stat-value{font-size:29px;font-weight:850;margin-top:5px;letter-spacing:-1px}.stat-note{font-size:12px;color:var(--muted);margin-top:3px}
+.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card h3{margin:0 0 14px;font-size:15px}.champion{display:flex;align-items:center;gap:15px}.trophy{width:54px;height:54px;border-radius:14px;background:#3a3020;color:var(--gold);display:grid;place-items:center;font-size:27px}.champion strong{display:block;font-size:18px}.champion small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:800}td,th{padding:11px 9px;border-bottom:1px solid #26344e88}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.team{display:flex;align-items:center;gap:9px;font-weight:700}.logo{width:29px;height:29px;border-radius:9px;object-fit:cover;background:#26344e;display:grid;place-items:center;color:#d9e3f7;font-size:11px;font-weight:900;flex:none}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#27374f;color:#c5d5ef;font-size:11px;font-weight:800}.gold{color:var(--gold)}.muted{color:var(--muted)}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #3a4963;border-radius:12px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.input,select{background:#0d1627;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px;min-width:0}.input{width:100%}button.primary{background:var(--gold);color:#171717;border:0;border-radius:9px;padding:10px 15px;font-weight:850;cursor:pointer}button.secondary{background:#22314a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.formrow{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px;font-weight:700}.season-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.season-chip{background:#1d2b42;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12px}.season-chip button{margin-left:8px;background:none;border:0;color:#ff9c9c;cursor:pointer}
+.bar{height:7px;background:#26344e;border-radius:8px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#bd8d43,#f0d18a);border-radius:8px}.rankrow{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #26344e88}.rankrow:last-child{border:0}.rank{color:var(--muted);font-weight:800}.record{font-size:12px;color:var(--muted)}
+.notice{background:#18263c;border:1px solid #314663;padding:13px 15px;border-radius:11px;color:#c3d3ec;font-size:13px;margin-bottom:16px}.notice strong{color:var(--gold)}.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}.h2h-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rival{background:#101a2b;border:1px solid var(--line);border-radius:11px;padding:12px}.rival strong{display:block}.rival small{color:var(--muted)}
+footer{max-width:1220px;margin:auto;padding:0 22px 35px;color:#71809a;font-size:12px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}.formrow{grid-template-columns:1fr 1fr}.formrow button{grid-column:1/-1}}
+@media(max-width:520px){header{padding:22px 16px 16px}main{padding:22px 15px 50px}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:24px}.section-head{align-items:start;flex-direction:column}.formrow{grid-template-columns:1fr}.formrow button{grid-column:auto}table{font-size:12px}td,th{padding:9px 5px}}
+/* Neutrales Erscheinungsbild: bewusst eher Archiv/Statistik als Fantasy-App */
+:root{
+ --bg:#f3f4f2;--panel:#ffffff;--panel2:#edf0ee;--line:#dce1dd;
+ --text:#202925;--muted:#69756f;--gold:#547568;--green:#4f8069;
+ --red:#b56b68;--blue:#587d91
+}
+body{background:var(--bg);color:var(--text)}
+header{background:#ffffff;border-bottom:1px solid var(--line);backdrop-filter:none}
+.mark{background:#e8eeea;color:#355448;border:1px solid #d6e1da}
+.eyebrow{color:#547568}
+.tab{color:#68756f}
+.tab.active,.tab:hover{background:#edf1ee;border-color:#dce3de;color:#26372f}
+.card{background:#fff;border-color:var(--line);box-shadow:0 2px 8px #24372d08}
+.stat-label,.record,.muted{color:var(--muted)}
+.trophy{background:#edf2ee;color:#547568}
+td,th{border-bottom-color:#e7ebe8}
+.logo{background:#e8eeea;color:#40584c}
+.pill{background:#edf2ee;color:#496456}
+.gold{color:#547568}
+.empty{border-color:#d5ddd7}
+.input,select{background:#fff;border-color:#d5ddd7;color:var(--text)}
+button.primary{background:#547568;color:#fff}
+button.secondary{background:#f0f3f1;color:#34443b;border-color:#d8e0da}
+.season-chip{background:#f0f3f1;border-color:#dce3de;color:#405047}
+.season-chip button{color:#a65d5d}
+.bar{background:#e8ece9}
+.bar span{background:#789889}
+.notice{background:#eef3ef;border-color:#d9e4dc;color:#4e6056}
+.notice strong{color:#456b59}
+.rival{background:#fff;border-color:var(--line)}
+footer{color:#7b8780}
+@media(prefers-color-scheme:dark){
+ /* Die Seite bleibt absichtlich hell und neutral – unabhängig vom Systemdesign. */
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">🏈</div><div><div class="eyebrow">Fantasy Football • Since day one</div><h1 id="leagueTitle">LEAGUE LEGACY</h1><p class="sub">The Hall of Fame of your league.</p></div></div>
+ <nav>
+  <button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="records">Rekorde</button><button class="tab" data-page="rivalries">Erzfeinde</button><button class="tab" data-page="seasons">Saisons</button><button class="tab" data-page="import">Daten importieren</button>
+ </nav>
+</header>
+<main>
+<section class="page active" id="overview">
+ <div class="section-head"><div><div class="eyebrow">The legacy</div><h2>Hall of Fame</h2><p>Die Geschichte eurer Liga – Saison für Saison.</p></div><span class="pill" id="seasonCount">0 Saisons geladen</span></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">Gespielte Matchups</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note">Regular Season + Playoffs</div></div>
+  <div class="card"><div class="stat-label">Alle Punkte erzielt</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note">Punkte For über alle Saisons</div></div>
+  <div class="card"><div class="stat-label">Siegreichstes Team</div><div class="stat-value" id="winsStat">—</div><div class="stat-note" id="winsNote">Meiste Siege insgesamt</div></div>
+  <div class="card"><div class="stat-label">Höchster Wochen-Score</div><div class="stat-value" id="highStat">—</div><div class="stat-note" id="highNote">Bisheriger Rekord</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><h3>🏆 Championship Wall</h3><div id="champions" class="empty">Noch keine Daten. Importiere deine erste Sleeper-Saison.</div></div>
+  <div class="card"><h3>All-Time Power Ranking</h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h3>Die ewige Tabelle</h3><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
+  <div class="card"><h3>Legendäre Wochen</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
+ </div>
+</section>
+<section class="page" id="records">
+ <div class="section-head"><div><div class="eyebrow">Record book</div><h2>Die Rekorde</h2><p>Wer dominiert – und wer hält die zweifelhaften Bestmarken?</p></div></div>
+ <div class="grid two">
+  <div class="card"><h3>🔥 Offensive & Defensive</h3><div id="offenseRecords" class="empty">Importiere Daten, um Rekorde zu berechnen.</div></div>
+  <div class="card"><h3>📉 Die dunkle Seite</h3><div id="darkRecords" class="empty">Noch keine Rekorde verfügbar.</div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Team-Statistiken im Überblick</h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
+</section>
+<section class="page" id="rivalries">
+ <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2>Erzfeinde</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div></div>
+ <div class="notice">Die Rivalitäten basieren auf direkten Matchup-Ergebnissen. Positive Bilanz = meist gewonnen, negative Bilanz = meist verloren.</div>
+ <div class="card"><h3>Größte Rivalitäten</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
+ <div class="card" style="margin-top:14px"><h3>Head-to-Head Matrix</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
+</section>
+<section class="page" id="seasons">
+ <div class="section-head"><div><div class="eyebrow">The archives</div><h2>Saison-Archiv</h2><p>Jede Saison, jede Bilanz, jeder Champion.</p></div></div>
+ <div class="card"><div id="seasonArchive" class="empty">Noch keine Saisons importiert.</div></div>
+</section>
+<section class="page" id="import">
+ <div class="section-head"><div><div class="eyebrow">Connect your league</div><h2>Daten importieren</h2><p>Verbinde deine Sleeper-Liga und baue die Historie auf.</p></div></div>
+ <div class="notice"><strong>Sleeper:</strong> Die öffentliche Sleeper-API benötigt keinen API-Key. Du brauchst nur die League ID einer Saison. Die Seite folgt automatisch der Sleeper-Verknüpfung previous_league_id und importiert erreichbare Vorgängersaisons. ESPN kann später über einen separaten Adapter ergänzt werden.</div>
+ <div class="card">
+  <h3>Sleeper-Saison hinzufügen</h3>
+  <div class="formrow">
+   <div class="field"><label for="year">Saisonjahr</label><input class="input" id="year" type="number" min="2015" max="2035" value="2026" placeholder="z. B. 2025"></div>
+   <div class="field"><label for="leagueId">Sleeper League ID</label><input class="input" id="leagueId" value="1350774510785171456" placeholder="Sleeper League ID"></div>
+   <button class="primary" id="addSeason">Saison importieren</button>
+  </div>
+  <div class="status" id="importStatus" aria-live="polite"></div><div class="season-list" id="seasonChips"></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h3>📁 Backup & Restore</h3><p class="muted" style="font-size:13px">Speichere alle importierten Daten als JSON oder lade ein bestehendes Backup wieder hoch.</p><div class="controls"><button class="secondary" id="exportBtn">JSON exportieren</button><label class="secondary" style="cursor:pointer">JSON importieren<input id="backupFile" type="file" accept=".json,application/json" hidden></label></div></div>
+  <div class="card"><h3>🔌 ESPN-Integration (später)</h3><p class="muted" style="font-size:13px">Die Datenstruktur ist bereits so aufgebaut, dass weitere Provider ergänzt werden können. Für ESPN werden je nach Liga-Einstellung League ID, Saison und ggf. ein ESPN-S2/SWID-Cookie benötigt.</p><span class="pill">Provider-ready</span></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Was wird erfasst?</h3><div class="grid three"><div><strong>Team & Owner</strong><p class="muted">Teamnamen, Manager und Logos (sofern verfügbar).</p></div><div><strong>Matchups</strong><p class="muted">Siege, Niederlagen, PF, PA und direkte Duelle.</p></div><div><strong>Historie</strong><p class="muted">Saisonwerte, Wochenrekorde und Championship-Historie.</p></div></div></div>
+</section>
+</main>
+<footer>LEAGUE LEGACY · Daten werden lokal in diesem Browser gespeichert. Sleeper-Daten werden live über die öffentliche API abgerufen. Prüfe bei Bedarf die Liga- und Saisonzuordnung.</footer>
+<script>
+const DB_KEY='leagueLegacySleeper_v1';
+let seasons=loadDB();
+let busy=false;
+function loadDB(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'[]')}catch{return[]}}
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(seasons))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function n(v){return Number.isFinite(Number(v))?Number(v):0}
+function fmt(v){return n(v).toLocaleString('de-DE',{maximumFractionDigits:2})}
+function teamLogo(t){return t.logo?`<img class="logo" src="${esc(t.logo)}" onerror="this.outerHTML='<span class=logo>${esc((t.name||'?').slice(0,2).toUpperCase())}</span>'">`:`<span class="logo">${esc((t.name||'?').slice(0,2).toUpperCase())}</span>`}
+function allGames(){return seasons.flatMap(s=>s.games.filter(g=>Number.isFinite(Number(g.homeScore))&&Number.isFinite(Number(g.awayScore))&&Number(g.homeScore)>0&&Number(g.awayScore)>0).map(g=>({...g,year:s.year})))}
+function aggregate(){
+ const teams={}; const games=allGames();
+ const get=id=>teams[id]||(teams[id]={id,name:id,owner:'',logo:'',w:0,l:0,t:0,pf:0,pa:0,gp:0,high:-Infinity,low:Infinity,seasonCount:new Set()});
+ seasons.forEach(s=>s.teams.forEach(t=>{let a=get(t.id);a.name=t.name||a.name;a.owner=t.owner||a.owner;a.logo=t.logo||a.logo}));
+ games.forEach(g=>{let a=get(g.homeId),b=get(g.awayId);a.gp++;b.gp++;a.pf+=g.homeScore;a.pa+=g.awayScore;b.pf+=g.awayScore;b.pa+=g.homeScore;a.high=Math.max(a.high,g.homeScore);a.low=Math.min(a.low,g.homeScore);b.high=Math.max(b.high,g.awayScore);b.low=Math.min(b.low,g.awayScore);a.seasonCount.add(g.year);b.seasonCount.add(g.year);if(g.homeScore>g.awayScore){a.w++;b.l++}else if(g.awayScore>g.homeScore){b.w++;a.l++}else{a.t++;b.t++}});
+ return {teams:Object.values(teams).map(t=>({...t,winPct:t.gp?(t.w+.5*t.t)/t.gp:0})),games};
+}
+function table(headers,rows){return `<div style="overflow-x:auto"><table><thead><tr>${headers.map((h,i)=>`<th class="${i?'num':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`}
+function teamCell(t){return `<span class="team">${teamLogo(t)}<span>${esc(t.name)}${t.owner?`<small class="muted" style="display:block;font-weight:400">${esc(t.owner)}</small>`:''}</span></span>`}
+function render(){
+ const {teams,games}=aggregate();const sorted=[...teams].sort((a,b)=>b.w-a.w||b.winPct-a.winPct||b.pf-a.pf);
+ document.getElementById('seasonCount').textContent=`${seasons.length} ${seasons.length===1?'Saison':'Saisons'} geladen`;
+ document.getElementById('gamesStat').textContent=fmt(games.length);
+ document.getElementById('pointsStat').textContent=fmt(teams.reduce((x,t)=>x+t.pf,0));
+ document.getElementById('winsStat').textContent=sorted[0]?`${sorted[0].w}`:'—';
+ document.getElementById('winsNote').textContent=sorted[0]?sorted[0].name:'Meiste Siege insgesamt';
+ const topGame=[...games].sort((a,b)=>Math.max(b.homeScore,b.awayScore)-Math.max(a.homeScore,a.awayScore))[0];
+ document.getElementById('highStat').textContent=topGame?fmt(Math.max(topGame.homeScore,topGame.awayScore)):'—';
+ document.getElementById('highNote').textContent=topGame?`${topGame.year} · ${topGame.homeScore>topGame.awayScore?topGame.homeName:topGame.awayName}`:'Bisheriger Rekord';
+ const champions=seasons.filter(s=>s.champion).sort((a,b)=>b.year-a.year);
+ document.getElementById('champions').innerHTML=champions.length?champions.map(s=>`<div class="champion" style="margin:9px 0"><div class="trophy">🏆</div><div><strong>${esc(s.champion.name)}</strong><small>${s.year} Champion ${s.champion.owner?'· '+esc(s.champion.owner):''}</small></div></div>`).join(''):'<div class="empty">Sleeper-Playoff-Bracket konnte nicht für alle Formate automatisch zugeordnet werden. Champion kann später im Archiv ergänzt werden.</div>';
+ document.getElementById('power').innerHTML=sorted.length?sorted.slice(0,5).map((t,i)=>`<div class="rankrow"><span class="rank">0${i+1}</span><div>${teamCell(t)}<div class="bar"><span style="width:${Math.max(3,t.winPct*100)}%"></span></div></div><strong>${(t.winPct*100).toFixed(1)}%</strong></div>`).join(''):'<div class="empty">Wird nach dem Import berechnet.</div>';
+ document.getElementById('allTime').innerHTML=sorted.length?table(['Team','W-L-T','Win %','PF','PA'],sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td><td class="num">${fmt(t.pf)}</td><td class="num">${fmt(t.pa)}</td></tr>`).join('')):'<div class="empty">Noch keine Teams vorhanden.</div>';
+ const scores=games.flatMap(g=>[{score:g.homeScore,name:g.homeName,opp:g.awayName,year:g.year},{score:g.awayScore,name:g.awayName,opp:g.homeName,year:g.year}]).sort((a,b)=>b.score-a.score);
+ document.getElementById('weeklyRecords').innerHTML=scores.length?`<div class="rankrow"><span class="rank gold">#1</span><div><strong>${esc(scores[0].name)}</strong><div class="record">${scores[0].year} · gegen ${esc(scores[0].opp)}</div></div><strong class="gold">${fmt(scores[0].score)}</strong></div><div class="rankrow"><span class="rank">#2</span><div><strong>${esc(scores[1]?.name||'—')}</strong><div class="record">${scores[1]?.year||''} · gegen ${esc(scores[1]?.opp||'')}</div></div><strong>${scores[1]?fmt(scores[1].score):'—'}</strong></div><div class="rankrow"><span class="rank">Low</span><div><strong>${esc(scores.at(-1).name)}</strong><div class="record">${scores.at(-1).year} · gegen ${esc(scores.at(-1).opp)}</div></div><strong>${fmt(scores.at(-1).score)}</strong></div>`:'<div class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div>';
+ const bestPF=[...teams].sort((a,b)=>b.pf-a.pf),bestPA=[...teams].sort((a,b)=>b.pa-a.pa),bestW=[...teams].sort((a,b)=>b.w-a.w),worstW=[...teams].sort((a,b)=>a.w-b.w),bestPct=[...teams].filter(t=>t.gp).sort((a,b)=>b.winPct-a.winPct);
+ document.getElementById('offenseRecords').innerHTML=bestPF.length?recordLine('Meiste Punkte For',bestPF[0],fmt(bestPF[0].pf))+recordLine('Höchste Win-Rate',bestPct[0],(bestPct[0].winPct*100).toFixed(1)+'%')+recordLine('Meiste Siege',bestW[0],bestW[0].w)+recordLine('Meiste Punkte in einem Spiel',scores[0]?{name:scores[0].name}:null,scores[0]?fmt(scores[0].score):'—'):'<div class="empty">Keine Daten</div>';
+ document.getElementById('darkRecords').innerHTML=bestPA.length?recordLine('Meiste Punkte Against',bestPA[0],fmt(bestPA[0].pa))+recordLine('Wenigste Siege',worstW[0],worstW[0].w)+recordLine('Niedrigster Score',scores.at(-1)?{name:scores.at(-1).name}:null,scores.length?fmt(scores.at(-1).score):'—')+recordLine('Schlechteste Win-Rate',bestPct.at(-1),bestPct.length?(bestPct.at(-1).winPct*100).toFixed(1)+'%':'—'):'<div class="empty">Keine Daten</div>';
+ document.getElementById('teamStats').innerHTML=sorted.length?table(['Team','Spiele','Siege','Niederlagen','PF','PA','Ø PF'],sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${fmt(t.pf)}</td><td class="num">${fmt(t.pa)}</td><td class="num">${fmt(t.gp?t.pf/t.gp:0)}</td></tr>`).join('')):'<div class="empty">Noch keine Daten vorhanden.</div>';
+ renderRivalries(teams,games);renderSeasons();renderChips();
+}
+function recordLine(label,t,value){return `<div class="rankrow"><div style="grid-column:1/3"><div class="record">${label}</div><strong>${t?esc(t.name):'—'}</strong></div><strong>${value}</strong></div>`}
+function renderRivalries(teams,games){
+ const h={};games.forEach(g=>{
+  const ids=[String(g.homeId),String(g.awayId)].sort(),k=ids.join('|');
+  const x=h[k]||(h[k]={a:ids[0],b:ids[1],aw:0,bw:0,t:0,g:0});
+  x.g++;
+  const scoreA=String(g.homeId)===x.a?Number(g.homeScore):Number(g.awayScore);
+  const scoreB=String(g.homeId)===x.a?Number(g.awayScore):Number(g.homeScore);
+  if(scoreA>scoreB)x.aw++;else if(scoreB>scoreA)x.bw++;else x.t++;
+ });
+ const lookup=Object.fromEntries(teams.map(t=>[String(t.id),t]));const rival=Object.values(h).map(x=>({...x,ta:lookup[x.a]||{name:x.a},tb:lookup[x.b]||{name:x.b},diff:Math.abs(x.aw-x.bw)})).sort((a,b)=>b.diff-a.diff||b.g-a.g);
+ document.getElementById('rivalriesList').innerHTML=rival.length?table(['Rivalität','Bilanz','Spiele','Dominanz'],rival.slice(0,20).map(x=>`<tr><td><strong>${esc(x.ta.name)}</strong><span class="muted"> vs. </span><strong>${esc(x.tb.name)}</strong></td><td class="num">${x.aw}-${x.bw}${x.t?'-'+x.t:''}</td><td class="num">${x.g}</td><td class="num">${x.diff?x.diff+' Siege':'Gleichstand'}</td></tr>`).join('')):'<div class="empty">Noch keine Matchups importiert.</div>';
+ const ids=teams.slice(0,12);document.getElementById('matrix').innerHTML=ids.length?`<div style="overflow:auto"><table><thead><tr><th>Team</th>${ids.map(t=>`<th class="num">${esc(t.name.slice(0,9))}</th>`).join('')}</tr></thead><tbody>${ids.map(a=>`<tr><td>${esc(a.name)}</td>${ids.map(b=>{if(a.id===b.id)return '<td class="num muted">—</td>';let x=h[[a.id,b.id].sort().join('|')];if(!x)return '<td class="num muted">·</td>';let wins=a.id===x.a?x.aw:x.bw,loss=a.id===x.a?x.bw:x.aw;return `<td class="num">${wins}-${loss}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div>';
+}
+function renderSeasons(){let el=document.getElementById('seasonArchive');el.innerHTML=seasons.length?table(['Jahr','Liga','Teams','Matchups','Champion','Aktion'],[...seasons].sort((a,b)=>b.year-a.year).map(s=>`<tr><td><strong>${s.year}</strong></td><td class="muted">${esc(s.leagueName||s.leagueId)}</td><td class="num">${s.teams.length}</td><td class="num">${s.games.length}</td><td>${s.champion?esc(s.champion.name):'<span class="muted">Nicht ermittelt</span>'}</td><td class="num"><button class="secondary" onclick="removeSeason(${s.year})">Entfernen</button></td></tr>`).join('')):'<div class="empty">Noch keine Saisons importiert.</div>'}
+function renderChips(){document.getElementById('seasonChips').innerHTML=seasons.map(s=>`<span class="season-chip">${s.year} · ${s.teams.length} Teams <button onclick="removeSeason(${s.year})" title="Entfernen">×</button></span>`).join('')}
+function removeSeason(year){if(!confirm(`Saison ${year} wirklich entfernen?`))return;seasons=seasons.filter(s=>s.year!==year);saveDB();render()}
+async function sleeper(path){const r=await fetch('https://api.sleeper.app/v1'+path);if(!r.ok)throw new Error(`Sleeper API Fehler (${r.status})`);return r.json()}
+async function importSeason(){
+ if(busy)return;const year=Number(document.getElementById('year').value),id=document.getElementById('leagueId').value.trim(),status=document.getElementById('importStatus'),btn=document.getElementById('addSeason');
+ if(!year||!id){status.textContent='Bitte Saisonjahr und League ID eingeben.';return}
+ busy=true;btn.disabled=true;btn.textContent='Import läuft…';status.textContent='Lade Liga, Manager, Rosters und Matchups von Sleeper…';
+ try{
+  const imported=[]; let cursor=String(id); const seen=new Set();
+  while(cursor && !seen.has(cursor) && imported.length<20){
+   seen.add(cursor); status.textContent=`Suche Saisonhistorie… ${imported.length+1}. Liga wird geprüft`;
+   const league=await sleeper(`/league/${encodeURIComponent(cursor)}`);
+   if(!league||!league.league_id)throw new Error('League ID nicht gefunden. Bitte prüfen.');
+   const seasonYear=Number(league.season)||year;
+   const [users,rosters]=await Promise.all([sleeper(`/league/${cursor}/users`),sleeper(`/league/${cursor}/rosters`)]);
+   const userMap=Object.fromEntries(users.map(u=>[u.user_id,u]));
+   const teams=rosters.map(r=>{const u=userMap[r.owner_id]||{};const meta=u.metadata||{},rm=r.metadata||{};const avatar=meta.avatar||u.avatar;return{id:String(r.roster_id),name:meta.team_name||u.display_name||`Team ${r.roster_id}`,owner:u.display_name||u.username||'',logo:avatar?`https://sleepercdn.com/avatars/${avatar}`:'',ownerId:r.owner_id}});
+   const weeks=await Promise.all(Array.from({length:18},(_,i)=>sleeper(`/league/${cursor}/matchups/${i+1}`).then(x=>({week:i+1,data:x})).catch(()=>({week:i+1,data:[]}))));
+   const games=[];weeks.forEach(({week,data})=>{const groups={};data.forEach(m=>{if(m.matchup_id==null)return;(groups[m.matchup_id]||(groups[m.matchup_id]=[])).push(m)});Object.values(groups).forEach(pair=>{if(pair.length<2)return;const a=pair[0],b=pair[1];const ta=teams.find(t=>t.id===String(a.roster_id)),tb=teams.find(t=>t.id===String(b.roster_id));if(!ta||!tb)return;const pa=Number(a.points),pb=Number(b.points);if(a.points==null||b.points==null||!Number.isFinite(pa)||!Number.isFinite(pb)||pa<=0||pb<=0)return;games.push({week,homeId:ta.id,awayId:tb.id,homeName:ta.name,awayName:tb.name,homeScore:pa,awayScore:pb,homeRoster:a.roster_id,awayRoster:b.roster_id})})});
+   imported.push({year:seasonYear,leagueId:cursor,leagueName:league.name||`Sleeper ${seasonYear}`,teams,games,champion:null,provider:'sleeper'});
+   cursor=league.previous_league_id||null;
+  }
+  let added=0; imported.forEach(season=>{const oldIndex=seasons.findIndex(s=>s.year===season.year);if(oldIndex>=0)seasons.splice(oldIndex,1);seasons.push(season);added++});
+  seasons.sort((a,b)=>a.year-b.year);saveDB();render();
+  status.textContent=`Historie importiert: ${added} Saisons, ${imported.reduce((x,s)=>x+s.teams.length,0)} Team-Einträge und ${imported.reduce((x,s)=>x+s.games.length,0)} Matchups. Team-Avatare wurden übernommen, sofern Sleeper sie bereitstellt.`;
+ }catch(e){status.textContent=`Import fehlgeschlagen: ${e.message}. Prüfe die League ID und ob die Liga öffentlich erreichbar ist.`}
+ finally{busy=false;btn.disabled=false;btn.textContent='Saison importieren'}
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page))}));
+document.getElementById('addSeason').addEventListener('click',importSeason);
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(seasons,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='league-legacy-backup.json';a.click();URL.revokeObjectURL(a.href)});
+document.getElementById('backupFile').addEventListener('change',async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw new Error('Ungültiges Backup');seasons=data;saveDB();render();document.getElementById('importStatus').textContent='Backup erfolgreich geladen.'}catch(err){alert('Backup konnte nicht geladen werden: '+err.message)}e.target.value=''});
+render();
+</script>
+</body>
+</html>
