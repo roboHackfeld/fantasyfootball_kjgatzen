@@ -394,7 +394,7 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
   <div class="card"><h3><span id="powerHeading">All-Time Power Ranking</span> <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
  </div>
  <div class="grid two" style="margin-top:14px">
-  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle · All-Time</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs & Consolation PO</button><button type="button" class="secondary" id="allTimeParticipation" aria-pressed="false">Playoff-Teilnahmen</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
+  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle · All-Time</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs & Consolation PO</button><button type="button" class="secondary" id="allTimeParticipation" aria-pressed="false">Championships, Playoffsteilnahmen und Klos</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
   <div class="card"><h3 id="weeklyRecordsHeading">Legendäre Wochen · All-Time</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
  </div>
 </section>
@@ -1261,12 +1261,25 @@ function seasonBracketParticipants(season){
   return {winners,losers,pending:!known||!winners.length||!losers.length};
 }
 function participationStandings(teams,seasonList=activeseasons(),identity=identityMap()){
-  const byId=new Map(teams.map(t=>[identity.resolve(t.id),{...t,playoffYears:new Set(),consolationYears:new Set(),participationYears:new Set()}]));
-  const pendingYears=new Set();
+  const byId=new Map(teams.map(t=>[identity.resolve(t.id),{...t,championshipYears:new Set(),toiletYears:new Set(),playoffYears:new Set(),consolationYears:new Set(),participationYears:new Set()}]));
+  const pendingYears=new Set(),pendingPlacements=new Set();
   for(const season of seasonList){
     const year=Number(season.year);
     const members=new Set((season.teams||[]).map(t=>identity.resolve(t.id)));
     for(const id of members)byId.get(id)?.participationYears.add(year);
+    // Use the same championship/last-place data as the two walls. An undecided
+    // championship or toilet trophy is never counted.
+    const champion=season.champion;
+    const loser=seasonLoser(season);
+    if(champion?.id!=null){
+      const id=identity.resolve(champion.id);
+      if(members.has(id))byId.get(id)?.championshipYears.add(year);
+    }
+    if(loser?.team?.id!=null){
+      const id=identity.resolve(loser.team.id);
+      if(members.has(id))byId.get(id)?.toiletYears.add(year);
+    }
+    if((season.provider==='nfl-archive'||season.status==='complete')&&(!champion||!loser?.team))pendingPlacements.add(year);
     const bracket=seasonBracketParticipants(season);
     if(bracket.pending)pendingYears.add(year);
     // Each distinct manager/team is counted at most once in a season's bracket.
@@ -1281,10 +1294,11 @@ function participationStandings(teams,seasonList=activeseasons(),identity=identi
     }
   }
   const rows=[...byId.values()].filter(t=>t.participationYears.size).map(t=>({
-    ...t,playoffAppearances:t.playoffYears.size,consolationAppearances:t.consolationYears.size,
+    ...t,championships:t.championshipYears.size,toilets:t.toiletYears.size,
+    playoffAppearances:t.playoffYears.size,consolationAppearances:t.consolationYears.size,
     seasonsPlayed:t.participationYears.size
   }));
-  return {rows,pendingYears:[...pendingYears].sort((a,b)=>a-b)};
+  return {rows,pendingYears:[...pendingYears].sort((a,b)=>a-b),pendingPlacements:[...pendingPlacements].sort((a,b)=>a-b)};
 }
 function sortParticipationRows(rows){
   const state=sortState.allTimeParticipation;
@@ -1327,17 +1341,18 @@ function renderAllTimeTable(teams){
   note.hidden=!includePlayoffs&&!showParticipation;
   if(showParticipation){
     const seasonList=activeseasons();
-    const {rows,pendingYears}=participationStandings(teams,seasonList);
+    const {rows,pendingYears,pendingPlacements}=participationStandings(teams,seasonList);
     const sorted=sortParticipationRows(rows);
     const missingSleeper=selectedYear==='all'&&!seasonList.some(s=>s.provider!=='nfl-archive');
     // Count qualifications, not played games; unknown brackets are not treated as certain zeros.
-    note.textContent='Pro Saison zählt jede feststehende Qualifikation einmal, unabhängig vom Spielergebnis.'+
+    note.textContent='Titel und Klos wie auf den beiden Walls; Playoff-Teilnahmen zählen ab der Qualifikation.'+
       (pendingYears.length?' Bracket-Teilnehmer noch nicht vollständig verfügbar: '+pendingYears.join(', ')+'.':'')+
+      (pendingPlacements.length?' Endplatzierungen noch nicht vollständig verfügbar: '+pendingPlacements.join(', ')+'.':'')+
       (missingSleeper?' Sleeper-Teilnahmen werden nach erfolgreichem Abgleich ergänzt.':'');
-    const headers=[{label:'Team',key:'name'},{label:'Playoffs',key:'playoffAppearances'},{label:'Consolation',key:'consolationAppearances'},{label:'Saisons',key:'seasonsPlayed'}];
-    const total=sorted.reduce((sum,t)=>({p:sum.p+t.playoffAppearances,c:sum.c+t.consolationAppearances,s:sum.s+t.seasonsPlayed}),{p:0,c:0,s:0});
-    const footer=`<tr><td class="num row-number"></td><th scope="row">Gesamt</th><th class="num">${total.p}</th><th class="num">${total.c}</th><th class="num">${total.s}</th></tr>`;
-    document.getElementById('allTime').innerHTML=sorted.length?table(headers,sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.seasonsPlayed}</td></tr>`).join(''),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
+    const headers=[{label:'Team',key:'name'},{label:'🏆 Championships',key:'championships'},{label:'Playoffs',key:'playoffAppearances'},{label:'Consolation',key:'consolationAppearances'},{label:'🚽 Klos',key:'toilets'},{label:'Saisons',key:'seasonsPlayed'}];
+    const total=sorted.reduce((sum,t)=>({ch:sum.ch+t.championships,p:sum.p+t.playoffAppearances,c:sum.c+t.consolationAppearances,k:sum.k+t.toilets,s:sum.s+t.seasonsPlayed}),{ch:0,p:0,c:0,k:0,s:0});
+    const footer=`<tr><td class="num row-number"></td><th scope="row">Gesamt</th><th class="num">${total.ch}</th><th class="num">${total.p}</th><th class="num">${total.c}</th><th class="num">${total.k}</th><th class="num">${total.s}</th></tr>`;
+    document.getElementById('allTime').innerHTML=sorted.length?table(headers,sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.championships}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.toilets}</td><td class="num">${t.seasonsPlayed}</td></tr>`).join(''),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
     return;
   }
   if(includePlayoffs){
