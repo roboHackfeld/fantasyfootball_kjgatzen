@@ -134,6 +134,18 @@ footer{color:#a2afa7}
 .podium-team .team>span{display:block}
 .podium-notice{margin:12px 0 0;font-size:12px;color:var(--muted)}
 @media(max-width:520px){.podium-row{gap:10px;padding:10px}.podium-row .trophy{width:46px;height:46px;font-size:24px}}
+/* Championship Wall, Shit Wall and Power Ranking: one desktop row. */
+.shit-trophy{background:#403734;color:#e5bcb1;border-color:#6b5047}
+.shit-podium{background:#38302d;border-color:#6b5047;color:#e5bcb1}
+.shit-podium .trophy{background:#403734;border-color:#6b5047;color:#e5bcb1}
+.empty:has(.shit-podium){padding:0;border:0;text-align:left}
+.walls-grid{align-items:stretch;grid-template-columns:minmax(0,1fr)}
+#power .rankrow{grid-template-columns:28px minmax(0,1fr) auto;min-width:0}
+#power .rankrow>div{min-width:0}
+.walls-grid .champion strong,.walls-grid .champion small,#power .team>span{overflow-wrap:anywhere}
+@media(min-width:1000px){
+ .grid.walls-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 /* Smartphone-Layout – große Touch-Ziele, lesbare Kennzahlen und scrollbare Tabellen */
 @media(max-width:600px){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -320,7 +332,7 @@ footer{color:#a2afa7}
 </header>
 <main>
 <section class="page active" id="overview">
- <div class="section-head"><div><div class="eyebrow">The legacy</div><h2>Hall of Fame</h2><p>League History · Saisonfilter gilt für Übersicht und Rekorde.</p></div><div class="controls season-picker">
+ <div class="section-head"><div><div class="eyebrow">The legacy</div><h2 id="overviewHeading">Hall of Fame · All-Time</h2><p>League History</p></div><div class="controls season-picker">
   <label for="seasonFilter">Saison auswählen</label>
   <select id="seasonFilter" aria-label="Saison auswählen">
     <option value="all">Alle Saisons (All-Time)</option>
@@ -334,21 +346,23 @@ footer{color:#a2afa7}
  </div>
  <div class="grid stats">
   <div class="card"><div class="stat-label">Regular-Season-Matchups</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note" id="gamesNote">Bekannte Spiele</div></div>
-  <div class="card"><div class="stat-label">Alle Punkte erzielt (Regular Season)</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note">Points For über alle Saisons</div></div>
+  <div class="card"><div class="stat-label">Alle Punkte erzielt (Regular Season)</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note" id="pointsNote">Points For über alle Saisons</div></div>
   <div class="card"><div class="stat-label">Siegreichstes Team</div><div class="stat-value" id="winsStat">—</div><div class="stat-note" id="winsNote">Meiste Siege insgesamt</div></div>
   <div class="card"><div class="stat-label">Höchster Wochen-Score</div><div class="stat-value" id="highStat">—</div><div class="stat-note" id="highNote">Bisheriger Rekord</div></div>
  </div>
- <div class="grid two">
+ <div class="grid walls-grid">
   <div class="card"><h3 id="championsHeading">🏆 Championship Wall</h3><div id="champions" class="empty">Noch keine Daten. Importiere deine erste Sleeper-Saison.</div></div>
-  <div class="card"><h3>All-Time Power Ranking <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
+  <div class="card"><h3 id="shitWallHeading">🚽 Shit Wall</h3><div id="shitWall" class="empty">Noch keine abgeschlossene Saison verfügbar.</div></div>
+  <div class="card"><h3><span id="powerHeading">All-Time Power Ranking</span> <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
  </div>
  <div class="grid two" style="margin-top:14px">
-  <div class="card"><h3>Die ewige Tabelle</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
+  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
   <div class="card"><h3>Legendäre Wochen</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
  </div>
 </section>
 <section class="page" id="seasonDetails">
- <div class="section-head"><div><button class="secondary detail-back" type="button" id="detailBack">← Zur Saisonübersicht</button><h2 id="detailHeading">Saisondetails</h2></div></div>
+ <div class="section-head"><div><button class="secondary detail-back" type="button" id="detailBack">← Zur Saisonübersicht</button><h2 id="detailHeading">Saisondetails</h2></div>
+ <div class="controls season-picker"><label for="detailSeasonFilter">Sleeper-Saison auswählen</label><select id="detailSeasonFilter"></select></div></div>
  <div class="detail-tabs"><button type="button" id="detailDraftBtn" class="secondary" aria-pressed="false">Draft</button><button type="button" id="detailMatchupBtn" class="secondary" aria-pressed="false">Weekly Matchups</button></div>
  <div class="card" id="draftPane" hidden>
   <div class="detail-filters" id="draftControls" hidden>
@@ -368,7 +382,8 @@ footer{color:#a2afa7}
  </div>
 </section>
 <section class="page" id="records">
- <div class="section-head"><div><div class="eyebrow">Record book</div><h2>Die Rekorde</h2><p>Wer dominiert – und wer hält die zweifelhaften Bestmarken?</p></div></div>
+ <div class="section-head"><div><div class="eyebrow">Record book</div><h2 id="recordsHeading">Die Rekorde · All-Time</h2></div>
+ <div class="controls season-picker"><label for="recordsSeasonFilter">Saison auswählen</label><select id="recordsSeasonFilter"><option value="all">Alle Saisons (All-Time)</option></select><span class="pill" id="recordsSeasonCount">0 Saisons</span></div></div>
  <div class="grid two">
   <div class="card"><h3>🔥🔥🔥</h3><div id="offenseRecords" class="empty">Importiere Daten, um Rekorde zu berechnen.</div></div>
   <div class="card"><h3>📉 Die dunkle Seite</h3><div id="darkRecords" class="empty">Noch keine Rekorde verfügbar.</div></div>
@@ -376,16 +391,17 @@ footer{color:#a2afa7}
  <div class="card" style="margin-top:14px"><h3>Team-Statistiken im Überblick <span class="pill">Regular Season</span></h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
 </section>
 <section class="page" id="rivalries">
- <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2>Erzfeinde (Sleeper)</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div>
+ <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2 id="rivalriesHeading">Erzfeinde (Sleeper) · All-Time</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div>
  <div class="controls season-picker"><label for="rivalrySeasonFilter">Saison auswählen</label><select id="rivalrySeasonFilter"><option value="all">Alle Sleeper-Saisons (All-Time)</option></select><span class="pill" id="rivalrySeasonCount">0 Duelle</span></div></div>
  <div class="notice">Nur tatsächlich überlieferte direkte Matchups (Sleeper). Für NFL.com 2016–2022 fehlen Einzelspiele; sie zählen nicht in die Head-to-Head-Bilanz ein. Die Matrix zeigt Siege–Niederlagen–Unentschieden aus Sicht des Zeilenteams.</div>
  <div class="card"><h3>Größte Rivalitäten</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
  <div class="card" style="margin-top:14px"><h3>Head-to-Head Matrix</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
 </section>
 <section class="page" id="seasons">
- <div class="section-head"><div><div class="eyebrow">The archives</div><h2>Saison-Archiv</h2><p>Jede Saison, jede Bilanz, jeder Champion.</p></div></div>
+ <div class="section-head"><div><div class="eyebrow">The archives</div><h2 id="archiveHeading">Saison-Archiv · All-Time</h2><p>Jede Saison, jede Bilanz, jeder Champion.</p></div>
+ <div class="controls season-picker"><label for="archiveSeasonFilter">Saison auswählen</label><select id="archiveSeasonFilter"><option value="all">Alle Saisons (All-Time)</option></select><span class="pill" id="archiveSeasonCount">0 Saisons</span></div></div>
  <div class="card"><div id="seasonArchive" class="empty">Noch keine Saisons importiert.</div></div>
- <div class="card" style="margin-top:14px"><h3>Historische Abschlusstabellen (NFL.com)</h3><div id="archiveStandings"></div></div>
+ <div class="card" id="archiveStandingsCard" style="margin-top:14px"><h3>Historische Abschlusstabellen (NFL.com)</h3><div id="archiveStandings"></div></div>
 </section>
 <section class="page" id="import">
  <div class="card import-gate" id="importGate">
@@ -418,10 +434,10 @@ footer{color:#a2afa7}
  </div>
 </section>
 </main>
-<footer>LEAGUE LEGACY · NFL.com-Archiv (2016–2022) aus ESPN_Archiv_1608386871_2016_2022.xlsx · Sleeper-Daten lokal gespeichert und per API synchronisiert.</footer>
+<footer></footer>
 <script>
 /* Historische Abschlusstabellen – aus ESPN-Excel, keine rekonstruierten Matchups. */
-const ARCHIVE = [{"leagueId":"nfl-3953561-2016","year":2016,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2110.04,"pa":1965.04},{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":2,"w":10,"l":4,"t":0,"pf":2140.4,"pa":1900.76},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":9,"l":5,"t":0,"pf":1979.86,"pa":1885.68},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":4,"w":8,"l":6,"t":0,"pf":2093.42,"pa":1953.42},{"id":"archive:blacksheeps","name":"Black Sheeps","historicalName":"Black Sheep","aliases":["Black Sheep"],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":1960.32,"pa":1874.92},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":6,"w":7,"l":7,"t":0,"pf":2041.48,"pa":2013.24},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":7,"w":7,"l":7,"t":0,"pf":1984.32,"pa":1992.78},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":8,"w":5,"l":9,"t":0,"pf":1932.44,"pa":2042.74},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":1881.78,"pa":2138.28},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1801.86,"pa":2159.06}],"games":[],"champion":{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2110.04,"pa":1965.04}},{"leagueId":"nfl-3953561-2017","year":2017,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2204.42,"pa":1902.94},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":2,"w":10,"l":4,"t":0,"pf":1989.62,"pa":1812.62},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":7,"l":7,"t":0,"pf":2099.9,"pa":2083.32},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2079.06,"pa":1810.76},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":1845.46,"pa":1915.44},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":6,"w":6,"l":8,"t":0,"pf":1929.82,"pa":1925.9},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":6,"l":8,"t":0,"pf":1984.36,"pa":2020.32},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":1805.2,"pa":1885.5},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":9,"w":4,"l":10,"t":0,"pf":1929.7,"pa":2159.14},{"id":"archive:blacksheeps","name":"Black Sheeps","historicalName":"Black Sheep","aliases":["Black Sheep"],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1616.36,"pa":1967.96}],"games":[],"champion":{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2204.42,"pa":1902.94}},{"leagueId":"nfl-3953561-2018","year":2018,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2371.18,"pa":2032.56},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":2,"w":9,"l":5,"t":0,"pf":2210.38,"pa":2154.1},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":8,"l":6,"t":0,"pf":2395.28,"pa":2281.88},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2086.18,"pa":2126.8},{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":5,"w":5,"l":9,"t":0,"pf":2105.54,"pa":2221.52},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":6,"w":8,"l":6,"t":0,"pf":2200.26,"pa":2110.94},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":7,"w":5,"l":9,"t":0,"pf":1996.2,"pa":2151.04},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":2128.94,"pa":2075.96},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":2055.12,"pa":2163.2},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1977.36,"pa":2208.44}],"games":[],"champion":{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2371.18,"pa":2032.56}},{"leagueId":"nfl-3953561-2019","year":2019,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":10,"l":4,"t":0,"pf":2102.84,"pa":1957.02},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":2,"w":7,"l":7,"t":0,"pf":2214.6,"pa":2200.3},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":3,"w":8,"l":6,"t":0,"pf":2154.26,"pa":2026.74},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2140.86,"pa":1987.2},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":2065.02,"pa":2122.1},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":6,"w":7,"l":7,"t":0,"pf":2020.54,"pa":2063.06},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":7,"w":7,"l":7,"t":0,"pf":2179.14,"pa":2147.72},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":8,"w":7,"l":7,"t":0,"pf":1942,"pa":1950.68},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":1930.6,"pa":2052.48},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":2,"l":12,"t":0,"pf":1918.74,"pa":2161.3}],"games":[],"champion":{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":10,"l":4,"t":0,"pf":2102.84,"pa":1957.02}},{"leagueId":"nfl-3953561-2020","year":2020,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2400.54,"pa":2287.18},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":2,"w":8,"l":6,"t":0,"pf":2392.92,"pa":2336.26},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":9,"l":5,"t":0,"pf":2358.24,"pa":2213.2},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":4,"w":11,"l":3,"t":0,"pf":2553.9,"pa":2319.88},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":2350.96,"pa":2289.78},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":6,"w":8,"l":6,"t":0,"pf":2349.72,"pa":2334.2},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":5,"l":9,"t":0,"pf":2128.62,"pa":2328.28},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":2318.8,"pa":2439.36},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":9,"w":4,"l":10,"t":0,"pf":2116.86,"pa":2355.6},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":2272.58,"pa":2339.4}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2400.54,"pa":2287.18}},{"leagueId":"nfl-3953561-2021","year":2021,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":8,"l":7,"t":0,"pf":2606.76,"pa":2556.5},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":2,"w":8,"l":7,"t":0,"pf":2607.28,"pa":2517.12},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":11,"l":4,"t":0,"pf":2585.94,"pa":2382.74},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":4,"w":11,"l":4,"t":0,"pf":2643.96,"pa":2387.3},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":5,"w":6,"l":9,"t":0,"pf":2395.16,"pa":2496.88},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":6,"w":8,"l":7,"t":0,"pf":2422.02,"pa":2383.4},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":7,"w":8,"l":7,"t":0,"pf":2372,"pa":2418},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":8,"w":5,"l":10,"t":0,"pf":2412.98,"pa":2551.18},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":9,"w":5,"l":10,"t":0,"pf":2332.58,"pa":2472.16},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":10,"w":5,"l":10,"t":0,"pf":2278.78,"pa":2492.18}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":8,"l":7,"t":0,"pf":2606.76,"pa":2556.5}},{"leagueId":"nfl-3953561-2022","year":2022,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":6,"t":0,"pf":2697.46,"pa":2488.54},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":2,"w":7,"l":8,"t":0,"pf":2541.86,"pa":2459.02},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":10,"l":5,"t":0,"pf":2693.68,"pa":2529.96},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":4,"w":10,"l":5,"t":0,"pf":2381.48,"pa":2368.68},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":5,"w":6,"l":9,"t":0,"pf":2425.28,"pa":2456.76},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":6,"w":7,"l":8,"t":0,"pf":2481.24,"pa":2482.38},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":7,"l":8,"t":0,"pf":2389.88,"pa":2426.7},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":8,"w":7,"l":8,"t":0,"pf":2541.76,"pa":2562.14},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":9,"w":6,"l":9,"t":0,"pf":2328.18,"pa":2370.82},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":6,"l":9,"t":0,"pf":2154.18,"pa":2490}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":6,"t":0,"pf":2697.46,"pa":2488.54}}];
+const ARCHIVE = [{"leagueId":"nfl-3953561-2016","year":2016,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2110.04,"pa":1965.04},{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"Maggi","logo":"","rank":2,"w":10,"l":4,"t":0,"pf":2140.4,"pa":1900.76},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":9,"l":5,"t":0,"pf":1979.86,"pa":1885.68},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":4,"w":8,"l":6,"t":0,"pf":2093.42,"pa":1953.42},{"id":"archive:blacksheeps","name":"Black Sheeps","historicalName":"Black Sheep","aliases":["Black Sheep"],"owner":"Phil","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":1960.32,"pa":1874.92},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":6,"w":7,"l":7,"t":0,"pf":2041.48,"pa":2013.24},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":7,"w":7,"l":7,"t":0,"pf":1984.32,"pa":1992.78},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":8,"w":5,"l":9,"t":0,"pf":1932.44,"pa":2042.74},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":1881.78,"pa":2138.28},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1801.86,"pa":2159.06}],"games":[],"champion":{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2110.04,"pa":1965.04}},{"leagueId":"nfl-3953561-2017","year":2017,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"Maggi","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2204.42,"pa":1902.94},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":2,"w":10,"l":4,"t":0,"pf":1989.62,"pa":1812.62},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":7,"l":7,"t":0,"pf":2099.9,"pa":2083.32},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2079.06,"pa":1810.76},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":1845.46,"pa":1915.44},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":6,"w":6,"l":8,"t":0,"pf":1929.82,"pa":1925.9},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":6,"l":8,"t":0,"pf":1984.36,"pa":2020.32},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":1805.2,"pa":1885.5},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":9,"w":4,"l":10,"t":0,"pf":1929.7,"pa":2159.14},{"id":"archive:blacksheeps","name":"Black Sheeps","historicalName":"Black Sheep","aliases":["Black Sheep"],"owner":"Phil","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1616.36,"pa":1967.96}],"games":[],"champion":{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"Maggi","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2204.42,"pa":1902.94}},{"leagueId":"nfl-3953561-2018","year":2018,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2371.18,"pa":2032.56},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":2,"w":9,"l":5,"t":0,"pf":2210.38,"pa":2154.1},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":8,"l":6,"t":0,"pf":2395.28,"pa":2281.88},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2086.18,"pa":2126.8},{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"Maggi","logo":"","rank":5,"w":5,"l":9,"t":0,"pf":2105.54,"pa":2221.52},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":6,"w":8,"l":6,"t":0,"pf":2200.26,"pa":2110.94},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":7,"w":5,"l":9,"t":0,"pf":1996.2,"pa":2151.04},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":2128.94,"pa":2075.96},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":2055.12,"pa":2163.2},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1977.36,"pa":2208.44}],"games":[],"champion":{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2371.18,"pa":2032.56}},{"leagueId":"nfl-3953561-2019","year":2019,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":10,"l":4,"t":0,"pf":2102.84,"pa":1957.02},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":2,"w":7,"l":7,"t":0,"pf":2214.6,"pa":2200.3},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":3,"w":8,"l":6,"t":0,"pf":2154.26,"pa":2026.74},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2140.86,"pa":1987.2},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":2065.02,"pa":2122.1},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":6,"w":7,"l":7,"t":0,"pf":2020.54,"pa":2063.06},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":7,"w":7,"l":7,"t":0,"pf":2179.14,"pa":2147.72},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":8,"w":7,"l":7,"t":0,"pf":1942,"pa":1950.68},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":1930.6,"pa":2052.48},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":2,"l":12,"t":0,"pf":1918.74,"pa":2161.3}],"games":[],"champion":{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":10,"l":4,"t":0,"pf":2102.84,"pa":1957.02}},{"leagueId":"nfl-3953561-2020","year":2020,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2400.54,"pa":2287.18},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":2,"w":8,"l":6,"t":0,"pf":2392.92,"pa":2336.26},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":9,"l":5,"t":0,"pf":2358.24,"pa":2213.2},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":4,"w":11,"l":3,"t":0,"pf":2553.9,"pa":2319.88},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":2350.96,"pa":2289.78},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":6,"w":8,"l":6,"t":0,"pf":2349.72,"pa":2334.2},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":5,"l":9,"t":0,"pf":2128.62,"pa":2328.28},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":2318.8,"pa":2439.36},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":9,"w":4,"l":10,"t":0,"pf":2116.86,"pa":2355.6},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":2272.58,"pa":2339.4}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2400.54,"pa":2287.18}},{"leagueId":"nfl-3953561-2021","year":2021,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":8,"l":7,"t":0,"pf":2606.76,"pa":2556.5},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":2,"w":8,"l":7,"t":0,"pf":2607.28,"pa":2517.12},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":11,"l":4,"t":0,"pf":2585.94,"pa":2382.74},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":4,"w":11,"l":4,"t":0,"pf":2643.96,"pa":2387.3},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":5,"w":6,"l":9,"t":0,"pf":2395.16,"pa":2496.88},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":6,"w":8,"l":7,"t":0,"pf":2422.02,"pa":2383.4},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":7,"w":8,"l":7,"t":0,"pf":2372,"pa":2418},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":8,"w":5,"l":10,"t":0,"pf":2412.98,"pa":2551.18},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":9,"w":5,"l":10,"t":0,"pf":2332.58,"pa":2472.16},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":10,"w":5,"l":10,"t":0,"pf":2278.78,"pa":2492.18}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":8,"l":7,"t":0,"pf":2606.76,"pa":2556.5}},{"leagueId":"nfl-3953561-2022","year":2022,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":6,"t":0,"pf":2697.46,"pa":2488.54},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":2,"w":7,"l":8,"t":0,"pf":2541.86,"pa":2459.02},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":10,"l":5,"t":0,"pf":2693.68,"pa":2529.96},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":4,"w":10,"l":5,"t":0,"pf":2381.48,"pa":2368.68},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":5,"w":6,"l":9,"t":0,"pf":2425.28,"pa":2456.76},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":6,"w":7,"l":8,"t":0,"pf":2481.24,"pa":2482.38},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":7,"l":8,"t":0,"pf":2389.88,"pa":2426.7},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":8,"w":7,"l":8,"t":0,"pf":2541.76,"pa":2562.14},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":9,"w":6,"l":9,"t":0,"pf":2328.18,"pa":2370.82},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":6,"l":9,"t":0,"pf":2154.18,"pa":2490}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":6,"t":0,"pf":2697.46,"pa":2488.54}}];
 const DEFAULT_LEAGUE_ID = '1350774510785171456';
 const DB_KEY = 'leagueLegacySleeper_v1';
 let seasons = loadDB().filter(s => !isArchiveYear(s.year)).map(s=>String(s.leagueId)===DEFAULT_LEAGUE_ID&&!s.bracketValidated?{...s,games:s.games.filter(g=>!g.isPlayoff)}:s);
@@ -710,7 +726,7 @@ function renderChampions(identity) {
         const owner=s.champion.owner||(archived?profile?.owner||'':'');
         const ownerLabel=owner?' · '+esc(owner):archived?' · Manager nicht zugeordnet':'';
         return `<div class="champion" style="margin:9px 0"><div class="trophy">🏆</div><div><strong>${esc(profile?.name||s.champion.name)}</strong><small>${s.year} · Champion${ownerLabel}</small></div></div>`;
-      }).join('')+(champions.some(s=>s.provider==='nfl-archive')?'<p class="podium-notice">Archiv: Manager gemäß eindeutiger Zuordnung zu Sleeper.</p>':'')
+      }).join('')+(champions.some(s=>s.provider==='nfl-archive')?'<p class="podium-notice"></p>':'')
       : '<div class="empty">Noch kein Champion ermittelt.</div>';
     return;
   }
@@ -724,6 +740,87 @@ function renderChampions(identity) {
     const display=t?{...t,logo:t.logo||profile?.logo||'',owner:t.owner||(season?.provider==='nfl-archive'?profile?.owner||'':'')}:null;
     return `<div class="podium-row podium-${tone}"><div class="trophy" aria-hidden="true"><span class="cup">🏆</span></div><div class="podium-team"><span class="podium-label">${rank===1?'Champion':rank+'. Platz'}</span>${display?teamCell(display):'<span class="muted">Noch nicht entschieden / nicht überliefert</span>'}</div></div>`;
   }).join('')+'</div><p class="podium-notice">'+(season?.provider==='nfl-archive'?'Historische Endplatzierungen aus der ESPN-Abschlusstabelle; Manager gemäß Sleeper-Zuordnung.':'Endplatzierungen aus dem Sleeper-Playoff-Bracket. Offene oder nicht verfügbare Plätze bleiben frei.')+'</p>';
+}
+
+// Last place is a season result, not a weekly low or the loser of the consolation
+// bracket when lower-ranked teams did not participate.
+function resolveSeasonLoser(league,brackets,rosters,rosterOwnerMap,regularStandingsVerified) {
+  if(league?.status!=='complete'||!Array.isArray(rosters)||rosters.length<2) return null;
+  const count=rosters.length, settings=league.settings||{};
+  const matches=kind=>brackets.find(b=>b.kind===kind)?.matches||[];
+  const winnerBracket=matches('winners'),loserBracket=matches('losers');
+  const participants=arr=>new Set(arr.flatMap(m=>[m.t1,m.t2,m.w,m.l]).filter(id=>id!=null&&rosterOwnerMap[id]).map(String));
+  const winners=participants(winnerBracket),losers=participants(loserBracket);
+  const completed=m=>m&&m.w!=null&&m.l!=null&&String(m.w)!==String(m.l)&&rosterOwnerMap[m.w]&&rosterOwnerMap[m.l];
+  const result=(id,source)=>rosterOwnerMap[id]?{team:rosterOwnerMap[id],rank:count,source}:null;
+  // Official Regular Season standings; exclude playoff points and use Sleeper's PF tiebreaker.
+  const limit=Number(settings.playoff_week_start)-Number(settings.start_week||1);
+  const standings=rosters.map(r=>{
+    const st=r.settings||{};
+    const w=Number(st.wins),l=Number(st.losses),t=Number(st.ties??0);
+    const pf=st.fpts==null?NaN:Number(st.fpts)+Number(st.fpts_decimal||0)/100;
+    const pa=st.fpts_against==null?NaN:Number(st.fpts_against)+Number(st.fpts_against_decimal||0)/100;
+    return {id:String(r.roster_id),gp:w+l+t,pct:(w+.5*t)/(w+l+t),pf,pa};
+  });
+  const verified=regularStandingsVerified&&limit>0&&standings.every(t=>t.gp===limit&&Number.isFinite(t.pct)&&Number.isFinite(t.pf));
+  if(verified) standings.sort((a,b)=>b.pct-a.pct||b.pf-a.pf||(Number.isFinite(a.pa)&&Number.isFinite(b.pa)?b.pa-a.pa:0));
+  const last=standings.at(-1), previous=standings.at(-2);
+  const distinct=verified&&(last.pct!==previous.pct||last.pf!==previous.pf||(Number.isFinite(last.pa)&&Number.isFinite(previous.pa)&&last.pa!==previous.pa));
+  // In this league, 4 championship and 4 consolation entrants can leave ranks 9 and 10 outside.
+  // If the lowest regular-season team is outside both complete brackets, it stays last.
+  const both=new Set([...winners,...losers]);
+  const extra=count-both.size;
+  const playoffTeams=Number(settings.playoff_teams);
+  const bracketCoverage=winners.size===playoffTeams&&losers.size>0&&both.size===winners.size+losers.size;
+  if(distinct&&bracketCoverage&&extra>0&&standings.slice(-extra).every(t=>!both.has(t.id))) {
+    return result(last.id,'standings');
+  }
+  // A full lower bracket (or one consisting of the lowest-ranked regular-season teams)
+  // determines the final last place. Toilet Bowl progresses losers; consolation progresses winners.
+  const lowerBracketCoversBottom=bracketCoverage&&(both.size===count||
+    (verified&&standings.slice(-losers.size).every(t=>losers.has(t.id))));
+  if(lowerBracketCoversBottom&&loserBracket.length&&loserBracket.every(completed)) {
+    const target=Number(settings.playoff_type)===0?1:losers.size-1;
+    const games=loserBracket.filter(m=>Number(m.p)===target);
+    if(games.length===1) return result(games[0].l,'bracket');
+  }
+  // If no official final position can be reconstructed, label the regular-season result explicitly.
+  return distinct?result(last.id,'regular'):null;
+}
+function seasonLoser(season) {
+  if(!season) return null;
+  if(season.provider==='nfl-archive'){
+    const ranked=(season.teams||[]).filter(t=>Number.isInteger(Number(t.rank))&&Number(t.rank)>0);
+    const rank=Math.max(0,...ranked.map(t=>Number(t.rank)));
+    const last=ranked.filter(t=>Number(t.rank)===rank);
+    return ranked.length===season.teams.length&&rank===ranked.length&&last.length===1
+      ?{team:last[0],rank,source:'archive'}:null;
+  }
+  return season.status==='complete'?season.lastPlace||null:null;
+}
+function renderShitWall(identity) {
+  const box=document.getElementById('shitWall');
+  const heading=document.getElementById('shitWallHeading');
+  heading.textContent=selectedYear==='all'?'🚽 Shit Wall':'🚽 Shit Wall · '+selectedYear;
+  const entries=activeseasons().map(season=>({season,loser:seasonLoser(season)}))
+    .filter(x=>x.loser?.team).sort((a,b)=>b.season.year-a.season.year);
+  if(!entries.length){
+    const s=activeseasons()[0];
+    const message=selectedYear==='all'?'Noch kein Saisonletzter ermittelt.':
+      !s?'Keine Saisondaten vorhanden.':s.status&&s.status!=='complete'?'Saison noch nicht abgeschlossen.':
+      'Letzter Platz noch nicht verfügbar.';
+    box.innerHTML='<div class="empty">'+message+'</div>';
+    return;
+  }
+  box.innerHTML=entries.map(({season,loser})=>{
+    const t=loser.team,profile=identity.profiles.get(identity.resolve(t.id));
+    const archived=season.provider==='nfl-archive';
+    const owner=t.owner||(archived?profile?.owner||'':'');
+    const label=loser.source==='regular'?'Regular-Season-Letzter':loser.rank+'. Platz';
+    const display={...t,name:profile?.name||t.name,owner,logo:t.logo||profile?.logo||''};
+    if(selectedYear!=='all') return `<div class="podium-row shit-podium"><div class="trophy" aria-hidden="true">🚽</div><div class="podium-team"><span class="podium-label">${esc(label)}</span>${teamCell(display)}</div></div>`;
+    return `<div class="champion" style="margin:9px 0"><div class="trophy shit-trophy" aria-hidden="true">🚽</div><div><strong>${esc(display.name)}</strong><small>${season.year} · ${esc(label)}${owner?' · '+esc(owner):archived?' · Manager nicht zugeordnet':''}</small></div></div>`;
+  }).join('');
 }
 
 // Detail views are read-only and loaded only when opened; they do not change statistics.
@@ -1111,15 +1208,36 @@ function renderAllTimeTable(teams){
   document.getElementById('allTime').innerHTML=list.length?table(headers,list.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td></tr>`).join(''),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
 }
 
-function render() {
-  const sel = document.getElementById('seasonFilter');
-  if (sel) {
-    const years = combinedSeasons().sort((a, b) => b.year - a.year).map(s => String(s.year));
-    if (selectedYear !== 'all' && !years.includes(selectedYear)) selectedYear = 'all';
-    sel.innerHTML = `<option value="all">Alle Saisons (All-Time)</option>` + years.map(y => `<option value="${y}">Saison ${y}</option>`).join('');
-    sel.value = selectedYear;
+function syncSeasonFilters(){
+  const all=combinedSeasons().sort((a,b)=>b.year-a.year);
+  const years=[...new Set(all.map(s=>String(s.year)))];
+  if(selectedYear!=='all'&&!years.includes(selectedYear))selectedYear='all';
+  const options='<option value="all">Alle Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
+  for(const id of ['seasonFilter','recordsSeasonFilter','archiveSeasonFilter']){
+    const select=document.getElementById(id);
+    select.innerHTML=options;select.value=selectedYear;
   }
-
+  const scope=selectedYear==='all'?'All-Time':'Saison '+selectedYear;
+  const count=activeseasons().length+' von '+all.length+' Saisons';
+  for(const id of ['seasonCount','recordsSeasonCount','archiveSeasonCount']){
+    document.getElementById(id).textContent=count;
+  }
+  document.getElementById('overviewHeading').textContent='Hall of Fame · '+scope;
+  document.getElementById('recordsHeading').textContent='Die Rekorde · '+scope;
+  document.getElementById('archiveHeading').textContent='Saison-Archiv · '+scope;
+  document.getElementById('powerHeading').textContent=selectedYear==='all'?'All-Time Power Ranking':'Power Ranking · '+selectedYear;
+  document.getElementById('allTimeHeading').textContent=selectedYear==='all'?'Die ewige Tabelle':'Saisontabelle '+selectedYear;
+  document.getElementById('pointsNote').textContent=selectedYear==='all'?'Points For über alle Saisons':'Points For · Saison '+selectedYear;
+  const detail=document.getElementById('detailSeasonFilter');
+  detail.innerHTML=all.filter(seasonHasDetails).map(s=>'<option value="'+esc(s.year)+'">Saison '+esc(s.year)+'</option>').join('');
+  detail.value=selectedYear==='all'?'':selectedYear;
+}
+function selectSharedSeason(year){
+  selectedYear=String(year);
+  render();
+}
+function render() {
+  syncSeasonFilters();
   updateSeasonActions();
   const { teams, games } = aggregate();
   const sorted = Array.from(teams).filter(t=>t.gp).sort((a,b)=>b.w-a.w||b.winPct-a.winPct||b.pf-a.pf);
@@ -1147,6 +1265,7 @@ if (logoEl) {
 
   const identity=identityMap();
   renderChampions(identity);
+  renderShitWall(identity);
 
   document.getElementById('power').innerHTML = sorted.length
     ? sorted.map((t, i) => `<div class="rankrow"><span class="rank">${String(i + 1).padStart(2, "0")}</span><div>${teamCell(t)}<div class="bar"><span style="width:${Math.max(3, t.winPct * 100)}%"></span></div></div><strong>${(t.winPct * 100).toFixed(1)}%</strong></div>`).join('')
@@ -1156,8 +1275,8 @@ if (logoEl) {
 
       const scores = games
       .flatMap(g => [
-        { score: g.homeScore, name: g.homeName, opp: g.awayName, year: g.year, week: g.week },
-        { score: g.awayScore, name: g.awayName, opp: g.homeName, year: g.year, week: g.week }
+        { id: g.homeId, score: g.homeScore, name: g.homeName, opp: g.awayName, year: g.year, week: g.week },
+        { id: g.awayId, score: g.awayScore, name: g.awayName, opp: g.homeName, year: g.year, week: g.week }
       ])
       .sort((a, b) => b.score - a.score);
 
@@ -1179,25 +1298,31 @@ if (logoEl) {
           </div>`).join('')
       : '<div class="empty">Für diese Auswahl sind keine Einzelmatchups überliefert. Die historischen PF/PA sind weiterhin in der ewigen Tabelle enthalten.</div>';
 
-  const bestPF = teams.filter(t=>t.regGp).sort((a, b) => b.pf - a.pf);
-  const bestPA = teams.filter(t=>t.regGp).sort((a, b) => b.pa - a.pa);
-  const bestW = teams.filter(t=>t.gp).sort((a, b) => b.w - a.w);
-  const worstW = teams.filter(t=>t.gp).sort((a, b) => a.w - b.w);
-  const bestPct = Array.from(teams).filter(t => t.gp).sort((a, b) => b.winPct - a.winPct);
+  // Exclude these two former teams only from the two Record Book cards.
+  // Stable identities are resolved the same way as the all-time statistics.
+  const excludedRecordIds = new Set(['archive:allstars','archive:blacksheeps'].map(id=>identity.resolve(id)));
+  const recordTeams = teams.filter(t=>!excludedRecordIds.has(identity.resolve(t.id)));
+  const recordScores = scores.filter(t=>!excludedRecordIds.has(identity.resolve(t.id)));
+
+  const bestPF = recordTeams.filter(t=>t.regGp).sort((a, b) => b.pf - a.pf);
+  const bestPA = recordTeams.filter(t=>t.regGp).sort((a, b) => b.pa - a.pa);
+  const bestW = recordTeams.filter(t=>t.gp).sort((a, b) => b.w - a.w);
+  const worstW = recordTeams.filter(t=>t.gp).sort((a, b) => a.w - b.w);
+  const bestPct = recordTeams.filter(t => t.gp).sort((a, b) => b.winPct - a.winPct);
 
   document.getElementById('offenseRecords').innerHTML = bestPF.length && bestW.length
-    ? recordLine('Meiste Punkte For (Regular Season)', bestPF.at(0), fmtDec(bestPF.at(0).pf)) +
+    ? recordLine('Meiste points for (Regular Season)', bestPF.at(0), fmtDec(bestPF.at(0).pf)) +
       recordLine('Höchste Win-Rate', topTied(bestPct, t => t.winPct.toFixed(4)), bestPct.length ? (bestPct.at(0).winPct * 100).toFixed(1) + '%' : '—') +
       recordLine('Meiste Siege', topTied(bestW, t => t.w), bestW.at(0).w) +
-      recordLine('Meiste Punkte in einem Spiel', scores.at(0) ? { name: scores.at(0).name } : null, scores.at(0) ? fmtDec(scores.at(0).score) : '—')
+      recordLine('Meiste Punkte in einem Spiel', recordScores.at(0) ? { name: recordScores.at(0).name } : null, recordScores.at(0) ? fmtDec(recordScores.at(0).score) : '—')
     : '<div class="empty">Keine Daten</div>';
 
   document.getElementById('darkRecords').innerHTML = bestPA.length && worstW.length
     ? recordLine('Meiste Punkte Against (Regular Season)', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
       recordLine('Wenigste Siege', topTied(worstW, t => t.w), worstW.at(0).w) +
       recordLine('Meiste Niederlagen', topTied([...bestW].sort((a,b)=>b.l-a.l),t=>t.l), Math.max(...bestW.map(t=>t.l))) +
-      recordLine('Wenigste Punkte For (Regular Season)', bestPF.at(-1), fmtDec(bestPF.at(-1).pf)) +
-      recordLine('Niedrigster Score', scores.at(-1) ? { name: scores.at(-1).name } : null, scores.length ? fmtDec(scores.at(-1).score) : '—') +
+      recordLine('Wenigste points for (Regular Season)', bestPF.at(-1), fmtDec(bestPF.at(-1).pf)) +
+      recordLine('Niedrigster Score', recordScores.at(-1) ? { name: recordScores.at(-1).name } : null, recordScores.length ? fmtDec(recordScores.at(-1).score) : '—') +
       recordLine('Schlechteste Win-Rate', bestPct.length ? topTied(Array.from(bestPct).reverse(), t => t.winPct.toFixed(4)) : null, bestPct.length ? (bestPct.at(-1).winPct * 100).toFixed(1) + '%' : '—')
     : '<div class="empty">Keine Daten</div>';
 
@@ -1244,6 +1369,7 @@ function renderRivalries() {
   const selector=document.getElementById('rivalrySeasonFilter');
   selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
   selector.value=rivalryYear;
+  document.getElementById('rivalriesHeading').textContent='Erzfeinde (Sleeper) · '+(rivalryYear==='all'?'All-Time':'Saison '+rivalryYear);
   const list=rivalryYear==='all'?available:available.filter(s=>String(s.year)===rivalryYear);
   const games=allGames(identity,list).filter(g=>String(g.homeId)!==String(g.awayId));
   const names=new Map();
@@ -1295,14 +1421,16 @@ function renderRivalries() {
 
 function renderSeasons() {
   const el=document.getElementById('seasonArchive');
-  const sorted=combinedSeasons().sort((a,b)=>b.year-a.year);
+  const sorted=activeseasons().sort((a,b)=>b.year-a.year);
   const identity=identityMap();
   el.innerHTML=table(['Jahr','Liga','Quelle','Teams','Spiele','Platz 1 / Champion'],sorted.map(s=>{
     const archived=s.provider==='nfl-archive';
     const count=archived?historicGameCount([s]):s.regularStandingsVerified?(s.teams||[]).reduce((sum,t)=>sum+(t.regularRecord?.w||0)+(t.regularRecord?.l||0)+(t.regularRecord?.t||0),0)/2:(s.games||[]).filter(g=>!g.isPlayoff&&validGame(g)).length;
     return `<tr><td><strong>${s.year}</strong></td><td>${esc(s.name||s.leagueName||'KjG Atzen')}</td><td>${archived?'NFL.com / ESPN':'Sleeper'}</td><td class="num">${s.teams.length}</td><td class="num">${fmt(count)}</td><td>${s.champion?esc(identity.profiles.get(identity.resolve(s.champion.id))?.name || s.champion.name):'—'}</td></tr>`;
   }).join(''));
-  document.getElementById('archiveStandings').innerHTML=[...ARCHIVE].reverse().map(s=>
+  const archived=sorted.filter(s=>s.provider==='nfl-archive');
+  document.getElementById('archiveStandingsCard').hidden=!archived.length;
+  document.getElementById('archiveStandings').innerHTML=archived.map(s=>
     `<details ${String(s.year)===selectedYear?'open':''} style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">${s.year} · Platz 1: ${esc(s.champion.name)}</summary><p class="muted">Originale Endplatzierungen und Regular-Season-Bilanz (ESPN-Archiv). Unter dem heutigen Teamnamen steht ggf. der damalige Name.</p>${table(['Platz','Team','W-L-T','PF','PA','Diff.'],s.teams.map(t=>{
       const profile=identity.profiles.get(identity.resolve(t.id));
       const display={...t,logo:profile?.logo||'',owner:t.historicalName!==t.name?t.historicalName:''};
@@ -1429,6 +1557,7 @@ async function importSeason({automatic=false}={}) {
       const podium=sleeperPodium(winnersBracket,rosterOwnerMap);
       const champion=podium[1]||null;
       const playoffResults=confirmedPlayoffResults(brackets,rosterOwnerMap);
+      const lastPlace=resolveSeasonLoser(league,brackets,rosters,rosterOwnerMap,regularStandingsVerified);
 
 const seasonObj = {
   leagueId: String(league.league_id),
@@ -1440,6 +1569,8 @@ const seasonObj = {
   games,
   champion,
   podium,
+  status:league.status,
+  lastPlace,
   playoffWeeks,
   playoffResults,
   playoffStart,
@@ -1510,9 +1641,15 @@ document.getElementById('rivalrySeasonFilter')?.addEventListener('change',e=>{
   rivalryYear=e.target.value;
   renderRivalries();
 });
-document.getElementById('seasonFilter')?.addEventListener('change', (e) => {
-  selectedYear = e.target.value;
-  render();
+for(const id of ['seasonFilter','recordsSeasonFilter','archiveSeasonFilter']){
+  document.getElementById(id).addEventListener('change',e=>selectSharedSeason(e.target.value));
+}
+document.getElementById('detailSeasonFilter').addEventListener('change',e=>{
+  const mode=detailMode;
+  const season=combinedSeasons().find(s=>String(s.year)===e.target.value);
+  if(!mode||!seasonHasDetails(season))return;
+  selectSharedSeason(e.target.value);
+  openSeasonDetail(mode);
 });
 
 document.getElementById('exportBtn')?.addEventListener('click', () => {
