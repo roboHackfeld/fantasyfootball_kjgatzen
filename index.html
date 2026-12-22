@@ -202,6 +202,106 @@ footer{color:#a2afa7}
 }
 @media(min-width:601px){.mobile-table-hint{display:none}}
 @media(max-width:350px){.stats{grid-template-columns:minmax(0,1fr)}nav .tab{font-size:12px}}
+/* Saisonbezogene Detailansichten */
+.season-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.season-action-label{color:var(--muted);font-size:12px;font-weight:700;margin-right:4px}
+.season-actions button span{margin-left:7px;color:var(--gold)}
+.detail-back{margin-bottom:13px}
+.detail-tabs{display:flex;gap:8px;margin-bottom:14px}
+.detail-tabs [aria-pressed="true"]{background:#46584d;border-color:#789d87;color:var(--text)}
+.detail-filters{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.detail-filters .field{flex:1;min-width:145px}.detail-filters select{width:100%}
+.detail-caption{font-size:12px;color:var(--muted);margin:8px 0}
+.retry-detail{display:block;margin:10px auto 0}
+.week-controls{display:flex;align-items:end;justify-content:center;gap:12px;margin-bottom:14px}
+.week-controls .field{width:min(320px,100%);min-width:0}.week-controls select{width:100%}
+.matchup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.matchup-card{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden;min-width:0}
+.matchup-card[open]{border-color:#738b7d;grid-column:1/-1}
+.matchup-card summary{display:block;padding:15px;cursor:pointer;list-style:none}
+.matchup-card summary::-webkit-details-marker{display:none}
+.matchup-card summary:hover{background:#303a35}
+.matchup-summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.matchup-side{display:flex;align-items:center;flex-direction:column;gap:9px;min-width:0;text-align:center}
+.matchup-side .team{flex-direction:column;text-align:center;min-width:0;font-size:13px}
+.matchup-side .team>span{align-items:center;overflow-wrap:anywhere;max-width:100%}
+.matchup-side .logo{width:38px;height:38px}
+.matchup-score{font-size:23px;font-variant-numeric:tabular-nums;color:var(--text)}
+.matchup-vs{font-size:11px;color:var(--muted);font-weight:800}
+.matchup-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:12px;color:var(--muted);font-size:11px}
+.matchup-expand{color:var(--gold);font-weight:700}.matchup-card[open] .matchup-expand{font-size:0}.matchup-card[open] .matchup-expand:after{font-size:11px;content:"Zuklappen ▴"}
+.matchup-lineups{padding:0 15px 15px}
+.lineup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lineup-grid h4{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
+.lineup-table td:first-child{overflow-wrap:anywhere}
+.position-tag{display:inline-block;background:var(--panel2);border-radius:5px;padding:2px 4px;font-size:10px;color:var(--gold)}
+@media(max-width:850px){.matchup-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .season-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .season-action-label{grid-column:1/-1}
+ .season-actions button{width:100%;font-size:12px;padding:9px 5px}
+ .detail-tabs button{flex:1}
+ .detail-filters{display:grid;grid-template-columns:minmax(0,1fr)}
+ .week-controls{gap:8px;padding:10px}.week-controls button{min-width:44px}
+ .matchup-card summary{padding:12px}
+ .matchup-summary{gap:7px}.matchup-score{font-size:21px}
+ .matchup-lineups{padding:0 12px 12px}.lineup-grid{grid-template-columns:minmax(0,1fr)}
+}
+/* Prominente Saisonwahl und eigenständiges Draft Board */
+.season-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:center;padding:11px 14px;background:#303c34;border:1px solid #728c7a;border-radius:12px;min-width:290px;box-shadow:0 2px 9px #0e17134d}
+.season-picker>label{grid-column:1/-1;color:var(--gold);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.season-picker select{grid-column:1/-1;background:#202923;border:1px solid #91ad9a;min-height:44px;font-size:16px;font-weight:750;width:100%;padding:10px 12px;cursor:pointer}
+.season-picker .pill{grid-column:1/-1;justify-self:start}
+.draft-view-switch{display:flex;gap:7px;margin:0 0 12px}
+.draft-view-switch [aria-pressed="true"]{background:#46584d;border-color:#789d87;color:var(--text)}
+.player-avatar{width:37px;height:37px;display:inline-grid;place-items:center;overflow:hidden;border-radius:8px;background:#35453d;flex:none}
+.player-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.player-fallback{font-size:10px;font-weight:800;color:#bbd4c3}
+.player-name-cell{display:flex;gap:8px;align-items:center;min-width:0}
+.player-name-cell>span:last-child{min-width:0;overflow-wrap:anywhere}
+.draft-board-scroll{max-width:100%;overflow:auto;max-height:75vh;scrollbar-color:#70867b #2b3530;border:1px solid var(--line);border-radius:11px}
+.draft-board{border-collapse:separate;border-spacing:4px;width:max-content;min-width:100%;font-size:12px}
+.draft-board th,.draft-board td{width:150px;min-width:150px;max-width:150px;padding:0;border:0;text-align:left;vertical-align:top}
+.draft-board thead th{position:sticky;top:0;z-index:3;padding:10px 7px;background:#29342e;border-radius:7px;color:var(--text)}
+.draft-board .board-round{position:sticky;left:0;z-index:2;min-width:39px;width:39px;max-width:39px;text-align:center;padding:8px 4px;background:#29342e;vertical-align:middle;border-radius:6px;color:var(--muted)}
+.draft-board thead .board-round{z-index:4}
+.draft-board th .team{font-size:11px;gap:5px;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.draft-board th .team>span{min-width:0}
+.draft-board th .logo{width:25px;height:25px;border-radius:6px}
+.board-pick{background:#34413a;border:1px solid #4d5c51;border-left:3px solid #84968a;border-radius:8px;padding:7px;min-height:91px}
+.board-pick+.board-pick{margin-top:4px}
+.board-pick.pos-QB{border-left-color:#d4a36f}.board-pick.pos-RB{border-left-color:#8ec4a5}.board-pick.pos-WR{border-left-color:#91b7d1}.board-pick.pos-TE{border-left-color:#c3a9d8}.board-pick.pos-K{border-left-color:#c9c594}.board-pick.pos-DL,.board-pick.pos-DE,.board-pick.pos-DT,.board-pick.pos-LB,.board-pick.pos-DB,.board-pick.pos-CB,.board-pick.pos-S,.board-pick.pos-DEF{border-left-color:#d49b9b}
+.board-pick-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);gap:4px}
+.board-player{display:flex;gap:5px;align-items:center;margin:5px 0;overflow-wrap:anywhere}
+.board-player strong{font-size:11px;line-height:1.2;min-width:0}
+.board-player .player-avatar{width:31px;height:31px;border-radius:6px}
+.board-pick-meta,.board-trade,.board-hint{font-size:10px;color:var(--muted)}
+.board-trade{color:var(--gold);overflow-wrap:anywhere}
+.board-hint{font-size:12px;margin:8px 0 0}
+.lineup-table .player-avatar{width:32px;height:32px}
+@media(max-width:600px){.season-picker{width:100%;min-width:0;padding:12px}.season-picker select{font-size:16px;min-height:48px}.draft-view-switch button{flex:1}.draft-board-scroll{max-height:65vh}.draft-board th,.draft-board td{min-width:132px;width:132px;max-width:132px}.draft-board .board-round{min-width:34px;width:34px;max-width:34px}}
+/* Fit the complete board into a desktop viewport; preserve swipeable wide cards on phones. */
+@media(min-width:950px){
+ .draft-board-scroll{width:100%;max-width:100%;overflow:auto}
+ .draft-board{width:100%;min-width:100%;table-layout:fixed;border-spacing:3px}
+ .draft-board th,.draft-board td{width:auto;min-width:0;max-width:none;overflow-wrap:anywhere}
+ .draft-board .board-round{width:32px;min-width:32px;max-width:32px}
+ .draft-board thead th{padding:9px 3px}
+ .draft-board th .team{flex-direction:column;align-items:center;text-align:center;gap:4px;font-size:10px;line-height:1.2}
+ .draft-board th .team>span{align-items:center;width:100%;overflow-wrap:anywhere}
+ .draft-board th .logo{width:24px;height:24px}
+ .board-pick{padding:5px;min-height:91px}
+ .board-pick-top{gap:2px;font-size:9px}
+ .board-player{gap:4px;align-items:center;min-width:0}
+ .board-player .player-avatar{width:24px;height:24px;flex-shrink:0}
+ .board-player strong{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+ .board-pick-meta,.board-trade{font-size:9px}
+ .board-hint{display:none}
+}
+@media(min-width:950px) and (max-width:1190px){
+ .board-player{flex-direction:column;align-items:flex-start}
+ .board-pick{padding:4px}
+}
 </style>
 </head>
 <body>
@@ -214,25 +314,51 @@ footer{color:#a2afa7}
 </header>
 <main>
 <section class="page active" id="overview">
- <div class="section-head"><div><div class="eyebrow">The legacy</div><h2>Hall of Fame</h2><p>League History · Saisonfilter gilt für Übersicht, Rekorde und Erzfeinde.</p></div><div class="controls">
+ <div class="section-head"><div><div class="eyebrow">The legacy</div><h2>Hall of Fame</h2><p>League History · Saisonfilter gilt für Übersicht und Rekorde.</p></div><div class="controls season-picker">
+  <label for="seasonFilter">Saison auswählen</label>
   <select id="seasonFilter" aria-label="Saison auswählen">
     <option value="all">Alle Saisons (All-Time)</option>
   </select>
   <span class="pill" id="seasonCount">0 Saisons geladen</span>
 </div></div>
+ <div class="season-actions" id="seasonActions" hidden>
+  <span class="season-action-label" id="seasonActionsYear"></span>
+  <button class="secondary" type="button" id="openDraft">Draft ansehen <span aria-hidden="true">→</span></button>
+  <button class="secondary" type="button" id="openMatchups">Weekly Matchups <span aria-hidden="true">→</span></button>
+ </div>
  <div class="grid stats">
-  <div class="card"><div class="stat-label">Gespielte Matchups</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note" id="gamesNote">Bekannte Spiele</div></div>
+  <div class="card"><div class="stat-label">Regular-Season-Matchups</div><div class="stat-value" id="gamesStat">—</div><div class="stat-note" id="gamesNote">Bekannte Spiele</div></div>
   <div class="card"><div class="stat-label">Alle Punkte erzielt (Regular Season)</div><div class="stat-value" id="pointsStat">—</div><div class="stat-note">Points For über alle Saisons</div></div>
   <div class="card"><div class="stat-label">Siegreichstes Team</div><div class="stat-value" id="winsStat">—</div><div class="stat-note" id="winsNote">Meiste Siege insgesamt</div></div>
   <div class="card"><div class="stat-label">Höchster Wochen-Score</div><div class="stat-value" id="highStat">—</div><div class="stat-note" id="highNote">Bisheriger Rekord</div></div>
  </div>
  <div class="grid two">
   <div class="card"><h3 id="championsHeading">🏆 Championship Wall</h3><div id="champions" class="empty">Noch keine Daten. Importiere deine erste Sleeper-Saison.</div></div>
-  <div class="card"><h3>All-Time Power Ranking</h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
+  <div class="card"><h3>All-Time Power Ranking <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
  </div>
  <div class="grid two" style="margin-top:14px">
-  <div class="card"><h3>Die ewige Tabelle</h3><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
+  <div class="card"><h3>Die ewige Tabelle <span class="pill">Regular Season</span></h3><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
   <div class="card"><h3>Legendäre Wochen</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
+ </div>
+</section>
+<section class="page" id="seasonDetails">
+ <div class="section-head"><div><button class="secondary detail-back" type="button" id="detailBack">← Zur Saisonübersicht</button><h2 id="detailHeading">Saisondetails</h2></div></div>
+ <div class="detail-tabs"><button type="button" id="detailDraftBtn" class="secondary" aria-pressed="false">Draft</button><button type="button" id="detailMatchupBtn" class="secondary" aria-pressed="false">Weekly Matchups</button></div>
+ <div class="card" id="draftPane" hidden>
+  <div class="detail-filters" id="draftControls" hidden>
+   <div class="field"><label for="draftSelect">Draft</label><select id="draftSelect"></select></div>
+   <div class="field"><label for="draftRound">Runde</label><select id="draftRound"><option value="all">Alle Runden</option></select></div>
+  </div>
+  <div class="draft-view-switch" id="draftViewSwitch" hidden><button type="button" class="secondary" id="draftListMode" aria-pressed="false">Listenansicht</button><button type="button" class="secondary" id="draftBoardMode" aria-pressed="true">Draft Board</button></div>
+  <div id="draftResults" aria-live="polite"></div>
+ </div>
+ <div id="matchupPane" hidden>
+  <div class="week-controls card" id="weekControls" hidden>
+   <button class="secondary" type="button" id="previousWeek" aria-label="Vorherige Woche">←</button>
+   <div class="field"><label for="matchupWeek">Spielwoche</label><select id="matchupWeek"></select></div>
+   <button class="secondary" type="button" id="nextWeek" aria-label="Nächste Woche">→</button>
+  </div>
+  <div id="weeklyMatchupResults"></div>
  </div>
 </section>
 <section class="page" id="records">
@@ -241,10 +367,11 @@ footer{color:#a2afa7}
   <div class="card"><h3>🔥🔥🔥</h3><div id="offenseRecords" class="empty">Importiere Daten, um Rekorde zu berechnen.</div></div>
   <div class="card"><h3>📉 Die dunkle Seite</h3><div id="darkRecords" class="empty">Noch keine Rekorde verfügbar.</div></div>
  </div>
- <div class="card" style="margin-top:14px"><h3>Team-Statistiken im Überblick</h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
+ <div class="card" style="margin-top:14px"><h3>Team-Statistiken im Überblick <span class="pill">Regular Season</span></h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
 </section>
 <section class="page" id="rivalries">
- <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2>Erzfeinde (Sleeper)</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div></div>
+ <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2>Erzfeinde (Sleeper)</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div>
+ <div class="controls season-picker"><label for="rivalrySeasonFilter">Saison auswählen</label><select id="rivalrySeasonFilter"><option value="all">Alle Sleeper-Saisons (All-Time)</option></select><span class="pill" id="rivalrySeasonCount">0 Duelle</span></div></div>
  <div class="notice">Nur tatsächlich überlieferte direkte Matchups (Sleeper). Für NFL.com 2016–2022 fehlen Einzelspiele; sie zählen nicht in die Head-to-Head-Bilanz ein. Die Matrix zeigt Siege–Niederlagen–Unentschieden aus Sicht des Zeilenteams.</div>
  <div class="card"><h3>Größte Rivalitäten</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
  <div class="card" style="margin-top:14px"><h3>Head-to-Head Matrix</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
@@ -291,9 +418,10 @@ footer{color:#a2afa7}
 const ARCHIVE = [{"leagueId":"nfl-3953561-2016","year":2016,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2110.04,"pa":1965.04},{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":2,"w":10,"l":4,"t":0,"pf":2140.4,"pa":1900.76},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":9,"l":5,"t":0,"pf":1979.86,"pa":1885.68},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":4,"w":8,"l":6,"t":0,"pf":2093.42,"pa":1953.42},{"id":"archive:blacksheeps","name":"Black Sheeps","historicalName":"Black Sheep","aliases":["Black Sheep"],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":1960.32,"pa":1874.92},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":6,"w":7,"l":7,"t":0,"pf":2041.48,"pa":2013.24},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":7,"w":7,"l":7,"t":0,"pf":1984.32,"pa":1992.78},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":8,"w":5,"l":9,"t":0,"pf":1932.44,"pa":2042.74},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":1881.78,"pa":2138.28},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1801.86,"pa":2159.06}],"games":[],"champion":{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2110.04,"pa":1965.04}},{"leagueId":"nfl-3953561-2017","year":2017,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2204.42,"pa":1902.94},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":2,"w":10,"l":4,"t":0,"pf":1989.62,"pa":1812.62},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":7,"l":7,"t":0,"pf":2099.9,"pa":2083.32},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2079.06,"pa":1810.76},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":1845.46,"pa":1915.44},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":6,"w":6,"l":8,"t":0,"pf":1929.82,"pa":1925.9},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":6,"l":8,"t":0,"pf":1984.36,"pa":2020.32},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":1805.2,"pa":1885.5},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":9,"w":4,"l":10,"t":0,"pf":1929.7,"pa":2159.14},{"id":"archive:blacksheeps","name":"Black Sheeps","historicalName":"Black Sheep","aliases":["Black Sheep"],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1616.36,"pa":1967.96}],"games":[],"champion":{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2204.42,"pa":1902.94}},{"leagueId":"nfl-3953561-2018","year":2018,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2371.18,"pa":2032.56},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":2,"w":9,"l":5,"t":0,"pf":2210.38,"pa":2154.1},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":8,"l":6,"t":0,"pf":2395.28,"pa":2281.88},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2086.18,"pa":2126.8},{"id":"archive:allstars","name":"Allstars","historicalName":"AllStars","aliases":["AllStars"],"owner":"","logo":"","rank":5,"w":5,"l":9,"t":0,"pf":2105.54,"pa":2221.52},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":6,"w":8,"l":6,"t":0,"pf":2200.26,"pa":2110.94},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":7,"w":5,"l":9,"t":0,"pf":1996.2,"pa":2151.04},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":2128.94,"pa":2075.96},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":2055.12,"pa":2163.2},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":1977.36,"pa":2208.44}],"games":[],"champion":{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":1,"w":11,"l":3,"t":0,"pf":2371.18,"pa":2032.56}},{"leagueId":"nfl-3953561-2019","year":2019,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":10,"l":4,"t":0,"pf":2102.84,"pa":1957.02},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":2,"w":7,"l":7,"t":0,"pf":2214.6,"pa":2200.3},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":3,"w":8,"l":6,"t":0,"pf":2154.26,"pa":2026.74},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":4,"w":10,"l":4,"t":0,"pf":2140.86,"pa":1987.2},{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":2065.02,"pa":2122.1},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":6,"w":7,"l":7,"t":0,"pf":2020.54,"pa":2063.06},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":7,"w":7,"l":7,"t":0,"pf":2179.14,"pa":2147.72},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":8,"w":7,"l":7,"t":0,"pf":1942,"pa":1950.68},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":9,"w":5,"l":9,"t":0,"pf":1930.6,"pa":2052.48},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":2,"l":12,"t":0,"pf":1918.74,"pa":2161.3}],"games":[],"champion":{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":1,"w":10,"l":4,"t":0,"pf":2102.84,"pa":1957.02}},{"leagueId":"nfl-3953561-2020","year":2020,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2400.54,"pa":2287.18},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":2,"w":8,"l":6,"t":0,"pf":2392.92,"pa":2336.26},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":9,"l":5,"t":0,"pf":2358.24,"pa":2213.2},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":4,"w":11,"l":3,"t":0,"pf":2553.9,"pa":2319.88},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":5,"w":7,"l":7,"t":0,"pf":2350.96,"pa":2289.78},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":6,"w":8,"l":6,"t":0,"pf":2349.72,"pa":2334.2},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":5,"l":9,"t":0,"pf":2128.62,"pa":2328.28},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":8,"w":6,"l":8,"t":0,"pf":2318.8,"pa":2439.36},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":9,"w":4,"l":10,"t":0,"pf":2116.86,"pa":2355.6},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":10,"w":3,"l":11,"t":0,"pf":2272.58,"pa":2339.4}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":5,"t":0,"pf":2400.54,"pa":2287.18}},{"leagueId":"nfl-3953561-2021","year":2021,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":8,"l":7,"t":0,"pf":2606.76,"pa":2556.5},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":2,"w":8,"l":7,"t":0,"pf":2607.28,"pa":2517.12},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":3,"w":11,"l":4,"t":0,"pf":2585.94,"pa":2382.74},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":4,"w":11,"l":4,"t":0,"pf":2643.96,"pa":2387.3},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":5,"w":6,"l":9,"t":0,"pf":2395.16,"pa":2496.88},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":6,"w":8,"l":7,"t":0,"pf":2422.02,"pa":2383.4},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":7,"w":8,"l":7,"t":0,"pf":2372,"pa":2418},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":8,"w":5,"l":10,"t":0,"pf":2412.98,"pa":2551.18},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":9,"w":5,"l":10,"t":0,"pf":2332.58,"pa":2472.16},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":10,"w":5,"l":10,"t":0,"pf":2278.78,"pa":2492.18}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":8,"l":7,"t":0,"pf":2606.76,"pa":2556.5}},{"leagueId":"nfl-3953561-2022","year":2022,"name":"KjG Atzen","provider":"nfl-archive","teams":[{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":6,"t":0,"pf":2697.46,"pa":2488.54},{"id":"archive:arizonabachkippe","name":"Arizona Bachkippe","historicalName":"Bananenbieger","aliases":["Bananenbieger"],"owner":"","logo":"","rank":2,"w":7,"l":8,"t":0,"pf":2541.86,"pa":2459.02},{"id":"archive:flamingorockets","name":"FlamingoRockets","historicalName":"tortuga89s","aliases":["Tortuga89ers","tortuga89s"],"owner":"","logo":"","rank":3,"w":10,"l":5,"t":0,"pf":2693.68,"pa":2529.96},{"id":"archive:robobears","name":"RoboBears","historicalName":"RoboBears","aliases":[],"owner":"","logo":"","rank":4,"w":10,"l":5,"t":0,"pf":2381.48,"pa":2368.68},{"id":"archive:littlejesojsfluffycats","name":"Little jesojs FluffyCats","historicalName":"LittleJesojs FluffyCats","aliases":["LittleJesojs FluffyCats"],"owner":"","logo":"","rank":5,"w":6,"l":9,"t":0,"pf":2425.28,"pa":2456.76},{"id":"archive:luschekowskihornets","name":"Luschekowski Hornets","historicalName":"Luscheskowski Hornets","aliases":["Luscheskowski Hornets"],"owner":"","logo":"","rank":6,"w":7,"l":8,"t":0,"pf":2481.24,"pa":2482.38},{"id":"archive:buttcheeksuniversity","name":"Butt Cheeks University","historicalName":"Butt Cheeks University","aliases":[],"owner":"","logo":"","rank":7,"w":7,"l":8,"t":0,"pf":2389.88,"pa":2426.7},{"id":"archive:bigberthas","name":"Big Berthas","historicalName":"Superfat Skuubis","aliases":["Superfat Skubies","Superfat Skuubis"],"owner":"","logo":"","rank":8,"w":7,"l":8,"t":0,"pf":2541.76,"pa":2562.14},{"id":"archive:hooliganse","name":"Hooligänse","historicalName":"Team Sevbi","aliases":["Team Sevbi"],"owner":"","logo":"","rank":9,"w":6,"l":9,"t":0,"pf":2328.18,"pa":2370.82},{"id":"archive:gimpelspeedshop","name":"Gimpel Speedshop","historicalName":"Gimpel Speedshop","aliases":[],"owner":"","logo":"","rank":10,"w":6,"l":9,"t":0,"pf":2154.18,"pa":2490}],"games":[],"champion":{"id":"archive:barstienators","name":"Barstienators","historicalName":"Barstienators","aliases":[],"owner":"","logo":"","rank":1,"w":9,"l":6,"t":0,"pf":2697.46,"pa":2488.54}}];
 const DEFAULT_LEAGUE_ID = '1350774510785171456';
 const DB_KEY = 'leagueLegacySleeper_v1';
-let seasons = loadDB().filter(s => !isArchiveYear(s.year));
+let seasons = loadDB().filter(s => !isArchiveYear(s.year)).map(s=>String(s.leagueId)===DEFAULT_LEAGUE_ID&&!s.bracketValidated?{...s,games:s.games.filter(g=>!g.isPlayoff)}:s);
 let busy = false;
 let selectedYear = 'all';
+let rivalryYear = 'all';
 
 // Nur eine lokale Bedienungssperre für GitHub Pages – keine serverseitige Authentifizierung.
 // Das Kennwort wird nicht im Klartext gespeichert. Sperre wird nach Neuladen zurückgesetzt.
@@ -443,11 +571,12 @@ function teamLogo(t) {
 function validGame(g) {
   return g.homeId != null && g.awayId != null && String(g.homeId)!==String(g.awayId) && Number.isFinite(Number(g.homeScore)) && Number.isFinite(Number(g.awayScore)) && Number(g.homeScore)>0 && Number(g.awayScore)>0;
 }
-function allGames(identity=identityMap()) {
-  return activeseasons().flatMap(s => (s.games || []).filter(validGame).map(g=>({...g,year:s.year,homeId:identity.resolve(g.homeId),awayId:identity.resolve(g.awayId),homeScore:Number(g.homeScore),awayScore:Number(g.awayScore)})));
+function allGames(identity=identityMap(),seasonList=activeseasons()) {
+  return seasonList.flatMap(s => (s.games || []).filter(validGame).map(g=>({...g,year:s.year,homeId:identity.resolve(g.homeId),awayId:identity.resolve(g.awayId),homeScore:Number(g.homeScore),awayScore:Number(g.awayScore)})));
 }
 function aggregate() {
-  const identity=identityMap(), teams=Object.create(null), games=allGames(identity);
+  const identity=identityMap(), teams=Object.create(null), games=allGames(identity), verifiedRecordKeys=new Set();
+  const recordKey=(year,id)=>String(year)+':'+identity.resolve(id);
   const get=id=> {
     id=identity.resolve(id);
     return teams[id] || (teams[id]={id,name:id,owner:'',logo:'',w:0,l:0,t:0,pf:0,pa:0,gp:0,regGp:0,high:-Infinity,low:Infinity,seasonCount:new Set()});
@@ -463,18 +592,25 @@ function aggregate() {
       a.w+=t.w; a.l+=t.l; a.t+=t.t;
       a.gp+=t.w+t.l+t.t; a.regGp+=t.w+t.l+t.t;
       a.pf+=t.pf; a.pa+=t.pa;
+    }else if(s.regularStandingsVerified&&t.regularRecord){
+      const r=t.regularRecord;
+      if([r.w,r.l,r.t].every(v=>Number.isInteger(v)&&v>=0)){
+        a.w+=r.w;a.l+=r.l;a.t+=r.t;a.gp+=r.w+r.l+r.t;verifiedRecordKeys.add(recordKey(s.year,t.id));
+      }
     }
   }
   for(const g of games) {
     const a=get(g.homeId),b=get(g.awayId);
-    a.gp++;b.gp++;
     a.high=Math.max(a.high,g.homeScore);a.low=Math.min(a.low,g.homeScore);
     b.high=Math.max(b.high,g.awayScore);b.low=Math.min(b.low,g.awayScore);
     a.seasonCount.add(g.year);b.seasonCount.add(g.year);
-    if(g.homeScore>g.awayScore){a.w++;b.l++}
-    else if(g.homeScore<g.awayScore){b.w++;a.l++}
-    else {a.t++;b.t++}
     if(!g.isPlayoff){
+      const applyRecord=(team,id,own,opp)=>{
+        if(verifiedRecordKeys.has(recordKey(g.year,id)))return;
+        team.gp++;if(own>opp)team.w++;else if(own<opp)team.l++;else team.t++;
+      };
+      applyRecord(a,g.homeId,g.homeScore,g.awayScore);
+      applyRecord(b,g.awayId,g.awayScore,g.homeScore);
       a.regGp++;b.regGp++;a.pf+=g.homeScore;a.pa+=g.awayScore;b.pf+=g.awayScore;b.pa+=g.homeScore;
     }
   }
@@ -582,6 +718,319 @@ function renderChampions(identity) {
   }).join('')+'</div><p class="podium-notice">'+(season?.provider==='nfl-archive'?'Historische Endplatzierungen aus der ESPN-Abschlusstabelle; Manager gemäß Sleeper-Zuordnung.':'Endplatzierungen aus dem Sleeper-Playoff-Bracket. Offene oder nicht verfügbare Plätze bleiben frei.')+'</p>';
 }
 
+// Detail views are read-only and loaded only when opened; they do not change statistics.
+const detailRequests=new Map();
+let detailMode=null, detailYear=null, detailToken=0, draftToken=0, activeDrafts=[], activePicks=[], draftView="board";
+let playerNamesPromise=null;
+function getDetailSeason(){return combinedSeasons().find(s=>String(s.year)===String(detailYear));}
+function seasonHasDetails(s){return !!s && s.provider!=='nfl-archive' && /^\d+$/.test(String(s.leagueId));}
+function updateSeasonActions(){
+  const s=selectedYear==='all'?null:activeseasons()[0];
+  const actions=document.getElementById('seasonActions');
+  const available=seasonHasDetails(s);
+  actions.hidden=!s;
+  document.getElementById('openDraft').hidden=!available;
+  document.getElementById('openMatchups').hidden=!available;
+  document.getElementById('seasonActionsYear').textContent=available?'Saison '+s.year:s?'Draft und Weekly Matchups: nicht im Archiv verfügbar.':'';
+}
+function cachedDetail(path){
+  if(!detailRequests.has(path)){
+    const request=sleeper(path).catch(err=>{detailRequests.delete(path);throw err;});
+    detailRequests.set(path,request);
+  }
+  return detailRequests.get(path);
+}
+function openSeasonDetail(mode){
+  const s=selectedYear==='all'?null:activeseasons()[0];
+  if(!seasonHasDetails(s))return;
+  detailYear=String(s.year);
+  detailMode=mode;
+  const token=++detailToken;
+  document.getElementById('detailHeading').textContent='Saison '+s.year+' · '+(mode==='draft'?'Draft':'Weekly Matchups');
+  document.getElementById('draftPane').hidden=mode!=='draft';
+  document.getElementById('matchupPane').hidden=mode!=='matchups';
+  document.getElementById('detailDraftBtn').setAttribute('aria-pressed',String(mode==='draft'));
+  document.getElementById('detailMatchupBtn').setAttribute('aria-pressed',String(mode==='matchups'));
+  activateTab('seasonDetails');
+  if(typeof window!=='undefined')window.scrollTo(0,0);
+  if(mode==='draft')loadDrafts(s,token);
+  else renderWeekOptions(s);
+}
+function detailIsCurrent(token,mode){return token===detailToken && detailMode===mode;}
+function detailTeam(season,rosterId,ownerId,defaultName){
+  const team=(season.teams||[]).find(t=>rosterId!=null&&String(t.rosterId)===String(rosterId))
+    ||(season.teams||[]).find(t=>ownerId!=null&&String(t.id)===String(ownerId));
+  return team||{id:String(ownerId??rosterId??''),name:defaultName||('Team '+(rosterId??'—')),owner:'',logo:''};
+}
+function draftPickName(p){
+  const m=p.metadata||{};
+  return [m.first_name,m.last_name].filter(Boolean).join(' ')||m.full_name||m.name||(p.player_id?'Spieler '+p.player_id:'—');
+}
+async function loadDrafts(s,token){
+  const draftSelect=document.getElementById('draftSelect');
+  const box=document.getElementById('draftResults');
+  document.getElementById('draftControls').hidden=true;
+  document.getElementById('draftViewSwitch').hidden=true;
+  activeDrafts=[];activePicks=[];
+  box.innerHTML='<div class="empty">Drafts werden geladen …</div>';
+  try{
+    const list=await cachedDetail('/league/'+encodeURIComponent(s.leagueId)+'/drafts');
+    if(!detailIsCurrent(token,'draft'))return;
+    if(!Array.isArray(list))throw Error('Ungültige Draft-Daten');
+    activeDrafts=list.filter(d=>d?.draft_id && /^\d+$/.test(String(d.draft_id)));
+    if(!activeDrafts.length){box.innerHTML='<div class="empty">Für diese Saison sind keine Drafts verfügbar.</div>';return;}
+    draftSelect.innerHTML=activeDrafts.map((d,i)=>{
+      const name=d.metadata?.name||((activeDrafts.length>1?'Draft '+(i+1):'Draft'));
+      const kind=d.type==='auction'?'Auction':d.type==='snake'?'Snake':d.type==='linear'?'Linear':'';
+      const date=Number(d.start_time)>0?new Date(Number(d.start_time)).toLocaleDateString('de-DE'):'';
+      return '<option value="'+esc(d.draft_id)+'">'+esc([name,kind,date].filter(Boolean).join(' · '))+'</option>';
+    }).join('');
+    draftSelect.value=String(activeDrafts[0].draft_id);
+    document.getElementById('draftControls').hidden=false;
+    await loadDraftPicks();
+  }catch(err){
+    if(detailIsCurrent(token,'draft'))box.innerHTML='<div class="empty">Draft konnte nicht geladen werden. <button class="secondary retry-detail" type="button" onclick="openSeasonDetail(\'draft\')">Erneut versuchen</button></div>';
+  }
+}
+async function loadDraftPicks(){
+  const s=getDetailSeason(),token=detailToken,requestId=++draftToken;
+  const box=document.getElementById('draftResults'),select=document.getElementById('draftSelect');
+  const chosen=activeDrafts.find(d=>String(d.draft_id)===select.value);
+  const rounds=document.getElementById('draftRound');
+  rounds.innerHTML='<option value="all">Alle Runden</option>';rounds.value='all';rounds.disabled=true;
+  document.getElementById('draftViewSwitch').hidden=true;
+  if(!s||!chosen)return;
+  box.innerHTML='<div class="empty">Draft-Picks werden geladen …</div>';
+  try{
+    const picks=await cachedDetail('/draft/'+encodeURIComponent(chosen.draft_id)+'/picks');
+    if(!detailIsCurrent(token,'draft')||requestId!==draftToken)return;
+    if(!Array.isArray(picks))throw Error('Ungültige Pick-Daten');
+    activePicks=picks.filter(p=>p&&p.player_id).sort((a,b)=>Number(a.pick_no)-Number(b.pick_no));
+    const unique=[...new Set(activePicks.map(p=>Number(p.round)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b);
+    rounds.innerHTML='<option value="all">Alle Runden</option>'+unique.map(r=>'<option value="'+r+'">Runde '+r+'</option>').join('');
+    rounds.value='all';rounds.disabled=!unique.length;
+    document.getElementById('draftViewSwitch').hidden=false;
+    renderDraftPicks();
+  }catch(err){
+    if(detailIsCurrent(token,'draft')&&requestId===draftToken)box.innerHTML='<div class="empty">Picks konnten nicht geladen werden. <button class="secondary retry-detail" type="button" onclick="loadDraftPicks()">Erneut versuchen</button></div>';
+  }
+}
+function playerPortrait(id,name){
+  const key=String(id??'');
+  let url='';
+  if(/^\d+$/.test(key)&&key!=='0')url='https://sleepercdn.com/content/nfl/players/thumb/'+key+'.jpg';
+  else if(/^[A-Z]{2,3}$/.test(key))url='https://sleepercdn.com/images/team_logos/nfl/'+key.toLowerCase()+'.png';
+  const fallback=esc((String(name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('')||'—').toUpperCase());
+  return '<span class="player-avatar">'+(url?'<img loading="lazy" decoding="async" src="'+esc(url)+'" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="player-fallback" hidden>'+fallback+'</span>':'<span class="player-fallback">'+fallback+'</span>')+'</span>';
+}
+function draftSlot(p,draft,count,slotForRoster){
+  const slot=Number(p.draft_slot);
+  if(Number.isInteger(slot)&&slot>=1&&slot<=count)return slot;
+  if(draft.type==='auction')return slotForRoster.get(String(p.roster_id))||0;
+  const n=Number(p.pick_no),round=Number(p.round);
+  if(!Number.isInteger(n)||n<1)return slotForRoster.get(String(p.roster_id))||0;
+  const ordered=((n-1)%count)+1;
+  return draft.type==='snake'&&round%2===0?count-ordered+1:ordered;
+}
+function draftBoardMarkup(season,draft,picks,roundFilter){
+  if(!draft)return '';
+  // A stale draft setting must not hide real roster slots or picks.
+  const slotCounts=[draft.settings?.teams,season.teams?.length,...Object.keys(draft.slot_to_roster_id||{}),...Object.values(draft.draft_order||{}),...picks.map(p=>p.draft_slot)].map(Number).filter(x=>Number.isInteger(x)&&x>0);
+  const count=Math.max(1,Math.min(32,Math.max(1,...slotCounts)));
+  const slotForRoster=new Map(), headers=new Map();
+  for(const [slot,roster] of Object.entries(draft.slot_to_roster_id||{})){
+    slotForRoster.set(String(roster),Number(slot));headers.set(Number(slot),detailTeam(season,roster,null));
+  }
+  for(const [owner,slot] of Object.entries(draft.draft_order||{})){
+    const t=detailTeam(season,null,owner,'Draft-Slot '+slot);
+    if(!headers.has(Number(slot)))headers.set(Number(slot),t);
+    if(t.rosterId!=null)slotForRoster.set(String(t.rosterId),Number(slot));
+  }
+  // Auction picks without draft_slot are grouped by their receiving roster.
+  if(draft.type==='auction'){
+    for(const t of season.teams||[]){
+      if(t.rosterId==null||slotForRoster.has(String(t.rosterId)))continue;
+      const slot=Array.from({length:count},(_,i)=>i+1).find(n=>!headers.has(n));
+      if(slot){headers.set(slot,t);slotForRoster.set(String(t.rosterId),slot);}
+    }
+  }
+  const slotForPick=p=>draftSlot({...p,roster_id:p.roster_id??detailTeam(season,null,p.picked_by).rosterId},draft,count,slotForRoster);
+  // Old draft payloads may lack the slot mapping; the first round gives a visual fallback.
+  for(const p of picks.filter(p=>Number(p.round)===1)){
+    const slot=slotForPick(p);
+    if(slot&&!headers.has(slot))headers.set(slot,detailTeam(season,p.roster_id,p.picked_by,'Slot '+slot));
+  }
+  for(let i=1;i<=count;i++)if(!headers.has(i))headers.set(i,{name:'Slot '+i,owner:'',logo:''});
+  const byCell=new Map();
+  for(const p of picks){
+    const r=Number(p.round),slot=slotForPick(p);
+    if(!Number.isInteger(r)||r<=0||!slot)continue;
+    const k=r+'-'+slot;if(!byCell.has(k))byCell.set(k,[]);byCell.get(k).push(p);
+  }
+  const rounds=roundFilter==='all'?[...new Set(picks.map(p=>Number(p.round)).filter(n=>Number.isInteger(n)&&n>0))].sort((a,b)=>a-b):[Number(roundFilter)];
+  const header='<tr><th class="board-round">Rd.</th>'+Array.from({length:count},(_,i)=>'<th>'+teamCell(headers.get(i+1))+'</th>').join('')+'</tr>';
+  const rows=rounds.map(r=>'<tr><th scope="row" class="board-round">'+r+'</th>'+Array.from({length:count},(_,i)=>{
+    const entries=byCell.get(r+'-'+(i+1))||[];
+    return '<td>'+entries.map(p=>{
+      const name=draftPickName(p),pos=p.metadata?.position||'',owner=detailTeam(season,p.roster_id,p.picked_by,'Nicht zugeordnet');
+      const headerTeam=headers.get(i+1),traded=headerTeam?.id&&owner.id&&String(headerTeam.id)!==String(owner.id);
+      const safePos=/^[A-Z]{1,6}$/.test(pos)?pos:'OTHER';
+      return `<div class="board-pick pos-${safePos}"><div class="board-pick-top"><span>#${esc(p.pick_no??'—')}</span><span class="position-tag">${esc(pos||'—')}</span></div><div class="board-player">${playerPortrait(p.player_id,name)}<strong>${esc(name)}</strong></div><div class="board-pick-meta">${esc(p.metadata?.team||'—')}${p.is_keeper?' · Keeper':''}</div>${traded?'<div class="board-trade">→ '+esc(owner.name)+'</div>':''}${p.metadata?.amount!=null?'<div class="board-pick-meta">$'+esc(p.metadata.amount)+'</div>':''}</div>`;
+    }).join('')+'</td>';
+  }).join('')+'</tr>').join('');
+  return '<div class="draft-board-scroll" tabindex="0" role="region" aria-label="Draft Board, horizontal scrollbar"><table class="draft-board"><thead>'+header+'</thead><tbody>'+rows+'</tbody></table></div><p class="board-hint">Seitlich scrollen, um alle Draft-Slots zu sehen.</p>';
+}
+
+// The bracket decides the opponent. Weekly roster rows supply scores, not playoff pairings.
+function matchupGame(week,m1,m2,t1,t2,extra={}){
+  const score=m=>m&&m.points!=null&&Number.isFinite(Number(m.points))?Number(m.points):null;
+  return {week,isPlayoff:false,matchupId:m1?.matchup_id??null,homeRosterId:t1.rosterId,awayRosterId:t2.rosterId,homeId:t1.id,homeName:t1.name,homeScore:score(m1),awayId:t2.id,awayName:t2.name,awayScore:score(m2),...extra};
+}
+function verifiedPlayoffGames(week,rows,start,roundType,brackets,rosterOwnerMap){
+  const byRoster=new Map(rows.map(m=>[String(m.roster_id),m]));
+  const games=[],used=new Set();
+  for(const {kind,matches} of brackets){
+    const byMatch=new Map(matches.map(m=>[String(m.m),m]));
+    const getRoster=(raw,from)=>{
+      if(raw!=null&&typeof raw!=='object'&&rosterOwnerMap[raw])return String(raw);
+      const ref=raw&&typeof raw==='object'?raw:from;
+      if(ref){
+        const side=ref.w!=null?'w':ref.l!=null?'l':null;
+        const id=side?byMatch.get(String(ref[side]))?.[side]:null;
+        if(id!=null&&rosterOwnerMap[id])return String(id);
+      }
+      return null;
+    };
+    for(const m of matches){
+      let a=getRoster(m.t1,m.t1_from),b=getRoster(m.t2,m.t2_from);
+      if((!a||!b||a===b)&&m.w!=null&&m.l!=null&&rosterOwnerMap[m.w]&&rosterOwnerMap[m.l]){a=String(m.w);b=String(m.l);}
+      if(!a||!b||a===b||used.has(a)||used.has(b))continue;
+      const ma=byRoster.get(a),mb=byRoster.get(b);
+      // One-week rounds (the current league setting) use explicit bracket round/week.
+      // In other formats, require agreement of the weekly pair with the bracket.
+      if(Number(roundType||0)===0){
+        if(Number(m.r)!==week-start+1)continue;
+      }else if(!ma||!mb||ma.matchup_id==null||String(ma.matchup_id)!==String(mb.matchup_id))continue;
+      const label=kind==='winners'?(Number(m.p)===1?'Finale':Number(m.p)===3?'Spiel um Platz 3':'Championship-Playoffs'):'Platzierungsrunde';
+      games.push(matchupGame(week,ma,mb,rosterOwnerMap[a],rosterOwnerMap[b],{isPlayoff:true,bracketMatch:true,bracketType:kind,bracketLabel:label,bracketRound:Number(m.r),bracketGameId:m.m}));
+      used.add(a);used.add(b);
+    }
+  }
+  return games;
+}
+
+function setDraftView(view){
+  draftView=view;
+  document.getElementById('draftListMode').setAttribute('aria-pressed',String(view==='list'));
+  document.getElementById('draftBoardMode').setAttribute('aria-pressed',String(view==='board'));
+  renderDraftPicks();
+}
+function renderDraftPicks(){
+  if(detailMode!=='draft')return;
+  const s=getDetailSeason(),round=document.getElementById('draftRound').value;
+  const picks=activePicks.filter(p=>round==='all'||String(p.round)===round);
+  const box=document.getElementById('draftResults');
+  if(!picks.length){box.innerHTML='<div class="empty">Noch keine Picks für diese Auswahl verfügbar.</div>';return;}
+  if(draftView==='board'){
+    const chosen=activeDrafts.find(d=>String(d.draft_id)===document.getElementById('draftSelect').value);
+    box.innerHTML='<div class="detail-caption">'+picks.length+' Picks</div>'+draftBoardMarkup(s,chosen,activePicks,round);
+    return;
+  }
+  const rows=picks.map(p=>{
+    const t=detailTeam(s,p.roster_id,p.picked_by,'Nicht zugeordnet');
+    return `<tr><td class="num">${esc(p.pick_no??'—')}</td><td class="num">${esc(p.round??'—')}</td><td><span class="player-name-cell">${playerPortrait(p.player_id,draftPickName(p))}<span><strong>${esc(draftPickName(p))}</strong>${p.is_keeper?'<small class="muted" style="display:block">Keeper</small>':''}</span></span></td><td>${esc(p.metadata?.position||'—')}</td><td>${esc(p.metadata?.team||'—')}</td><td>${teamCell(t)}</td></tr>`;
+  }).join('');
+  box.innerHTML='<div class="detail-caption">'+picks.length+' Picks</div>'+table([{label:'Pick',align:'num'},{label:'Runde',align:'num'},{label:'Spieler',align:'left'},{label:'Pos.',align:'left'},{label:'NFL-Team',align:'left'},{label:'Fantasy-Team',align:'left'}],rows);
+}
+function renderWeekOptions(s){
+  const weeks=[...new Set([...(s.games||[]).map(g=>Number(g.week)),...(s.playoffWeeks||[])].filter(w=>Number.isInteger(w)&&w>=1&&w<=18))].sort((a,b)=>a-b);
+  const select=document.getElementById('matchupWeek'),box=document.getElementById('weeklyMatchupResults');
+  document.getElementById('weekControls').hidden=!weeks.length;
+  if(!weeks.length){box.innerHTML='<div class="empty">Für diese Saison sind noch keine Weekly Matchups verfügbar.</div>';return;}
+  const played=weeks.filter(w=>(s.games||[]).some(g=>Number(g.week)===w&&validGame(g)));
+  select.innerHTML=weeks.map(w=>{
+    const playoff=(s.playoffWeeks||[]).includes(w)||s.games.some(g=>Number(g.week)===w&&g.isPlayoff);
+    return `<option value="${w}">Woche ${w}${playoff?' · Playoffs':''}</option>`;
+  }).join('');
+  select.value=String(played.at(-1)??weeks[0]);
+  renderWeeklyMatchups();
+}
+function moveWeek(delta){
+  const select=document.getElementById('matchupWeek'),next=select.selectedIndex+delta;
+  if(next<0||next>=select.options.length)return;
+  select.selectedIndex=next;renderWeeklyMatchups();
+}
+function renderWeeklyMatchups(){
+  if(detailMode!=='matchups')return;
+  const s=getDetailSeason();if(!s)return;
+  const select=document.getElementById('matchupWeek'),week=Number(select.value),box=document.getElementById('weeklyMatchupResults');
+  document.getElementById('previousWeek').disabled=select.selectedIndex<=0;
+  document.getElementById('nextWeek').disabled=select.selectedIndex>=select.options.length-1;
+  const games=(s.games||[]).filter(g=>Number(g.week)===week);
+  if(!games.length){box.innerHTML='<div class="empty">'+((s.playoffWeeks||[]).includes(week)?'Die Paarungen für diese Playoff-Runde stehen noch nicht fest.':'Keine Matchups für diese Woche verfügbar.')+'</div>';return;}
+  box.innerHTML='<div class="matchup-grid">'+games.map((g,i)=>{
+    const t1=detailTeam(s,g.homeRosterId,g.homeId,g.homeName),t2=detailTeam(s,g.awayRosterId,g.awayId,g.awayName);
+    const hasScore=(g.homeScore!=null&&Number(g.homeScore)!==0)||(g.awayScore!=null&&Number(g.awayScore)!==0);
+    const score=v=>hasScore&&v!=null?fmtDec(v):'—';
+    return `<details class="matchup-card" data-game="${i}"><summary><span class="matchup-summary"><span class="matchup-side">${teamCell(t1)}<strong class="matchup-score">${score(g.homeScore)}</strong></span><span class="matchup-vs">VS</span><span class="matchup-side">${teamCell(t2)}<strong class="matchup-score">${score(g.awayScore)}</strong></span></span><span class="matchup-meta">${esc(g.bracketLabel||(g.isPlayoff?'Playoffs':'Regular Season'))} · ${hasScore?'Punkte laut Sleeper':'Noch keine Punkte'} <span class="matchup-expand">Aufstellungen ansehen ▾</span></span></summary><div class="matchup-lineups"><div class="empty">Aufstellungen werden beim Öffnen geladen.</div></div></details>`;
+  }).join('')+'</div>';
+  box.querySelectorAll('.matchup-card').forEach(card=>card.addEventListener('toggle',()=>{
+    if(!card.open||card.dataset.loaded==='yes'||card.dataset.loaded==='loading')return;
+    card.dataset.loaded='loading';
+    loadMatchupLineups(s,games[Number(card.dataset.game)],card);
+  }));
+}
+function playerNames(){
+  if(playerNamesPromise)return playerNamesPromise;
+  playerNamesPromise=(async()=>{
+    // Cache the small lookup table separately, not the large raw player database.
+    const cacheKey='leagueLegacyPlayerNames_v1';
+    try{const cache=JSON.parse(localStorage.getItem(cacheKey)||'null');
+      if(cache?.names&&Date.now()-cache.time<86400000)return cache.names;
+    }catch{}
+    try{
+      const data=await sleeper('/players/nfl');
+      if(!data||Array.isArray(data)||typeof data!=='object')return {};
+      const names=Object.fromEntries(Object.entries(data).map(([id,p])=>[id,[p?.full_name||[p?.first_name,p?.last_name].filter(Boolean).join(' ')||p?.team||id,p?.position||'']]));
+      try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),names}));}catch{}
+      return names;
+    }catch{return {};}
+  })();
+  return playerNamesPromise;
+}
+function matchupPlayerRows(m,names){
+  const starters=Array.isArray(m.starters)?m.starters:[];
+  if(!starters.length)return '<p class="muted">Keine Startaufstellung verfügbar.</p>';
+  return `<table class="lineup-table"><thead><tr><th>Starter</th><th class="num">Pkt.</th></tr></thead><tbody>${starters.map((id,i)=>{
+    const name=String(id)==='0'?'Unbesetzter Slot':names[id]?.[0]||'Spieler '+id;
+    const pos=names[id]?.[1]||'';
+    const points=m.starters_points?.[i]??m.players_points?.[id];
+    return `<tr><td><span class="player-name-cell">${playerPortrait(id,name)}<span>${pos?'<span class="position-tag">'+esc(pos)+'</span> ':''}${esc(name)}</span></span></td><td class="num">${points!=null&&Number.isFinite(Number(points))?fmtDec(points):'—'}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+async function loadMatchupLineups(s,g,card){
+  const target=card.querySelector('.matchup-lineups');
+  target.innerHTML='<div class="empty">Aufstellungen werden geladen …</div>';
+  try{
+    const rows=await cachedDetail('/league/'+encodeURIComponent(s.leagueId)+'/matchups/'+g.week);
+    if(!Array.isArray(rows))throw Error('Keine Aufstellungen verfügbar');
+    const t1=detailTeam(s,g.homeRosterId,g.homeId,g.homeName),t2=detailTeam(s,g.awayRosterId,g.awayId,g.awayName);
+    const a=rows.find(m=>String(m.roster_id)===String(t1.rosterId??g.homeRosterId));
+    const b=rows.find(m=>String(m.roster_id)===String(t2.rosterId??g.awayRosterId));
+    if(!card.isConnected)return;
+    if(!a||!b||(!g.bracketMatch&&String(a.matchup_id)!==String(b.matchup_id))){target.innerHTML='<div class="empty">Für dieses Duell sind keine Aufstellungen verfügbar.</div>';card.dataset.loaded='yes';return;}
+    const names=await playerNames();
+    if(!card.isConnected)return;
+    target.innerHTML=`<div class="lineup-grid"><div><h4>${esc(t1.name)}</h4>${matchupPlayerRows(a,names)}</div><div><h4>${esc(t2.name)}</h4>${matchupPlayerRows(b,names)}</div></div>`;
+    if(!Object.keys(names).length)target.innerHTML+='<p class="muted detail-caption">Spielernamen konnten nicht geladen werden. Verfügbare Spieler-IDs und Punkte werden angezeigt.</p>';
+    card.dataset.loaded='yes';
+  }catch(err){
+    if(!card.isConnected)return;
+    target.innerHTML='<div class="empty">Aufstellungen konnten nicht geladen werden. Zum erneuten Versuch zuklappen und wieder öffnen.</div>';
+    card.dataset.loaded='no';
+  }
+}
+
 function render() {
   const sel = document.getElementById('seasonFilter');
   if (sel) {
@@ -591,6 +1040,7 @@ function render() {
     sel.value = selectedYear;
   }
 
+  updateSeasonActions();
   const { teams, games } = aggregate();
   const sorted = Array.from(teams).filter(t=>t.gp).sort((a,b)=>b.w-a.w||b.winPct-a.winPct||b.pf-a.pf);
 
@@ -604,8 +1054,9 @@ if (logoEl) {
 
 }
   const archived=historicGameCount(activeseasons());
-  document.getElementById('gamesStat').textContent = fmt(games.length+archived);
-  document.getElementById('gamesNote').textContent = `${fmt(archived)} Archiv · ${fmt(games.length)} Sleeper-Einzelspiele`;
+  const regGames=Math.max(0,teams.reduce((n,t)=>n+t.gp,0)/2-archived);
+  document.getElementById('gamesStat').textContent = fmt(regGames+archived);
+  document.getElementById('gamesNote').textContent = `${fmt(archived)} Archiv · ${fmt(regGames)} Sleeper`;
   document.getElementById('pointsStat').textContent = fmtDec(teams.reduce((x, t) => x + t.pf, 0));
   document.getElementById('winsStat').textContent = sorted.at(0) ? `${sorted.at(0).w}` : '—';
   document.getElementById('winsNote').textContent = sorted.at(0) ? topTied(sorted, t => t.w).name : 'Meiste Siege insgesamt';
@@ -701,7 +1152,7 @@ document.getElementById('teamStats').innerHTML = statsSorted.length
     )
   : '<div class="empty">Noch keine Daten vorhanden.</div>';
 
-  renderRivalries(teams, games);
+  renderRivalries();
   renderSeasons();
   renderChips();
 }
@@ -717,7 +1168,30 @@ function recordLine(label, t, value) {
   return `<div class="rankrow"><div style="grid-column:1/3"><div class="record">${label}</div><strong>${t ? esc(t.name) : '—'}</strong></div><strong>${value}</strong></div>`;
 }
 
-function renderRivalries(teams, games) {
+function renderRivalries() {
+  // Rivalries have their own filter. The overview's season selector must not
+  // silently narrow a user's all-time head-to-head history.
+  const identity=identityMap();
+  const available=seasons.filter(s=>s.provider!=='nfl-archive').sort((a,b)=>b.year-a.year);
+  const years=[...new Set(available.map(s=>String(s.year)))];
+  if(rivalryYear!=='all'&&!years.includes(rivalryYear))rivalryYear='all';
+  const selector=document.getElementById('rivalrySeasonFilter');
+  selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
+  selector.value=rivalryYear;
+  const list=rivalryYear==='all'?available:available.filter(s=>String(s.year)===rivalryYear);
+  const games=allGames(identity,list).filter(g=>String(g.homeId)!==String(g.awayId));
+  const names=new Map();
+  for(const g of games){
+    names.set(String(g.homeId),g.homeName||String(g.homeId));
+    names.set(String(g.awayId),g.awayName||String(g.awayId));
+  }
+  const lookup=Object.fromEntries([...names].map(([id,name])=>{
+    const profile=identity.profiles.get(id);
+    return [id,{id,name:profile?.name||name,owner:profile?.owner||'',logo:profile?.logo||''}];
+  }));
+  const teams=Object.values(lookup).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const seasonCount=new Set(games.map(g=>String(g.year))).size;
+  document.getElementById('rivalrySeasonCount').textContent=seasonCount+' Saison'+(seasonCount===1?'':'s')+' · '+games.length+' Duelle';
   const h = {};
   games.forEach(g => {
     const ids = [String(g.homeId), String(g.awayId)].sort();
@@ -731,13 +1205,12 @@ function renderRivalries(teams, games) {
     else x.t++;
   });
 
-  const lookup = Object.fromEntries(teams.map(t => [String(t.id), t]));
   const rival = Object.values(h)
     .map(x => ({ ...x, ta: lookup[x.a] || { name: x.a }, tb: lookup[x.b] || { name: x.b }, diff: Math.abs(x.aw - x.bw) }))
     .sort((a, b) => b.diff - a.diff || b.g - a.g);
 
   document.getElementById('rivalriesList').innerHTML = rival.length
-    ? table(['Rivalität', 'Bilanz', 'Spiele', 'Dominanz'], rival.slice(0, 20).map(x => `<tr><td><strong>${esc(x.ta.name)}</strong><span class="muted"> vs. </span><strong>${esc(x.tb.name)}</strong></td><td class="num">${x.aw}-${x.bw}${x.t ? '-' + x.t : ''}</td><td class="num">${x.g}</td><td class="num">${x.diff ? x.diff + ' Siege' : 'Gleichstand'}</td></tr>`).join(''))
+    ? table(['Rivalität', 'Bilanz', 'Spiele', 'Dominanz'], rival.slice(0, 20).map(x => `<tr><td><strong>${esc(x.ta.name)}</strong><span class="muted"> vs. </span><strong>${esc(x.tb.name)}</strong></td><td class="num">${x.aw}:${x.bw}${x.t ? ':' + x.t : ''}</td><td class="num">${x.g}</td><td class="num">${x.diff ? x.diff + ' Siege' : 'Gleichstand'}</td></tr>`).join(''))
     : '<div class="empty">Keine Einzelmatchups für die gewählte Auswahl verfügbar.</div>';
 
   const represented = new Set(games.flatMap(g=>[String(g.homeId),String(g.awayId)]));
@@ -760,7 +1233,7 @@ function renderSeasons() {
   const identity=identityMap();
   el.innerHTML=table(['Jahr','Liga','Quelle','Teams','Spiele','Platz 1 / Champion'],sorted.map(s=>{
     const archived=s.provider==='nfl-archive';
-    const count=archived?historicGameCount([s]):(s.games||[]).filter(validGame).length;
+    const count=archived?historicGameCount([s]):s.regularStandingsVerified?(s.teams||[]).reduce((sum,t)=>sum+(t.regularRecord?.w||0)+(t.regularRecord?.l||0)+(t.regularRecord?.t||0),0)/2:(s.games||[]).filter(g=>!g.isPlayoff&&validGame(g)).length;
     return `<tr><td><strong>${s.year}</strong></td><td>${esc(s.name||s.leagueName||'KjG Atzen')}</td><td>${archived?'NFL.com / ESPN':'Sleeper'}</td><td class="num">${s.teams.length}</td><td class="num">${fmt(count)}</td><td>${s.champion?esc(identity.profiles.get(identity.resolve(s.champion.id))?.name || s.champion.name):'—'}</td></tr>`;
   }).join(''));
   document.getElementById('archiveStandings').innerHTML=[...ARCHIVE].reverse().map(s=>
@@ -821,16 +1294,26 @@ async function importSeason({automatic=false}={}) {
       if (!Number.isInteger(year) || year < 2015) break;
       if (isArchiveYear(year)) { currentId=league.previous_league_id; continue; }
 
-      const [users, rosters, winnersBracket] = await Promise.all([
+      const [users, rosters, winnersBracket, losersBracket] = await Promise.all([
         sleeper(`/league/${currentId}/users`),
         sleeper(`/league/${currentId}/rosters`),
-        sleeper(`/league/${currentId}/winners_bracket`).catch(err => { if(err.status===404) return []; throw err; })
+        sleeper(`/league/${currentId}/winners_bracket`).catch(err => { if(err.status===404) return []; throw err; }),
+        sleeper(`/league/${currentId}/losers_bracket`).catch(err => { if(err.status===404) return []; throw err; })
       ]);
 
       if(!Array.isArray(users) || !Array.isArray(rosters) || !rosters.length) throw new Error('Keine gültigen Teamdaten für '+year);
+      const regularLimit=Math.max(0,(Number(league.settings?.playoff_week_start)||15)-(Number(league.settings?.start_week)||1));
+      const officialRecords=rosters.map(r=>{
+        const st=r.settings||{};
+        if(st.wins==null||st.losses==null)return null;
+        const w=Number(st.wins),l=Number(st.losses),t=Number(st.ties??0);
+        return [w,l,t].every(v=>Number.isInteger(v)&&v>=0)&&w+l+t<=regularLimit?{w,l,t}:null;
+      });
+      const regularStandingsVerified=!Number(league.settings?.league_average_match||0)&&officialRecords.every(Boolean)&&
+        officialRecords.reduce((sum,r)=>sum+r.w-r.l,0)===0&&officialRecords.reduce((sum,r)=>sum+r.t,0)%2===0;
       const userMap = Object.fromEntries(users.map(u => [u.user_id, u]));
       const rosterOwnerMap = {};
-      const teams = rosters.map(r => {
+      const teams = rosters.map((r,i) => {
         const u = userMap[r.owner_id] || {};
         const teamId = r.owner_id || `roster_${currentId}_${r.roster_id}`;
         const teamObj = {
@@ -838,42 +1321,40 @@ async function importSeason({automatic=false}={}) {
           rosterId: r.roster_id,
           name: u.metadata?.team_name || u.display_name || `Team ${r.roster_id}`,
           owner: u.display_name || '',
-          logo: logoUrl(u.metadata?.avatar || u.avatar)
+          logo: logoUrl(u.metadata?.avatar || u.avatar),
+          ...(regularStandingsVerified?{regularRecord:officialRecords[i]}:{})
         };
         rosterOwnerMap[r.roster_id] = teamObj;
         return teamObj;
       });
 
-      const playoffStart = league.settings?.playoff_week_start || 15;
+      const playoffStart=Number(league.settings?.playoff_week_start)||15;
+      const roundType=Number(league.settings?.playoff_round_type)||0;
+      const brackets=[{kind:'winners',matches:Array.isArray(winnersBracket)?winnersBracket:[]},{kind:'losers',matches:Array.isArray(losersBracket)?losersBracket:[]}];
+      const maxRound=Math.max(0,...brackets.flatMap(b=>b.matches.map(m=>Number(m.r)||0)));
+      const playoffWeeks=roundType===0?Array.from({length:Math.min(maxRound,19-playoffStart)},(_,i)=>playoffStart+i):[];
       const games = [];
       // Fetch in small batches. Network failures must never erase cached matchups.
       for (let start=1; start<=18; start+=6) {
         const weeks=Array.from({length:Math.min(6,19-start)},(_,i)=>start+i);
         const results=await Promise.all(weeks.map(async week=>({week,matchups:await sleeper(`/league/${currentId}/matchups/${week}`)})));
         for (const {week,matchups} of results) {
-        if (matchups == null) continue;
-        if (!Array.isArray(matchups)) throw new Error('Ungültige Matchups in Woche '+week);
-        if (!matchups.length) continue;
+        const rows=matchups==null?[]:matchups;
+        if (!Array.isArray(rows)) throw new Error('Ungültige Matchups in Woche '+week);
+        detailRequests.set('/league/'+encodeURIComponent(currentId)+'/matchups/'+week,Promise.resolve(rows));
+        if(week>=playoffStart){
+          const verified=verifiedPlayoffGames(week,rows,playoffStart,roundType,brackets,rosterOwnerMap);
+          if(verified.length&&!playoffWeeks.includes(week))playoffWeeks.push(week);
+          games.push(...verified);
+          continue;
+        }
         const byMatchup = {};
-        matchups.forEach(m => {
-          if (!m.matchup_id) return;
-          (byMatchup[m.matchup_id] ||= []).push(m);
-        });
+        rows.forEach(m => {if(Number(m.matchup_id)>0) (byMatchup[m.matchup_id] ||= []).push(m);});
         Object.values(byMatchup).forEach(pair => {
-          if (pair.length !== 2) return;
-          const [m1, m2] = pair;
-          const t1 = rosterOwnerMap[m1.roster_id] || { id: String(m1.roster_id), name: `Team ${m1.roster_id}` };
-          const t2 = rosterOwnerMap[m2.roster_id] || { id: String(m2.roster_id), name: `Team ${m2.roster_id}` };
-          games.push({
-            week,
-            isPlayoff: week >= playoffStart,
-            homeId: t1.id,
-            homeName: t1.name,
-            homeScore: Number(m1.points || 0),
-            awayId: t2.id,
-            awayName: t2.name,
-            awayScore: Number(m2.points || 0)
-          });
+          if(pair.length!==2)return;
+          const [m1,m2]=pair;
+          const t1=rosterOwnerMap[m1.roster_id],t2=rosterOwnerMap[m2.roster_id];
+          if(t1&&t2)games.push(matchupGame(week,m1,m2,t1,t2));
         });
         }
       }
@@ -891,7 +1372,11 @@ const seasonObj = {
   teams,
   games,
   champion,
-  podium
+  podium,
+  playoffWeeks,
+  playoffStart,
+  bracketValidated:true,
+  regularStandingsVerified
 };
       seasons = seasons.filter(s => String(s.leagueId) !== seasonObj.leagueId && Number(s.year) !== year);
       seasons.push(seasonObj);
@@ -918,12 +1403,14 @@ const seasonObj = {
 }
 
 function activateTab(pageId) {
-  const targetBtn = document.querySelector(`.tab[data-page="${pageId}"]`);
+  const special=pageId==='seasonDetails';
+  const targetBtn = document.querySelector(`.tab[data-page="${special?'overview':pageId}"]`);
   const targetPage = document.getElementById(pageId);
-  if (!targetBtn || !targetPage) return;
+  if (!targetBtn || !targetPage || (special&&!detailMode)) return;
+  if(!special){detailMode=null;detailToken++;}
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === targetBtn));
   document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x === targetPage));
-  history.replaceState(null, '', '#' + pageId);
+  history.replaceState(null, '', '#' + (special?'overview':pageId));
 }
 document.querySelectorAll('.tab').forEach(b => {
 b.addEventListener('click', () => activateTab(b.dataset.page));
@@ -931,11 +1418,28 @@ b.addEventListener('click', () => activateTab(b.dataset.page));
 const initialTab = location.hash.replace('#', '');
 if (initialTab) activateTab(initialTab);
 
+document.getElementById('openDraft').addEventListener('click',()=>openSeasonDetail('draft'));
+document.getElementById('openMatchups').addEventListener('click',()=>openSeasonDetail('matchups'));
+document.getElementById('detailDraftBtn').addEventListener('click',()=>openSeasonDetail('draft'));
+document.getElementById('detailMatchupBtn').addEventListener('click',()=>openSeasonDetail('matchups'));
+document.getElementById('detailBack').addEventListener('click',()=>{activateTab('overview');if(typeof window!=='undefined')window.scrollTo(0,0);});
+document.getElementById('draftSelect').addEventListener('change',loadDraftPicks);
+document.getElementById('draftRound').addEventListener('change',renderDraftPicks);
+document.getElementById('draftListMode').addEventListener('click',()=>setDraftView('list'));
+document.getElementById('draftBoardMode').addEventListener('click',()=>setDraftView('board'));
+document.getElementById('matchupWeek').addEventListener('change',renderWeeklyMatchups);
+document.getElementById('previousWeek').addEventListener('click',()=>moveWeek(-1));
+document.getElementById('nextWeek').addEventListener('click',()=>moveWeek(1));
+
 document.getElementById('importAuthForm').addEventListener('submit', unlockImport);
 document.getElementById('importLock').addEventListener('click', lockImport);
 syncImportLock();
 document.getElementById('addSeason')?.addEventListener('click', () => importSeason());
 
+document.getElementById('rivalrySeasonFilter')?.addEventListener('change',e=>{
+  rivalryYear=e.target.value;
+  renderRivalries();
+});
 document.getElementById('seasonFilter')?.addEventListener('change', (e) => {
   selectedYear = e.target.value;
   render();
