@@ -1349,7 +1349,7 @@ if (logoEl) {
     : '<div class="empty">Keine Daten</div>';
 
   document.getElementById('darkRecords').innerHTML = bestPA.length && worstW.length
-    ? recordLine('Meiste Punkte Against (Regular Season)', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
+    ? recordLine('Meiste Points Against (Regular Season)', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
       recordLine('Wenigste Siege', topTied(worstW, t => t.w), worstW.at(0).w) +
       recordLine('Meiste Niederlagen', topTied([...bestW].sort((a,b)=>b.l-a.l),t=>t.l), Math.max(...bestW.map(t=>t.l))) +
       recordLine('Wenigste points for (Regular Season)', bestPF.at(-1), fmtDec(bestPF.at(-1).pf)) +
