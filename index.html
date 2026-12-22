@@ -168,6 +168,18 @@ footer{color:#a2afa7}
 /* Row numbering: compact on desktop and beside the sticky team column on mobile. */
 th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-left:5px;padding-right:6px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lineup-table th.row-number,.lineup-table td.row-number{width:30px;min-width:30px;max-width:30px}
+ /* Paired record book: each desktop row shares its height with the matching record. */
+.record-pairs .rankrow{grid-template-columns:minmax(0,1fr) auto}
+.record-pairs .rankrow>div{min-width:0;overflow-wrap:anywhere}
+.record-pairs .rankrow>strong{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+@media(min-width:851px){
+ .grid.record-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ @supports(grid-template-rows:subgrid){
+  .grid.record-pairs{grid-template-rows:repeat(8,auto);row-gap:0}
+  .record-pairs>.card{display:grid;grid-template-rows:subgrid;grid-row:1/span 8;row-gap:0;align-items:stretch}
+  .record-pairs #offenseRecords,.record-pairs #darkRecords{display:contents}
+ }
+}
  /* Smartphone-Layout – große Touch-Ziele, lesbare Kennzahlen und scrollbare Tabellen */
 @media(max-width:600px){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -410,7 +422,7 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 <section class="page" id="records">
  <div class="section-head"><div><div class="eyebrow">Record book</div><h2 id="recordsHeading">Die Rekorde · All-Time</h2></div>
  <div class="controls season-picker"><label for="recordsSeasonFilter">Saison auswählen</label><select id="recordsSeasonFilter"><option value="all">Alle Saisons (All-Time)</option></select><span class="pill" id="recordsSeasonCount">0 Saisons</span></div></div>
- <div class="grid two">
+ <div class="grid two record-pairs">
   <div class="card"><h3>🔥🔥🔥</h3><div id="offenseRecords" class="empty">Importiere Daten, um Rekorde zu berechnen.</div></div>
   <div class="card"><h3>📉 Die dunkle Seite</h3><div id="darkRecords" class="empty">Noch keine Rekorde verfügbar.</div></div>
  </div>
@@ -1379,11 +1391,11 @@ if (logoEl) {
   document.getElementById('darkRecords').innerHTML = bestPA.length && worstW.length
     ? recordLine('Meiste Points Against ('+regScope+')', bestPA.at(0), fmtDec(bestPA.at(0).pa)) +
       annualPA +
-      recordLine('Wenigste Siege ('+recordScope+')', topTied(worstW, t => t.w), worstW.at(0).w) +
+      recordLine('Schlechteste Win-Rate ('+recordScope+')', bestPct.length ? topTied(Array.from(bestPct).reverse(), t => t.winPct.toFixed(4)) : null, bestPct.length ? (bestPct.at(-1).winPct * 100).toFixed(1) + '%' : '—') +
       recordLine('Meiste Niederlagen ('+recordScope+')', topTied([...bestW].sort((a,b)=>b.l-a.l),t=>t.l), Math.max(...bestW.map(t=>t.l))) +
-      recordLine('Wenigste Points For ('+regScope+')', bestPF.at(-1), fmtDec(bestPF.at(-1).pf)) +
       recordLine('Niedrigster Score ('+recordScope+')', recordScores.at(-1) ? { name: recordScores.at(-1).name } : null, recordScores.length ? fmtDec(recordScores.at(-1).score) : '—') +
-      recordLine('Schlechteste Win-Rate ('+recordScope+')', bestPct.length ? topTied(Array.from(bestPct).reverse(), t => t.winPct.toFixed(4)) : null, bestPct.length ? (bestPct.at(-1).winPct * 100).toFixed(1) + '%' : '—')
+      recordLine('Wenigste Siege ('+recordScope+')', topTied(worstW, t => t.w), worstW.at(0).w) +
+      recordLine('Wenigste Points For ('+regScope+')', bestPF.at(-1), fmtDec(bestPF.at(-1).pf))
     : '<div class="empty">Keine Daten</div>';
 
 const statsSorted = sortTeams(teams, sortState.teamStats);
@@ -1416,7 +1428,7 @@ function topTied(list, getVal) {
 }
 
 function recordLine(label, t, value) {
-  return `<div class="rankrow"><div style="grid-column:1/3"><div class="record">${label}</div><strong>${t ? esc(t.name) : '—'}</strong></div><strong>${value}</strong></div>`;
+  return `<div class="rankrow"><div><div class="record">${label}</div><strong>${t ? esc(t.name) : '—'}</strong></div><strong>${value}</strong></div>`;
 }
 
 function renderRivalries() {
