@@ -140,13 +140,20 @@ footer{color:#a2afa7}
 .shit-podium .trophy{background:#403734;border-color:#6b5047;color:#e5bcb1}
 .empty:has(.shit-podium){padding:0;border:0;text-align:left}
 .walls-grid{align-items:stretch;grid-template-columns:minmax(0,1fr)}
-#power .rankrow{grid-template-columns:28px minmax(0,1fr) auto;min-width:0}
+#power .rankrow{grid-template-columns:24px minmax(0,1fr) auto;min-width:0;gap:8px;padding:7px 0}
 #power .rankrow>div{min-width:0}
+#power .power-metrics{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#power .power-record{margin:0;font-size:10px;font-variant-numeric:tabular-nums;line-height:1.3}
+#power .power-metrics>strong{font-size:14px;line-height:1.3}
+#power .bar{margin-top:5px}
 .walls-grid .champion strong,.walls-grid .champion small,#power .team>span{overflow-wrap:anywhere}
 @media(min-width:1000px){
  .grid.walls-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-/* Smartphone-Layout – große Touch-Ziele, lesbare Kennzahlen und scrollbare Tabellen */
+/* Row numbering: compact on desktop and beside the sticky team column on mobile. */
+th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-left:5px;padding-right:6px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lineup-table th.row-number,.lineup-table td.row-number{width:30px;min-width:30px;max-width:30px}
+ /* Smartphone-Layout – große Touch-Ziele, lesbare Kennzahlen und scrollbare Tabellen */
 @media(max-width:600px){
  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  body{min-width:0}
@@ -199,6 +206,10 @@ footer{color:#a2afa7}
  .table-scroll .logo{width:25px;height:25px;border-radius:6px}
  .matrix-scroll table{min-width:720px}
  .matrix-scroll td:first-child,.matrix-scroll th:first-child{min-width:108px;max-width:142px}
+ .table-scroll .numbered-table td.row-number:first-child,.table-scroll .numbered-table th.row-number:first-child{width:40px;min-width:40px;max-width:40px;padding-left:5px;padding-right:6px;text-align:right;white-space:nowrap}
+ .table-scroll .numbered-table td:nth-child(2),.table-scroll .numbered-table th:nth-child(2){position:sticky;left:40px;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line);min-width:100px;max-width:150px;white-space:normal;overflow-wrap:anywhere}
+ .table-scroll .numbered-table th:nth-child(2){z-index:2;background:#303a35}
+ .matrix-scroll .numbered-table td:nth-child(2),.matrix-scroll .numbered-table th:nth-child(2){min-width:108px;max-width:142px}
  .formrow{grid-template-columns:minmax(0,1fr);gap:12px}
  .formrow button{grid-column:auto;width:100%}
  .import-gate{margin:12px 0;max-width:none;padding:18px}
@@ -245,7 +256,7 @@ footer{color:#a2afa7}
 .matchup-lineups{padding:0 15px 15px}
 .lineup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lineup-grid h4{margin:8px 0;font-size:14px;overflow-wrap:anywhere}
-.lineup-table td:first-child{overflow-wrap:anywhere}
+.lineup-table td:nth-child(2){overflow-wrap:anywhere}
 .position-tag{display:inline-block;background:var(--panel2);border-radius:5px;padding:2px 4px;font-size:10px;color:var(--gold)}
 @media(max-width:850px){.matchup-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
@@ -326,7 +337,7 @@ footer{color:#a2afa7}
 <header>
  <div class="brand"><div class="mark" id="leagueLogo" style="overflow:hidden">🏈</div><div><div class="eyebrow">Fantasy Football • Archiv seit 2016 · NFL.com &amp; Sleeper</div><h1 id="leagueTitle">KjG Atzen LEGACY</h1><p class="sub">The KjG Atzen Hall of Fame</p></div></div>
  <nav>
-  <button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="records">Rekorde</button><button class="tab" data-page="rivalries">Erzfeinde (Sleeper)</button><button class="tab" data-page="seasons">Saisons</button><button class="tab" data-page="import">🔒 Daten importieren</button>
+  <button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="records">Rekorde</button><button class="tab" data-page="rivalries">Nemesis (Sleeper)</button><button class="tab" data-page="seasons">Saisons</button><button class="tab" data-page="import">🔒 Daten importieren</button>
  </nav>
  <div class="sync-state" id="sleeperSync" role="status" aria-live="polite">Sleeper-Daten werden beim Start aktualisiert.</div>
 </header>
@@ -391,9 +402,8 @@ footer{color:#a2afa7}
  <div class="card" style="margin-top:14px"><h3>Team-Statistiken im Überblick <span class="pill">Regular Season</span></h3><div id="teamStats" class="empty">Noch keine Daten vorhanden.</div></div>
 </section>
 <section class="page" id="rivalries">
- <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2 id="rivalriesHeading">Erzfeinde (Sleeper) · All-Time</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div>
+ <div class="section-head"><div><div class="eyebrow">Blood feuds</div><h2 id="rivalriesHeading">Nemesis (Sleeper) · All-Time</h2><p>Head-to-Head-Bilanzen zwischen allen Teams.</p></div>
  <div class="controls season-picker"><label for="rivalrySeasonFilter">Saison auswählen</label><select id="rivalrySeasonFilter"><option value="all">Alle Sleeper-Saisons (All-Time)</option></select><span class="pill" id="rivalrySeasonCount">0 Duelle</span></div></div>
- <div class="notice">Nur tatsächlich überlieferte direkte Matchups (Sleeper). Für NFL.com 2016–2022 fehlen Einzelspiele; sie zählen nicht in die Head-to-Head-Bilanz ein. Die Matrix zeigt Siege–Niederlagen–Unentschieden aus Sicht des Zeilenteams.</div>
  <div class="card"><h3>Größte Rivalitäten</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
  <div class="card" style="margin-top:14px"><h3>Head-to-Head Matrix</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
 </section>
@@ -668,7 +678,11 @@ function setSort(tableId, key) {
 
 function table(headers, rows, tableId = null) {
   const s = tableId ? sortState[tableId] : null;
-  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Statistiktabelle, horizontal scrollbar" style="overflow-x:auto"><table><thead><tr>${headers.map((h, i) => {
+  const firstLabel=typeof headers[0]==='string'?headers[0]:headers[0]?.label;
+  const numbered=!['Platz','Pick'].includes(firstLabel);
+  let rowNumber=0;
+  const numberedRows=numbered?rows.replace(/<tr>/g,()=>`<tr><td class="num row-number">${++rowNumber}</td>`):rows;
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Statistiktabelle, horizontal scrollbar" style="overflow-x:auto"><table${numbered?' class="numbered-table"':''}><thead><tr>${numbered?'<th scope="col" class="num row-number">#</th>':''}${headers.map((h, i) => {
     const label = typeof h === 'string' ? h : h.label;
     const key = typeof h === 'object' ? h.key : null;
     const isNum = typeof h === 'object' && h.align ? h.align === 'num' : i > 0;
@@ -677,7 +691,7 @@ function table(headers, rows, tableId = null) {
     const click = (tableId && key) ? ` onclick="setSort('${tableId}', '${key}')"` : '';
     const cls = `${isNum ? 'num' : ''} ${key ? 'sortable' : ''}`.trim();
     return `<th class="${cls}"${click}>${label}${arrow}</th>`;
-  }).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="mobile-table-hint">Tabelle bei Bedarf seitlich wischen.</p>`;
+  }).join('')}</tr></thead><tbody>${numberedRows}</tbody></table></div><p class="mobile-table-hint">Tabelle bei Bedarf seitlich wischen.</p>`;
 }
 
 function teamCell(t) {
@@ -1106,11 +1120,11 @@ function playerNames(){
 function matchupPlayerRows(m,names){
   const starters=Array.isArray(m.starters)?m.starters:[];
   if(!starters.length)return '<p class="muted">Keine Startaufstellung verfügbar.</p>';
-  return `<table class="lineup-table"><thead><tr><th>Starter</th><th class="num">Pkt.</th></tr></thead><tbody>${starters.map((id,i)=>{
+  return `<table class="lineup-table"><thead><tr><th scope="col" class="num row-number">#</th><th>Starter</th><th class="num">Pkt.</th></tr></thead><tbody>${starters.map((id,i)=>{
     const name=String(id)==='0'?'Unbesetzter Slot':names[id]?.[0]||'Spieler '+id;
     const pos=names[id]?.[1]||'';
     const points=m.starters_points?.[i]??m.players_points?.[id];
-    return `<tr><td><span class="player-name-cell">${playerPortrait(id,name)}<span>${pos?'<span class="position-tag">'+esc(pos)+'</span> ':''}${esc(name)}</span></span></td><td class="num">${points!=null&&Number.isFinite(Number(points))?fmtDec(points):'—'}</td></tr>`;
+    return `<tr><td class="num row-number">${i+1}</td><td><span class="player-name-cell">${playerPortrait(id,name)}<span>${pos?'<span class="position-tag">'+esc(pos)+'</span> ':''}${esc(name)}</span></span></td><td class="num">${points!=null&&Number.isFinite(Number(points))?fmtDec(points):'—'}</td></tr>`;
   }).join('')}</tbody></table>`;
 }
 async function loadMatchupLineups(s,g,card){
@@ -1267,8 +1281,11 @@ if (logoEl) {
   renderChampions(identity);
   renderShitWall(identity);
 
-  document.getElementById('power').innerHTML = sorted.length
-    ? sorted.map((t, i) => `<div class="rankrow"><span class="rank">${String(i + 1).padStart(2, "0")}</span><div>${teamCell(t)}<div class="bar"><span style="width:${Math.max(3, t.winPct * 100)}%"></span></div></div><strong>${(t.winPct * 100).toFixed(1)}%</strong></div>`).join('')
+  const excludedFormerTeamIds=new Set(['archive:allstars','archive:blacksheeps'].map(id=>identity.resolve(id)));
+  const powerSorted=sorted.filter(t=>!excludedFormerTeamIds.has(identity.resolve(t.id)))
+    .sort((a,b)=>b.winPct-a.winPct||b.w-a.w||b.pf-a.pf||a.name.localeCompare(b.name));
+  document.getElementById('power').innerHTML = powerSorted.length
+    ? powerSorted.map((t, i) => `<div class="rankrow"><span class="rank">${String(i + 1).padStart(2, "0")}</span><div>${teamCell(t)}<div class="bar"><span style="width:${Math.max(3, t.winPct * 100)}%"></span></div></div><div class="power-metrics"><div class="record power-record">W ${t.w} · L ${t.l} · T ${t.t}</div><strong>${(t.winPct * 100).toFixed(1)}%</strong></div></div>`).join('')
     : '<div class="empty">Wird nach dem Import berechnet.</div>';
 
   renderAllTimeTable(teams);
@@ -1300,9 +1317,8 @@ if (logoEl) {
 
   // Exclude these two former teams only from the two Record Book cards.
   // Stable identities are resolved the same way as the all-time statistics.
-  const excludedRecordIds = new Set(['archive:allstars','archive:blacksheeps'].map(id=>identity.resolve(id)));
-  const recordTeams = teams.filter(t=>!excludedRecordIds.has(identity.resolve(t.id)));
-  const recordScores = scores.filter(t=>!excludedRecordIds.has(identity.resolve(t.id)));
+  const recordTeams = teams.filter(t=>!excludedFormerTeamIds.has(identity.resolve(t.id)));
+  const recordScores = scores.filter(t=>!excludedFormerTeamIds.has(identity.resolve(t.id)));
 
   const bestPF = recordTeams.filter(t=>t.regGp).sort((a, b) => b.pf - a.pf);
   const bestPA = recordTeams.filter(t=>t.regGp).sort((a, b) => b.pa - a.pa);
@@ -1369,7 +1385,7 @@ function renderRivalries() {
   const selector=document.getElementById('rivalrySeasonFilter');
   selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
   selector.value=rivalryYear;
-  document.getElementById('rivalriesHeading').textContent='Erzfeinde (Sleeper) · '+(rivalryYear==='all'?'All-Time':'Saison '+rivalryYear);
+  document.getElementById('rivalriesHeading').textContent='Nemesis (Sleeper) · '+(rivalryYear==='all'?'All-Time':'Saison '+rivalryYear);
   const list=rivalryYear==='all'?available:available.filter(s=>String(s.year)===rivalryYear);
   const games=allGames(identity,list).filter(g=>String(g.homeId)!==String(g.awayId));
   const names=new Map();
@@ -1408,7 +1424,7 @@ function renderRivalries() {
   const represented = new Set(games.flatMap(g=>[String(g.homeId),String(g.awayId)]));
   const ids = teams.filter(t=>represented.has(String(t.id)));
   document.getElementById('matrix').innerHTML = ids.length
-    ? `<div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Head-to-Head-Matrix, horizontal scrollbar" style="overflow:auto"><table><thead><tr><th>Team</th>${ids.map(t => `<th class="num">${esc(t.name.slice(0, 9))}</th>`).join('')}</tr></thead><tbody>${ids.map(a => `<tr><td><strong>${esc(a.name)}</strong></td>${ids.map(b => {
+    ? `<div class="table-scroll matrix-scroll" tabindex="0" role="region" aria-label="Head-to-Head-Matrix, horizontal scrollbar" style="overflow:auto"><table class="numbered-table"><thead><tr><th scope="col" class="num row-number">#</th><th>Team</th>${ids.map(t => `<th class="num">${esc(t.name.slice(0, 9))}</th>`).join('')}</tr></thead><tbody>${ids.map((a,i) => `<tr><td class="num row-number">${i+1}</td><td><strong>${esc(a.name)}</strong></td>${ids.map(b => {
         if (a.id === b.id) return '<td class="num muted">—</td>';
         let x = h[[String(a.id), String(b.id)].sort().join('|')];
         if (!x) return '<td class="num muted">·</td>';
