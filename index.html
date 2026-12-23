@@ -557,6 +557,10 @@ async function unlockImport(event) {
 }
 
 
+// Scoring-era label only; historical points and season filter values stay unchanged.
+function seasonYearLabel(year){
+  return String(year)+(Number(year)>=2020?' (HPPR)':'');
+}
 function isArchiveYear(year) {
   return ARCHIVE.some(s => s.year === Number(year));
 }
@@ -831,7 +835,7 @@ function renderChampions(identity) {
   }
   const season=activeseasons()[0];
   const podium=seasonPodium(season);
-  heading.textContent='Saisonpodest '+selectedYear;
+  heading.textContent='Saisonpodest '+seasonYearLabel(selectedYear);
   const medals=['gold','silver','bronze'];
   box.innerHTML='<div class="podium-list">'+medals.map((tone,idx)=>{
     const rank=idx+1, t=podium[rank];
@@ -900,7 +904,7 @@ function seasonLoser(season) {
 function renderShitWall(identity) {
   const box=document.getElementById('shitWall');
   const heading=document.getElementById('shitWallHeading');
-  heading.textContent=selectedYear==='all'?'🚽 Shit Wall':'🚽 Shit Wall · '+selectedYear;
+  heading.textContent=selectedYear==='all'?'🚽 Shit Wall':'🚽 Shit Wall · '+seasonYearLabel(selectedYear);
   const entries=activeseasons().map(season=>({season,loser:seasonLoser(season)}))
     .filter(x=>x.loser?.team).sort((a,b)=>b.season.year-a.season.year);
   if(!entries.length){
@@ -935,7 +939,7 @@ function updateSeasonActions(){
   actions.hidden=!s;
   document.getElementById('openDraft').hidden=!available;
   document.getElementById('openMatchups').hidden=!available;
-  document.getElementById('seasonActionsYear').textContent=available?'Saison '+s.year:s?'Draft und Weekly Matchups: nicht im Archiv verfügbar.':'';
+  document.getElementById('seasonActionsYear').textContent=available?'Saison '+seasonYearLabel(s.year):s?'Draft und Weekly Matchups: nicht im Archiv verfügbar.':'';
 }
 function cachedDetail(path){
   if(!detailRequests.has(path)){
@@ -950,7 +954,7 @@ function openSeasonDetail(mode){
   detailYear=String(s.year);
   detailMode=mode;
   const token=++detailToken;
-  document.getElementById('detailHeading').textContent='Saison '+s.year+' · '+(mode==='draft'?'Draft':'Weekly Matchups');
+  document.getElementById('detailHeading').textContent='Saison '+seasonYearLabel(s.year)+' · '+(mode==='draft'?'Draft':'Weekly Matchups');
   document.getElementById('draftPane').hidden=mode!=='draft';
   document.getElementById('matchupPane').hidden=mode!=='matchups';
   document.getElementById('detailDraftBtn').setAttribute('aria-pressed',String(mode==='draft'));
@@ -1412,12 +1416,12 @@ function syncSeasonFilters(){
   const all=combinedSeasons().sort((a,b)=>b.year-a.year);
   const years=[...new Set(all.map(s=>String(s.year)))];
   if(selectedYear!=='all'&&!years.includes(selectedYear))selectedYear='all';
-  const options='<option value="all">Alle Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
+  const options='<option value="all">Alle Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(seasonYearLabel(y))+'</option>').join('');
   for(const id of ['seasonFilter','recordsSeasonFilter','archiveSeasonFilter']){
     const select=document.getElementById(id);
     select.innerHTML=options;select.value=selectedYear;
   }
-  const scope=selectedYear==='all'?'All-Time':'Saison '+selectedYear;
+  const scope=selectedYear==='all'?'All-Time':'Saison '+seasonYearLabel(selectedYear);
   const count=activeseasons().length+' von '+all.length+' Saisons';
   for(const id of ['seasonCount','recordsSeasonCount','archiveSeasonCount']){
     document.getElementById(id).textContent=count;
@@ -1425,16 +1429,16 @@ function syncSeasonFilters(){
   document.getElementById('overviewHeading').textContent='Hall of Fame · '+scope;
   document.getElementById('recordsHeading').textContent='Die Rekorde · '+scope;
   document.getElementById('archiveHeading').textContent='Saison-Archiv · '+scope;
-  document.getElementById('powerHeading').textContent=selectedYear==='all'?'All-Time Power Ranking':'Power Ranking · '+selectedYear;
-  document.getElementById('allTimeHeading').textContent=selectedYear==='all'?'Die ewige Tabelle · All-Time':'Saisontabelle '+selectedYear;
+  document.getElementById('powerHeading').textContent=selectedYear==='all'?'All-Time Power Ranking':'Power Ranking · '+seasonYearLabel(selectedYear);
+  document.getElementById('allTimeHeading').textContent=selectedYear==='all'?'Die ewige Tabelle · All-Time':'Saisontabelle '+seasonYearLabel(selectedYear);
   for(const [id,label] of Object.entries({
     gamesLabel:'Regular-Season-Matchups',pointsLabel:'Alle Punkte erzielt (Regular Season)',
     winsLabel:'Siegreichstes Team',highLabel:'Höchster Wochen-Score',
     weeklyRecordsHeading:'Legendäre Wochen',teamStatsHeading:'Team-Statistiken im Überblick'
   })) document.getElementById(id).textContent=label+' · '+scope;
-  document.getElementById('pointsNote').textContent=selectedYear==='all'?'Points For über alle Saisons':'Points For · Saison '+selectedYear;
+  document.getElementById('pointsNote').textContent=selectedYear==='all'?'Points For über alle Saisons':'Points For · Saison '+seasonYearLabel(selectedYear);
   const detail=document.getElementById('detailSeasonFilter');
-  detail.innerHTML=all.filter(seasonHasDetails).map(s=>'<option value="'+esc(s.year)+'">Saison '+esc(s.year)+'</option>').join('');
+  detail.innerHTML=all.filter(seasonHasDetails).map(s=>'<option value="'+esc(s.year)+'">Saison '+esc(seasonYearLabel(s.year))+'</option>').join('');
   detail.value=selectedYear==='all'?'':selectedYear;
 }
 function selectSharedSeason(year){
@@ -1518,7 +1522,7 @@ if (logoEl) {
   const bestPct = recordTeams.filter(t => t.gp).sort((a, b) => b.winPct - a.winPct);
 
   const allTime=selectedYear==='all';
-  const recordScope=allTime?'All-Time':'Saison '+selectedYear;
+  const recordScope=allTime?'All-Time':'Saison '+seasonYearLabel(selectedYear);
   const regScope='Regular Season · '+recordScope;
   const annual=allTime?seasonPointRecords(activeseasons(),identity,excludedFormerTeamIds):null;
   const annualPF=annual?.pf?recordLine('Meiste Points For (Season)',annual.pf,fmtDec(annual.pf.value)):'';
@@ -1583,9 +1587,9 @@ function renderRivalries() {
   const years=[...new Set(available.map(s=>String(s.year)))];
   if(rivalryYear!=='all'&&!years.includes(rivalryYear))rivalryYear='all';
   const selector=document.getElementById('rivalrySeasonFilter');
-  selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(y)+'</option>').join('');
+  selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(seasonYearLabel(y))+'</option>').join('');
   selector.value=rivalryYear;
-  const rivalryScope=rivalryYear==='all'?'All-Time':'Saison '+rivalryYear;
+  const rivalryScope=rivalryYear==='all'?'All-Time':'Saison '+seasonYearLabel(rivalryYear);
   document.getElementById('rivalriesHeading').textContent='Nemesis (Sleeper) · '+rivalryScope;
   document.getElementById('rivalriesListHeading').textContent='Größte Rivalitäten · '+rivalryScope;
   document.getElementById('matrixHeading').textContent='Head-to-Head Matrix · '+rivalryScope;
@@ -1650,7 +1654,7 @@ function renderSeasons() {
   const archived=sorted.filter(s=>s.provider==='nfl-archive');
   document.getElementById('archiveStandingsCard').hidden=!archived.length;
   document.getElementById('archiveStandings').innerHTML=archived.map(s=>
-    `<details ${String(s.year)===selectedYear?'open':''} style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">${s.year} · Platz 1: ${esc(s.champion.name)}</summary><p class="muted">Originale Endplatzierungen und Regular-Season-Bilanz (ESPN-Archiv). Unter dem heutigen Teamnamen steht ggf. der damalige Name.</p>${table(['Platz','Team','W-L-T','PF','PA','Diff.'],s.teams.map(t=>{
+    `<details ${String(s.year)===selectedYear?'open':''} style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">${esc(seasonYearLabel(s.year))} · Platz 1: ${esc(s.champion.name)}</summary><p class="muted">Originale Endplatzierungen und Regular-Season-Bilanz (ESPN-Archiv). Unter dem heutigen Teamnamen steht ggf. der damalige Name.</p>${table(['Platz','Team','W-L-T','PF','PA','Diff.'],s.teams.map(t=>{
       const profile=identity.profiles.get(identity.resolve(t.id));
       const display={...t,logo:profile?.logo||'',owner:t.historicalName!==t.name?t.historicalName:''};
       return `<tr><td>${t.rank}</td><td>${teamCell(display)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${fmtDec(t.pf-t.pa)}</td></tr>`;
