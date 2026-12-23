@@ -415,6 +415,43 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 /* Reserve the same two-line heading height in the three standings views. */
 #allTime .part-heading-label{min-height:26px}
 #allTime .column-sublabel{display:block;font-size:9px;font-weight:600;line-height:11px;color:var(--muted);white-space:nowrap;letter-spacing:0}
+/* Historical rosters: accessible team buttons and a scrollable, responsive dialog. */
+.historical-roster-link{display:flex;align-items:center;justify-content:space-between;gap:7px;max-width:100%;width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:3px 0;cursor:pointer;font:inherit;border-radius:6px}
+.historical-roster-link .team{min-width:0}
+.historical-roster-link .team>span{white-space:normal;overflow-wrap:anywhere}
+.historical-roster-link:hover .team>span,.historical-roster-link:focus-visible .team>span{text-decoration:underline;text-underline-offset:3px}
+.historical-roster-link .roster-arrow{color:var(--gold);font-size:15px;flex:none}
+.historical-roster-dialog{width:min(900px,calc(100vw - 24px));max-width:100%;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--panel);color:var(--text);border:1px solid #63776a;border-radius:16px;padding:20px;box-shadow:0 20px 70px #080e0bc0}
+.historical-roster-dialog::backdrop{background:#121915c9}
+.roster-dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.roster-dialog-top h2{margin:0;font-size:21px;line-height:1.3}
+.roster-dialog-top .team{gap:10px}
+.roster-dialog-top .logo{width:44px;height:44px;border-radius:10px}
+.roster-close{flex:none;min-width:40px;min-height:40px;padding:8px 12px!important;font-size:20px!important}
+.roster-dialog-meta{font-size:13px;color:var(--muted);margin:7px 0 0}
+.roster-snapshot-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.roster-snapshot-line strong{font-size:15px}
+.roster-snapshot-line .muted{font-size:12px}
+.historical-roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.roster-list{border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0}
+.roster-list-title{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#303a35;padding:9px 12px}
+.roster-list-title h3{margin:0;font-size:13px}
+.roster-list-title .muted{font-size:11px}
+.roster-player{display:grid;grid-template-columns:39px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 11px;border-bottom:1px solid var(--line)}
+.roster-player:last-child{border-bottom:0}
+.roster-player .player-avatar{width:39px;height:39px}
+.roster-player-info{min-width:0;line-height:1.25}
+.roster-player-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.roster-player-info small{color:var(--muted);font-size:11px;display:block;margin-top:3px}
+.roster-player-points{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.roster-list-empty{margin:0;padding:14px;color:var(--muted);font-size:13px}
+.roster-footnote{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+@media(max-width:640px){
+ .historical-roster-dialog{padding:14px;width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:12px}
+ .historical-roster-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .roster-dialog-top h2{font-size:17px}
+ .roster-dialog-top .logo{width:35px;height:35px}
+}
 </style>
 </head>
 <body>
@@ -501,7 +538,7 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
  <div class="section-head"><div><div class="eyebrow">The archives</div><h2 id="archiveHeading">Saison-Archiv · All-Time</h2><p>Jede Saison, jede Bilanz, jeder Champion.</p></div>
  <div class="controls season-picker"><label for="archiveSeasonFilter">Saison auswählen</label><select id="archiveSeasonFilter"><option value="all">Alle Saisons (All-Time)</option></select><span class="pill" id="archiveSeasonCount">0 Saisons</span></div></div>
  <div class="card"><div id="seasonArchive" class="empty">Noch keine Saisons importiert.</div></div>
- <div class="card" id="archiveStandingsCard" style="margin-top:14px"><h3>Historische Abschlusstabellen (NFL.com)</h3><div id="archiveStandings"></div></div>
+ <div class="card" id="archiveStandingsCard" style="margin-top:14px"><h3>Historische Abschlusstabellen (NFL.com &amp; Sleeper)</h3><div id="archiveStandings"></div></div>
 </section>
 <section class="page" id="import">
  <div class="card import-gate" id="importGate">
@@ -534,6 +571,10 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
  </div>
 </section>
 </main>
+<dialog id="historicalRosterDialog" class="historical-roster-dialog" aria-labelledby="historicalRosterTitle">
+ <div class="roster-dialog-top"><div><h2 id="historicalRosterTitle">Historischer Kader</h2><p id="historicalRosterMeta" class="roster-dialog-meta"></p></div><button id="historicalRosterClose" class="secondary roster-close" type="button" aria-label="Kader schließen">×</button></div>
+ <div id="historicalRosterBody" aria-live="polite"></div>
+</dialog>
 <footer></footer>
 <script>
 /* Historische Abschlusstabellen – aus ESPN-Excel, keine rekonstruierten Matchups. */
@@ -790,7 +831,7 @@ function setSort(tableId, key) {
   render();
 }
 
-function table(headers, rows, tableId = null, footer = '') {
+function table(headers, rows, tableId = null, footer = '', rowRanks = null) {
   const s = tableId ? sortState[tableId] : null;
   const firstLabel=typeof headers[0]==='string'?headers[0]:headers[0]?.label;
   const numbered=!['Platz','Pick'].includes(firstLabel);
@@ -801,7 +842,7 @@ function table(headers, rows, tableId = null, footer = '') {
     standings?'<colgroup><col class="stand-col-rank">'+headers.map(h=>'<col class="stand-col-'+esc(h.key)+'">').join('')+'</colgroup>':'';
   let rowNumber=0;
   const numberedRows=numbered?rows.replace(/<tr(?: class="[^"]*")?>/g,tag=>{
-    const rank=tag.includes('former-team')?'<span class="dnp-badge" title="Ehemaliges Team – nicht mehr aktiv">DNP</span>':++rowNumber;
+    const rank=tag.includes('former-team')?'<span class="dnp-badge" title="Ehemaliges Team – nicht mehr aktiv">DNP</span>':rowRanks?rowRanks[rowNumber++]:++rowNumber;
     return `${tag}<td class="num row-number">${rank}</td>`;
   }):rows;
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="Statistiktabelle, horizontal scrollbar" style="overflow-x:auto"><table${tableClass?' class="'+tableClass+'"':''}>${cols}<thead><tr>${numbered?'<th scope="col" class="num row-number">#</th>':''}${headers.map((h, i) => {
@@ -855,6 +896,69 @@ function sleeperPodium(bracket, rosterOwnerMap) {
     if(!Object.values(result).some(t=>String(t.id)===String(bronze.id))) result[3]=bronze;
   }
   return result;
+}
+function sleeperFinalPlacements(league,brackets,rosters,rosterOwnerMap,regularStandingsVerified){
+  if(league?.status!=='complete'||!Array.isArray(rosters)||!rosters.length)return [];
+  const count=rosters.length, settings=league.settings||{};
+  const matches=kind=>brackets.find(b=>b.kind===kind)?.matches||[];
+  const winnerBracket=matches('winners'),loserBracket=matches('losers');
+  const members=arr=>new Set(arr.flatMap(m=>[m.t1,m.t2,m.w,m.l]).filter(id=>id!=null&&typeof id!=='object'&&rosterOwnerMap[id]).map(String));
+  const winners=members(winnerBracket),losers=members(loserBracket),all=new Set([...winners,...losers]);
+  const topCount=Number(settings.playoff_teams)||winners.size;
+  const proposals=[];
+  function add(rosterId,rank,source){
+    const t=rosterOwnerMap[rosterId];
+    if(!t||!Number.isInteger(rank)||rank<1||rank>count)return;
+    proposals.push({id:String(t.id),rank,source});
+  }
+  function placementMatches(bracket,size,offset,toilet=false){
+    for(const m of bracket){
+      const p=Number(m.p);
+      if(!Number.isInteger(p)||p<1||p+1>size||m.w==null||m.l==null||String(m.w)===String(m.l)||!rosterOwnerMap[m.w]||!rosterOwnerMap[m.l])continue;
+      if(toilet){
+        add(m.w,offset+size-p,'bracket');
+        add(m.l,offset+size-p+1,'bracket');
+      }else{
+        add(m.w,offset+p,'bracket');add(m.l,offset+p+1,'bracket');
+      }
+    }
+  }
+  if(topCount>=2&&topCount<=count){
+    placementMatches(winnerBracket,topCount,0);
+    // Sleeper's older unlabelled final can still establish the first two ranks.
+    const podium=sleeperPodium(winnerBracket,rosterOwnerMap);
+    for(const [rank,t] of Object.entries(podium))add(t.rosterId,Number(rank),'bracket');
+  }
+  const cover=winners.size===topCount&&losers.size>0&&all.size===winners.size+losers.size&&all.size<=count;
+  const playoffType=settings.playoff_type==null?null:Number(settings.playoff_type);
+  if(cover&&(playoffType===0||playoffType===1)){
+    placementMatches(loserBracket,losers.size,topCount,playoffType===0);
+  }
+  // Teams outside the two brackets occupy the bottom places only if the
+  // complete regular-season standings actually establish that order.
+  const limit=Number(settings.playoff_week_start)-Number(settings.start_week||1);
+  const rows=rosters.map(r=>{
+    const st=r.settings||{};
+    const w=Number(st.wins),l=Number(st.losses),t=Number(st.ties??0);
+    const pf=st.fpts==null?NaN:Number(st.fpts)+Number(st.fpts_decimal||0)/100;
+    const pa=st.fpts_against==null?NaN:Number(st.fpts_against)+Number(st.fpts_against_decimal||0)/100;
+    return {rosterId:String(r.roster_id),gp:w+l+t,pct:w+l+t?(w+.5*t)/(w+l+t):NaN,pf,pa};
+  });
+  const compare=(a,b)=>b.pct-a.pct||b.pf-a.pf||(Number.isFinite(a.pa)&&Number.isFinite(b.pa)?b.pa-a.pa:0);
+  const extra=count-all.size;
+  if(cover&&extra>0&&regularStandingsVerified&&limit>0&&rows.every(r=>r.gp===limit&&Number.isFinite(r.pct)&&Number.isFinite(r.pf))){
+    rows.sort(compare);
+    const outside=rows.slice(-extra);
+    if(outside.every(r=>!all.has(r.rosterId))){
+      for(let i=0;i<outside.length;i++){
+        const tied=(i>0&&compare(outside[i-1],outside[i])===0)||(i+1<outside.length&&compare(outside[i],outside[i+1])===0);
+        if(!tied)add(outside[i].rosterId,count-extra+i+1,'standings');
+      }
+    }
+  }
+  // Never publish conflicting or duplicate placements.
+  const unique=[...new Map(proposals.map(p=>[p.id+'|'+p.rank,p])).values()];
+  return unique.filter(p=>unique.filter(q=>q.id===p.id||q.rank===p.rank).length===1).sort((a,b)=>a.rank-b.rank);
 }
 function seasonPodium(season) {
   if(!season) return {};
@@ -1241,16 +1345,20 @@ function playerNames(){
   playerNamesPromise=(async()=>{
     // Cache the small lookup table separately, not the large raw player database.
     const cacheKey='leagueLegacyPlayerNames_v1';
+    let fallback={};
     try{const cache=JSON.parse(localStorage.getItem(cacheKey)||'null');
-      if(cache?.names&&Date.now()-cache.time<86400000)return cache.names;
+      if(cache?.names){
+        fallback=cache.names;
+        if(cache.version===2&&Date.now()-cache.time<86400000)return cache.names;
+      }
     }catch{}
     try{
       const data=await sleeper('/players/nfl');
-      if(!data||Array.isArray(data)||typeof data!=='object')return {};
-      const names=Object.fromEntries(Object.entries(data).map(([id,p])=>[id,[p?.full_name||[p?.first_name,p?.last_name].filter(Boolean).join(' ')||p?.team||id,p?.position||'']]));
-      try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),names}));}catch{}
+      if(!data||Array.isArray(data)||typeof data!=='object')return fallback;
+      const names=Object.fromEntries(Object.entries(data).map(([id,p])=>[id,[p?.full_name||[p?.first_name,p?.last_name].filter(Boolean).join(' ')||p?.team||id,p?.position||'',p?.team||'']]));
+      try{localStorage.setItem(cacheKey,JSON.stringify({version:2,time:Date.now(),names}));}catch{}
       return names;
-    }catch{return {};}
+    }catch{return fallback;}
   })();
   return playerNamesPromise;
 }
@@ -1865,23 +1973,148 @@ function renderTransfers(){
     return `<tr><td><strong>${esc(seasonYearLabel(s.year))}</strong></td>${['total','waivers','freeAgents','trades'].map(key=>'<td>'+transferLeaderCell(seasonRows,key)+'</td>').join('')}</tr>`;
   }).join('')):'';
 }
+// Historical roster snapshots must come from weekly matchup records, never
+// from the mutable current /rosters endpoint. Search backwards from the last
+// league game week when a team has no player list in that week.
+let historicalRosterToken=0,historicalRosterSelection=null;
+function historicalTeamButton(season,t){
+  if(!seasonHasDetails(season))return teamCell(t);
+  return `<button class="historical-roster-link" type="button" data-roster-year="${esc(season.year)}" data-roster-team="${esc(t.id)}" title="Historischen Kader ansehen" aria-label="${esc(t.name)} – Kader ansehen">${teamCell(t)}<span class="roster-arrow" aria-hidden="true">›</span></button>`;
+}
+const rosterPlayerId=id=>id!=null&&String(id).trim()!==''&&String(id)!=='0';
+async function findHistoricalRoster(season,team){
+  if(team.rosterId==null)throw Error('Keine Roster-ID für dieses Team verfügbar.');
+  const played=(season.games||[]).filter(validGame).map(g=>Number(g.week));
+  const playoff=(season.playoffWeeks||[]).map(Number);
+  const known=[...played,...playoff].filter(w=>Number.isInteger(w)&&w>=1&&w<=18);
+  const finalWeek=known.length?Math.max(...known):18;
+  for(let week=finalWeek;week>=1;week--){
+    const rows=await cachedDetail('/league/'+encodeURIComponent(season.leagueId)+'/matchups/'+week);
+    if(!Array.isArray(rows))throw Error('Ungültige Kaderdaten aus Sleeper.');
+    const matchup=rows.find(m=>m&&String(m.roster_id)===String(team.rosterId));
+    if(!matchup)continue;
+    const complete=Array.isArray(matchup.players)&&matchup.players.some(rosterPlayerId);
+    if(!complete&&!(Array.isArray(matchup.starters)&&matchup.starters.some(rosterPlayerId)))continue;
+    const game=(season.games||[]).find(g=>Number(g.week)===week&&validGame(g)&&(
+      String(g.homeRosterId??'')===String(team.rosterId)||String(g.awayRosterId??'')===String(team.rosterId)||
+      String(g.homeId)===String(team.id)||String(g.awayId)===String(team.id)));
+    return {week,finalWeek,matchup,complete,game};
+  }
+  return null;
+}
+function historicalPlayerRow(id,slot,matchup,names){
+  const key=String(id??'0'),empty=key==='0';
+  const player=names[key]||[];
+  const name=empty?'Unbesetzter Slot':player[0]||(/^[A-Z]{2,3}$/.test(key)?key+' Defense':'Spieler '+key);
+  const pos=player[1]||(/^[A-Z]{2,3}$/.test(key)?'DEF':'');
+  const currentTeam=player[2]||'';
+  const info=[pos,currentTeam].filter(Boolean).join(' · ');
+  const pts=empty?null:(slot!=null?matchup.starters_points?.[slot]??matchup.players_points?.[key]:matchup.players_points?.[key]);
+  return `<div class="roster-player">${playerPortrait(key,name)}<div class="roster-player-info"><strong>${esc(name)}</strong>${info?'<small>'+esc(info)+'</small>':''}</div><span class="roster-player-points">${pts!=null&&pts!==''&&Number.isFinite(Number(pts))?fmtDec(pts):'—'}</span></div>`;
+}
+function historicalRosterMarkup(season,team,snapshot,names){
+  const {matchup:m,week,finalWeek,complete,game}=snapshot;
+  const starters=Array.isArray(m.starters)?m.starters.map(v=>String(v??'0')):[];
+  const starterSet=new Set(starters.filter(rosterPlayerId));
+  const players=[...new Set((Array.isArray(m.players)?m.players:[]).filter(rosterPlayerId).map(String))];
+  const bench=players.filter(id=>!starterSet.has(id));
+  const order={QB:0,RB:1,WR:2,TE:3,K:4,DEF:5};
+  bench.sort((a,b)=>(order[names[a]?.[1]]??9)-(order[names[b]?.[1]]??9)||String(names[a]?.[0]||a).localeCompare(String(names[b]?.[0]||b),'de'));
+  const playerCount=new Set([...players,...starterSet]).size;
+  const phase=Number(season.playoffStart)>0&&week>=Number(season.playoffStart)||(season.playoffWeeks||[]).some(w=>Number(w)===week)?'Playoffs':'Regular Season';
+  const pts=game?(String(game.homeId)===String(team.id)||String(game.homeRosterId??'')===String(team.rosterId)?game.homeScore:game.awayScore):null;
+  const total=pts!=null&&Number.isFinite(Number(pts))?' · '+fmtDec(pts)+' Team-Punkte':'';
+  const list=(title,count,body)=>`<section class="roster-list"><div class="roster-list-title"><h3>${title} (${count})</h3><span class="muted">Pkt.</span></div>${body}</section>`;
+  return `<div class="roster-snapshot-line"><strong>Woche ${week} · ${phase}${total}</strong><span class="muted">${playerCount} Spieler${week<finalWeek?' · letzter verfügbarer Stand':''}</span></div>`+
+    (game?'':'<p class="roster-footnote" style="margin:0 0 10px">Kein bestätigtes eigenes Duell in dieser Woche.</p>')+
+    '<div class="historical-roster-grid">'+
+      list('Starter',starterSet.size,starters.length?starters.map((id,i)=>historicalPlayerRow(id,i,m,names)).join(''):'<p class="roster-list-empty">Keine Startaufstellung verfügbar.</p>')+
+      list('Bank / übriger Kader',bench.length,bench.length?bench.map(id=>historicalPlayerRow(id,null,m,names)).join(''):'<p class="roster-list-empty">'+(complete?'Keine weiteren Spieler im Kader.':'Bank nicht überliefert.')+'</p>')+
+    '</div><p class="roster-footnote">'+(complete?'Wochenkader und Punkte aus dem historischen Sleeper-Matchup.':'Nur die überlieferten Starter sind verfügbar.')+' Spielerbilder, Positionen und NFL-Teams stammen aus dem aktuellen Spielerregister.'+(!Object.keys(names).length?' Namen sind momentan nicht verfügbar; Spieler-IDs werden angezeigt.':'')+'</p>';
+}
+async function openHistoricalRoster(year,teamId){
+  const season=combinedSeasons().find(s=>String(s.year)===String(year)&&s.status==='complete'&&seasonHasDetails(s));
+  const team=season?.teams.find(t=>String(t.id)===String(teamId));
+  if(!season||!team)return;
+  historicalRosterSelection={year:String(year),teamId:String(teamId)};
+  const token=++historicalRosterToken,dialog=document.getElementById('historicalRosterDialog');
+  const body=document.getElementById('historicalRosterBody');
+  document.getElementById('historicalRosterTitle').innerHTML=teamCell(team);
+  document.getElementById('historicalRosterMeta').textContent='Historischer Kader · Saison '+seasonYearLabel(season.year);
+  body.innerHTML='<div class="empty">Kader wird geladen …</div>';
+  if(!dialog.open){
+    if(typeof dialog.showModal==='function')dialog.showModal();
+    else dialog.setAttribute('open','');
+  }
+  try{
+    const snapshot=await findHistoricalRoster(season,team);
+    if(token!==historicalRosterToken)return;
+    if(!snapshot){body.innerHTML='<div class="empty">Keine historischen Kaderdaten für dieses Team verfügbar.</div>';return;}
+    const names=await playerNames();
+    if(token!==historicalRosterToken)return;
+    body.innerHTML=historicalRosterMarkup(season,team,snapshot,names);
+  }catch(error){
+    if(token!==historicalRosterToken)return;
+    body.innerHTML='<div class="empty">Kader konnte nicht geladen werden. <button class="secondary" type="button" data-roster-retry>Erneut versuchen</button></div>';
+  }
+}
+function closeHistoricalRoster(){
+  historicalRosterToken++;historicalRosterSelection=null;
+  const dialog=document.getElementById('historicalRosterDialog');
+  if(typeof dialog.close==='function')dialog.close();
+  else if(typeof dialog.removeAttribute==='function')dialog.removeAttribute('open');
+}
+function sleeperHistoricalRows(season,identity=identityMap()){
+  const placements=new Map(),used=new Set();
+  const members=new Set((season.teams||[]).map(t=>String(t.id)));
+  const add=(id,rank)=>{
+    id=String(id);rank=Number(rank);
+    if(members.has(id)&&Number.isInteger(rank)&&rank>=1&&rank<=members.size&&!placements.has(id)&&!used.has(rank)){
+      placements.set(id,rank);used.add(rank);
+    }
+  };
+  // Cached seasons from older builds can still show their known podium/last
+  // place until the next successful API refresh supplies the placement games.
+  for(const p of season.finalPlacements||[])add(p.id,p.rank);
+  for(const [rank,t] of Object.entries(seasonPodium(season)))add(t.id,rank);
+  const last=seasonLoser(season);
+  if(last&&['standings','bracket'].includes(last.source))add(last.team.id,last.rank);
+  const stats=new Map(aggregate([season],identity).teams.map(t=>[String(t.id),t]));
+  return (season.teams||[]).map(t=>{
+    const profile=identity.profiles.get(identity.resolve(t.id)),stat=stats.get(identity.resolve(t.id));
+    return {...stat,...t,logo:t.logo||profile?.logo||'',rank:placements.get(String(t.id))??null};
+  }).sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity)||(b.winPct||0)-(a.winPct||0)||(b.pf||0)-(a.pf||0)||a.name.localeCompare(b.name,'de'));
+}
 function renderSeasons() {
   const el=document.getElementById('seasonArchive');
   const sorted=activeseasons().sort((a,b)=>b.year-a.year);
   const identity=identityMap();
+  const yearRanks=new Map(combinedSeasons().sort((a,b)=>a.year-b.year).map((s,i)=>[Number(s.year),i+1]));
   el.innerHTML=table(['Jahr','Liga','Quelle','Teams','Spiele','Platz 1 / Champion'],sorted.map(s=>{
     const archived=s.provider==='nfl-archive';
     const count=archived?historicGameCount([s]):s.regularStandingsVerified?(s.teams||[]).reduce((sum,t)=>sum+(t.regularRecord?.w||0)+(t.regularRecord?.l||0)+(t.regularRecord?.t||0),0)/2:(s.games||[]).filter(g=>!g.isPlayoff&&validGame(g)).length;
     return `<tr><td><strong>${s.year}</strong></td><td>${esc(s.name||s.leagueName||'KjG Atzen')}</td><td>${archived?'NFL.com / ESPN':'Sleeper'}</td><td class="num">${s.teams.length}</td><td class="num">${fmt(count)}</td><td>${s.champion?esc(identity.profiles.get(identity.resolve(s.champion.id))?.name || s.champion.name):'—'}</td></tr>`;
-  }).join(''));
-  const archived=sorted.filter(s=>s.provider==='nfl-archive');
+  }).join(''),null,'',sorted.map(s=>yearRanks.get(Number(s.year))));
+  const archived=sorted.filter(s=>s.provider==='nfl-archive'||s.status==='complete');
   document.getElementById('archiveStandingsCard').hidden=!archived.length;
-  document.getElementById('archiveStandings').innerHTML=archived.map(s=>
-    `<details ${String(s.year)===selectedYear?'open':''} style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">${esc(seasonYearLabel(s.year))} · Platz 1: ${esc(s.champion.name)}</summary><p class="muted">Originale Endplatzierungen und Regular-Season-Bilanz (ESPN-Archiv). Unter dem heutigen Teamnamen steht ggf. der damalige Name.</p>${table(['Platz','Team','W-L-T','PF','PA','Diff.'],s.teams.map(t=>{
-      const profile=identity.profiles.get(identity.resolve(t.id));
-      const display={...t,logo:profile?.logo||'',owner:t.historicalName!==t.name?t.historicalName:''};
-      return `<tr><td>${t.rank}</td><td>${teamCell(display)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${fmtDec(t.pf-t.pa)}</td></tr>`;
-    }).join(''))}</details>`).join('');
+  document.getElementById('archiveStandings').innerHTML=archived.map(s=>{
+    const archived=s.provider==='nfl-archive';
+    let rows,description;
+    if(archived){
+      rows=s.teams.map(t=>{
+        const profile=identity.profiles.get(identity.resolve(t.id));
+        const display={...t,logo:profile?.logo||'',owner:t.historicalName!==t.name?t.historicalName:''};
+        return `<tr><td>${t.rank}</td><td>${teamCell(display)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${fmtDec(t.pf-t.pa)}</td></tr>`;
+      }).join('');
+      description='Originale Endplatzierungen und Regular-Season-Bilanz (ESPN-Archiv). Unter dem heutigen Teamnamen steht ggf. der damalige Name.';
+    }else{
+      const data=sleeperHistoricalRows(s,identity);
+      rows=data.map(t=>`<tr><td class="num">${t.rank??'—'}</td><td>${historicalTeamButton(s,t)}</td><td class="num">${t.gp?`${t.w}-${t.l}-${t.t}`:'—'}</td><td class="num">${t.regGp?fmtDec(t.pf):'—'}</td><td class="num">${t.regGp?fmtDec(t.pa):'—'}</td><td class="num">${t.regGp?fmtDec(t.pf-t.pa):'—'}</td></tr>`).join('');
+      description='Sleeper: Endplatzierungen aus den Brackets; W-L-T und Punkte aus der Regular Season. Team anklicken, um den letzten verfügbaren Wochenkader anzusehen.'+(data.some(t=>t.rank==null)?' — = Endplatzierung noch nicht sicher verfügbar.':'');
+    }
+    const champion=archived?s.champion?.name:seasonPodium(s)[1]?.name;
+    return `<details ${String(s.year)===selectedYear?'open':''} style="padding:10px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">${esc(seasonYearLabel(s.year))} · Platz 1: ${esc(champion||'—')}</summary><p class="muted">${esc(description)}</p>${table(['Platz','Team','W-L-T','PF','PA','Diff.'],rows)}</details>`;
+  }).join('');
 }
 
 function renderChips() {
@@ -2006,6 +2239,7 @@ async function importSeason({automatic=false}={}) {
       const playoffResults=confirmedPlayoffResults(brackets,rosterOwnerMap);
       const playoffParticipation=confirmedPlayoffParticipation(brackets,rosterOwnerMap);
       const lastPlace=resolveSeasonLoser(league,brackets,rosters,rosterOwnerMap,regularStandingsVerified);
+      const finalPlacements=sleeperFinalPlacements(league,brackets,rosters,rosterOwnerMap,regularStandingsVerified);
 
 const previous=seasons.find(s=>String(s.leagueId)===String(league.league_id));
 const seasonObj = {
@@ -2021,6 +2255,7 @@ const seasonObj = {
   podium,
   status:league.status,
   lastPlace,
+  finalPlacements,
   playoffWeeks,
   playoffResults,
   playoffParticipation,
@@ -2072,6 +2307,15 @@ b.addEventListener('click', () => activateTab(b.dataset.page));
 const initialTab = location.hash.replace('#', '');
 if (initialTab) activateTab(initialTab);
 
+document.getElementById('archiveStandings').addEventListener('click',event=>{
+  const button=event.target.closest?.('[data-roster-team]');
+  if(button)openHistoricalRoster(button.dataset.rosterYear,button.dataset.rosterTeam);
+});
+document.getElementById('historicalRosterClose').addEventListener('click',closeHistoricalRoster);
+document.getElementById('historicalRosterDialog').addEventListener('close',()=>{historicalRosterToken++;historicalRosterSelection=null;});
+document.getElementById('historicalRosterBody').addEventListener('click',event=>{
+  if(event.target.closest?.('[data-roster-retry]')&&historicalRosterSelection)openHistoricalRoster(historicalRosterSelection.year,historicalRosterSelection.teamId);
+});
 document.getElementById('allTimeRegular').addEventListener('click',()=>{allTimeView='regular';renderAllTimeTable(aggregate().teams);});
 document.getElementById('allTimePlayoffs').addEventListener('click',()=>{allTimeView='playoffs';renderAllTimeTable(aggregate().teams);});
 document.getElementById('allTimeParticipation').addEventListener('click',()=>{allTimeView='participation';renderAllTimeTable(aggregate().teams);});
