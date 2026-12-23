@@ -379,6 +379,28 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 .table-scroll .numbered-table tbody tr.former-team-start td{border-top:2px solid #637267}
 .table-scroll .numbered-table tbody tr.former-team .logo{filter:saturate(.25)}
 .dnp-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:0;line-height:1.2;color:#bcc8bf;white-space:nowrap}
+/* Stable standings widths, centered numerical cells, and reserved sort indicators. */
+.table-scroll .standings-table{table-layout:fixed;width:100%;min-width:576px}
+.table-scroll .standings-table.playoffs-table{min-width:640px}
+.standings-table .stand-col-rank{width:40px}
+.standings-table .stand-col-gp{width:48px}
+.standings-table .stand-col-w{width:80px}
+.standings-table .stand-col-winPct{width:58px}
+.standings-table .stand-col-poW{width:64px}
+.standings-table .stand-col-pf,.standings-table .stand-col-pa{width:96px}
+.table-scroll .standings-table td,.table-scroll .standings-table th{padding-left:6px;padding-right:6px;vertical-align:middle}
+.table-scroll .standings-table td.num,.table-scroll .standings-table th.num{padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-scroll .standings-table thead th{padding-top:8px;padding-bottom:8px;font-size:11px;text-transform:none;letter-spacing:.1px;line-height:1.3;white-space:nowrap;vertical-align:top}
+.table-scroll .standings-table td.row-number:first-child,.table-scroll .standings-table th.row-number:first-child{padding-left:6px;padding-right:6px;text-align:center}
+.standings-table .part-heading-label{display:block}
+.standings-table .part-sort-arrow{display:block;height:11px;line-height:11px;font-size:9px;color:var(--gold)}
+.standings-table .team>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+/* Allow the widest standings tab to fit on desktop, with other cards below
+   when a side-by-side arrangement would force scrolling. */
+#overview .standings-grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){
+  #overview .standings-grid{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -414,7 +436,7 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
   <div class="card"><h3 id="shitWallHeading">🚽 Shit Wall</h3><div id="shitWall" class="empty">Noch keine abgeschlossene Saison verfügbar.</div></div>
   <div class="card"><h3><span id="powerHeading">All-Time Power Ranking</span> <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
  </div>
- <div class="grid two" style="margin-top:14px">
+ <div class="grid two standings-grid" style="margin-top:14px">
   <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle · All-Time</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs & Consolation PO</button><button type="button" class="secondary" id="allTimeParticipation" aria-pressed="false">Championships, Playoffsteilnahmen und Klos</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
   <div class="card"><h3 id="weeklyRecordsHeading">Legendäre Wochen · All-Time</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
  </div>
@@ -749,8 +771,10 @@ function table(headers, rows, tableId = null, footer = '') {
   const firstLabel=typeof headers[0]==='string'?headers[0]:headers[0]?.label;
   const numbered=!['Platz','Pick'].includes(firstLabel);
   const participation=tableId==='allTimeParticipation';
-  const tableClass=[numbered?'numbered-table':'',participation?'participation-table':''].filter(Boolean).join(' ');
-  const cols=participation?'<colgroup><col class="part-rank"><col class="part-team"><col class="part-champ"><col class="part-playoffs"><col class="part-consolation"><col class="part-klos"><col class="part-seasons"></colgroup>':'';
+  const standings=tableId==='allTime'||tableId==='allTimePlayoffs';
+  const tableClass=[numbered?'numbered-table':'',participation?'participation-table':'',standings?'standings-table':'',tableId==='allTimePlayoffs'?'playoffs-table':''].filter(Boolean).join(' ');
+  const cols=participation?'<colgroup><col class="part-rank"><col class="part-team"><col class="part-champ"><col class="part-playoffs"><col class="part-consolation"><col class="part-klos"><col class="part-seasons"></colgroup>':
+    standings?'<colgroup><col class="stand-col-rank">'+headers.map(h=>'<col class="stand-col-'+esc(h.key)+'">').join('')+'</colgroup>':'';
   let rowNumber=0;
   const numberedRows=numbered?rows.replace(/<tr(?: class="[^"]*")?>/g,tag=>{
     const rank=tag.includes('former-team')?'<span class="dnp-badge" title="Ehemaliges Team – nicht mehr aktiv">DNP</span>':++rowNumber;
@@ -764,7 +788,7 @@ function table(headers, rows, tableId = null, footer = '') {
     const arrow = active ? (s.dir === -1 ? ' ▼' : ' ▲') : '';
     const click = (tableId && key) ? ` onclick="setSort('${tableId}', '${key}')"` : '';
     const cls = `${isNum ? 'num' : ''} ${key ? 'sortable' : ''}`.trim();
-    if(participation){
+    if(participation||standings){
       const direction=active?(s.dir===-1?'descending':'ascending'):'none';
       return `<th scope="col" class="${cls}" aria-sort="${direction}"${click}><span class="part-heading-label">${label}</span><span class="part-sort-arrow" aria-hidden="true">${arrow.trim()}</span></th>`;
     }
@@ -1354,9 +1378,25 @@ function sortParticipationRows(rows){
     return main||b.playoffAppearances-a.playoffAppearances||b.consolationAppearances-a.consolationAppearances||a.name.localeCompare(b.name,'de');
   });
 }
+// Match score rows to a completed official bracket result, using the bracket
+// identity as well as both team IDs. Count each scored week at most once.
+function confirmedPlayoffScoreGames(season,result){
+  const pair=[String(result.winnerId),String(result.loserId)].sort().join('|');
+  const weeks=new Map();
+  for(const g of season.games||[]){
+    if(!g.isPlayoff||!g.bracketMatch||!validGame(g)||g.bracketType!==result.bracketType)continue;
+    if([String(g.homeId),String(g.awayId)].sort().join('|')!==pair)continue;
+    const matchIdsKnown=g.bracketGameId!=null&&result.matchId!=null;
+    const sameMatch=matchIdsKnown?String(g.bracketGameId)===String(result.matchId):
+      g.bracketRound!=null&&result.round!=null&&Number(g.bracketRound)===Number(result.round);
+    if(!sameMatch||!Number.isInteger(Number(g.week)))continue;
+    weeks.set(Number(g.week),g);
+  }
+  return [...weeks.values()];
+}
 function withPlayoffStandings(teams,seasonList=activeseasons()){
   const identity=identityMap();
-  const byId=new Map(teams.map(t=>[String(t.id),{...t,poW:0,poL:0}]));
+  const byId=new Map(teams.map(t=>[String(t.id),{...t,poW:0,poL:0,poMissingScores:0}]));
   // Archive: inferred championship and consolation W/L. Sleeper: actual completed bracket outcomes.
   for(const s of seasonList){
     if(s.provider==='nfl-archive'){
@@ -1373,6 +1413,14 @@ function withPlayoffStandings(teams,seasonList=activeseasons()){
       if(!winner||!loser||winner===loser)continue;
       winner.w++;winner.gp++;winner.poW++;
       loser.l++;loser.gp++;loser.poL++;
+      const scoreGames=confirmedPlayoffScoreGames(s,result);
+      if(!scoreGames.length){winner.poMissingScores++;loser.poMissingScores++;}
+      for(const game of scoreGames){
+        const home=String(game.homeId)===String(result.winnerId)?winner:loser;
+        const away=home===winner?loser:winner;
+        home.pf+=Number(game.homeScore);home.pa+=Number(game.awayScore);
+        away.pf+=Number(game.awayScore);away.pa+=Number(game.homeScore);
+      }
     }
   }
   return Array.from(byId.values(),t=>({...t,winPct:t.gp?(t.w+.5*t.t)/t.gp:0}));
@@ -1401,15 +1449,20 @@ function renderAllTimeTable(teams){
     document.getElementById('allTime').innerHTML=sorted.length?table(headers,teamTableRows(sorted,t=>`<td>${teamCell(t)}</td><td class="num">${t.championships}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.toilets}</td><td class="num">${t.seasonsPlayed}</td>`),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
     return;
   }
+  const seasonList=activeseasons();
+  const hasSleeper=seasonList.some(s=>s.provider!=='nfl-archive');
+  const list=sortTeams(includePlayoffs?withPlayoffStandings(teams,seasonList):teams,sortState[tableId]);
   if(includePlayoffs){
-    const missing=activeseasons().some(s=>s.provider!=='nfl-archive'&&!Array.isArray(s.playoffResults));
-    note.textContent='Sleeper: bestätigte Playoffs · NFL.com: Playoff- und Consolation-Bilanzen aus Endplatzierungen abgeleitet · PF/PA nur Regular Season.'+(missing?' Playoff-Ergebnisse werden nach dem nächsten erfolgreichen Abgleich ergänzt.':'');
+    const hasArchive=seasonList.some(s=>s.provider==='nfl-archive');
+    const missing=seasonList.some(s=>s.provider!=='nfl-archive'&&!Array.isArray(s.playoffResults));
+    note.textContent=(hasSleeper?'PF/PA inkl. verfügbarer abgeschlossener Sleeper-Playoff- und Consolation-Spiele. ':'')+
+      (hasArchive?'NFL.com 2016–2022: Playoff-Bilanzen aus Endplatzierungen; PF/PA nur Regular Season (historische Playoff-Punkte fehlen). ':'')+
+      (missing||list.some(t=>t.poMissingScores>0)?'Fehlende Sleeper-Ergebnisse oder Punkte werden beim Abgleich ergänzt, soweit verfügbar.':'');
   }
-  const list=sortTeams(includePlayoffs?withPlayoffStandings(teams):teams,sortState[tableId]);
-  const headers=[{label:'Team',key:'name'},{label:'W-L-T',key:'w'},{label:'Win %',key:'winPct'}];
+  const headers=[{label:'Team',key:'name'},{label:'GP',key:'gp'},{label:'W-L-T',key:'w'},{label:'Win %',key:'winPct'}];
   if(includePlayoffs)headers.push({label:'PO W-L',key:'poW'});
-  headers.push({label:includePlayoffs?'PF (Reg.)':'PF',key:'pf'},{label:includePlayoffs?'PA (Reg.)':'PA',key:'pa'});
-  document.getElementById('allTime').innerHTML=list.length?table(headers,teamTableRows(list,t=>`<td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td>`),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
+  headers.push({label:includePlayoffs?(hasSleeper?'PF (inkl. PO)':'PF (Reg.)'):'PF',key:'pf'},{label:includePlayoffs?(hasSleeper?'PA (inkl. PO)':'PA (Reg.)'):'PA',key:'pa'});
+  document.getElementById('allTime').innerHTML=list.length?table(headers,teamTableRows(list,t=>`<td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td>`),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
 }
 
 function syncSeasonFilters(){
