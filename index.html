@@ -359,13 +359,14 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 .table-view-note{font-size:11px;line-height:1.45;color:var(--muted);margin:0 0 9px}
 @media(max-width:600px){.table-view-tabs button{flex:1;min-width:120px}}
 /* Stabile Spalten und mittig ausgerichtete Zahlen für die Teilnahme-Tabelle. */
-.table-scroll .participation-table{table-layout:fixed;width:100%;min-width:600px}
+.table-scroll .participation-table{table-layout:fixed;width:100%;min-width:684px}
 .participation-table .part-rank{width:40px}
 .participation-table .part-champ{width:110px}
 .participation-table .part-playoffs{width:75px}
 .participation-table .part-consolation{width:95px}
 .participation-table .part-klos{width:55px}
 .participation-table .part-seasons{width:66px}
+.participation-table .part-transfer{width:84px}
 .table-scroll .participation-table th,.table-scroll .participation-table td{padding-left:6px;padding-right:6px;vertical-align:middle}
 .table-scroll .participation-table th.num,.table-scroll .participation-table td.num{padding-left:6px;padding-right:6px;text-align:center;font-variant-numeric:tabular-nums}
 .table-scroll .participation-table thead th{padding-top:8px;padding-bottom:8px;font-size:11px;text-transform:none;letter-spacing:.1px;line-height:1.3;white-space:nowrap;vertical-align:top}
@@ -380,14 +381,15 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 .table-scroll .numbered-table tbody tr.former-team .logo{filter:saturate(.25)}
 .dnp-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:0;line-height:1.2;color:#bcc8bf;white-space:nowrap}
 /* Stable standings widths, centered numerical cells, and reserved sort indicators. */
-.table-scroll .standings-table{table-layout:fixed;width:100%;min-width:576px}
-.table-scroll .standings-table.playoffs-table{min-width:640px}
+.table-scroll .standings-table{table-layout:fixed;width:100%;min-width:660px}
+.table-scroll .standings-table.playoffs-table{min-width:724px}
 .standings-table .stand-col-rank{width:40px}
 .standings-table .stand-col-gp{width:48px}
 .standings-table .stand-col-w{width:80px}
 .standings-table .stand-col-winPct{width:58px}
 .standings-table .stand-col-poW{width:64px}
 .standings-table .stand-col-pf,.standings-table .stand-col-pa{width:96px}
+.standings-table .stand-col-transferTotal{width:84px}
 .table-scroll .standings-table td,.table-scroll .standings-table th{padding-left:6px;padding-right:6px;vertical-align:middle}
 .table-scroll .standings-table td.num,.table-scroll .standings-table th.num{padding-left:6px;padding-right:6px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .table-scroll .standings-table thead th{padding-top:8px;padding-bottom:8px;font-size:11px;text-transform:none;letter-spacing:.1px;line-height:1.3;white-space:nowrap;vertical-align:top}
@@ -398,16 +400,28 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 /* Allow the widest standings tab to fit on desktop, with other cards below
    when a side-by-side arrangement would force scrolling. */
 #overview .standings-grid{grid-template-columns:minmax(0,1fr)}
-@media(min-width:1100px){
-  #overview .standings-grid{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+@media(min-width:1180px){
+  #overview .standings-grid{grid-template-columns:minmax(0,2.55fr) minmax(0,1fr)}
 }
+/* Transfer statistics reuse the centered sortable standings layout. */
+.standings-table.transfer-table .stand-col-total{width:90px}
+.standings-table.transfer-table .stand-col-waivers,.standings-table.transfer-table .stand-col-freeAgents,.standings-table.transfer-table .stand-col-trades{width:100px}
+.table-scroll .standings-table.transfer-table{min-width:600px}
+#transferLeaders .table-scroll table{min-width:650px}
+#transferLeaders td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+#transferLeaders td:first-child,#transferLeaders td:nth-child(2){white-space:nowrap;overflow-wrap:normal}
+#transferLeaders .leader-name{display:block;color:var(--text);font-weight:600;line-height:1.35}
+#transferLeaders .leader-count{display:block;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+/* Reserve the same two-line heading height in the three standings views. */
+#allTime .part-heading-label{min-height:26px}
+#allTime .column-sublabel{display:block;font-size:9px;font-weight:600;line-height:11px;color:var(--muted);white-space:nowrap;letter-spacing:0}
 </style>
 </head>
 <body>
 <header>
  <div class="brand"><div class="mark" id="leagueLogo" style="overflow:hidden">🏈</div><div><div class="eyebrow">Fantasy Football • Archiv seit 2016 · NFL.com &amp; Sleeper</div><h1 id="leagueTitle">KjG Atzen LEGACY</h1><p class="sub">The KjG Atzen Hall of Fame</p></div></div>
  <nav>
-  <button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="records">Rekorde</button><button class="tab" data-page="rivalries">Nemesis (Sleeper)</button><button class="tab" data-page="seasons">Saisons</button><button class="tab" data-page="import">🔒 Daten importieren</button>
+  <button class="tab active" data-page="overview">Übersicht</button><button class="tab" data-page="records">Rekorde</button><button class="tab" data-page="rivalries">Nemesis (Sleeper)</button><button class="tab" data-page="transfers">Transfers (Sleeper)</button><button class="tab" data-page="seasons">Saisons</button><button class="tab" data-page="import">🔒 Daten importieren</button>
  </nav>
  <div class="sync-state" id="sleeperSync" role="status" aria-live="polite">Sleeper-Daten werden beim Start aktualisiert.</div>
 </header>
@@ -437,7 +451,7 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
   <div class="card"><h3><span id="powerHeading">All-Time Power Ranking</span> <span class="pill">Regular Season</span></h3><div id="power" class="empty">Wird nach dem Import berechnet.</div></div>
  </div>
  <div class="grid two standings-grid" style="margin-top:14px">
-  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle · All-Time</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs & Consolation PO</button><button type="button" class="secondary" id="allTimeParticipation" aria-pressed="false">Championships, Playoffsteilnahmen und Klos</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div></div>
+  <div class="card"><h3 id="allTimeHeading">Die ewige Tabelle · All-Time</h3><div class="table-view-tabs" role="group" aria-label="Ansicht der ewigen Tabelle"><button type="button" class="secondary" id="allTimeRegular" aria-pressed="true">Regular Season</button><button type="button" class="secondary" id="allTimePlayoffs" aria-pressed="false">Inkl. Playoffs & Consolation PO</button><button type="button" class="secondary" id="allTimeParticipation" aria-pressed="false">Championships, Playoffsteilnahmen und Klos</button></div><p class="table-view-note" id="allTimePlayoffNote" hidden></p><div id="allTime"><div class="empty">Noch keine Teams vorhanden.</div></div><p id="allTimeTransferNote" class="table-view-note" style="margin-top:8px"></p></div>
   <div class="card"><h3 id="weeklyRecordsHeading">Legendäre Wochen · All-Time</h3><div id="weeklyRecords" class="empty">Die höchsten und niedrigsten Scores erscheinen hier.</div></div>
  </div>
 </section>
@@ -476,6 +490,12 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
  <div class="controls season-picker"><label for="rivalrySeasonFilter">Saison auswählen</label><select id="rivalrySeasonFilter"><option value="all">Alle Sleeper-Saisons (All-Time)</option></select><span class="pill" id="rivalrySeasonCount">0 Duelle</span></div></div>
  <div class="card"><h3 id="rivalriesListHeading">Größte Rivalitäten · All-Time</h3><div id="rivalriesList" class="empty">Noch keine Matchups importiert.</div></div>
  <div class="card" style="margin-top:14px"><h3 id="matrixHeading">Head-to-Head Matrix · All-Time</h3><div id="matrix" class="empty">Die Matrix wird aus allen importierten Saisons erstellt.</div></div>
+</section>
+<section class="page" id="transfers">
+ <div class="section-head"><div><h2 id="transferHeading">Transfers (Sleeper) · All-Time</h2></div>
+ <div class="controls season-picker"><label for="transferSeasonFilter">Saison auswählen</label><select id="transferSeasonFilter"><option value="all">Alle Sleeper-Saisons (All-Time)</option></select><span class="pill" id="transferSeasonCount">0 Saisons</span></div></div>
+ <div class="card"><h3>Transfer-Ranking</h3><div id="transferStatus" class="table-view-note" role="status" aria-live="polite"></div><div id="transferTable"><div class="empty">Noch keine Transaktionsdaten verfügbar.</div></div><p class="table-view-note" style="margin-top:10px">Abgeschlossene Transaktionen der API-Wochen 1–18, inklusive Playoffs. Waiver und Free-Agent-Moves zählen jeweils einmal; Trades einmal je beteiligtem Team. Keine NFL.com-Archivdaten.</p></div>
+ <div class="card" id="transferLeadersCard" style="margin-top:14px" hidden><h3>Transfer-Leader je Saison</h3><div id="transferLeaders"></div></div>
 </section>
 <section class="page" id="seasons">
  <div class="section-head"><div><div class="eyebrow">The archives</div><h2 id="archiveHeading">Saison-Archiv · All-Time</h2><p>Jede Saison, jede Bilanz, jeder Champion.</p></div>
@@ -524,6 +544,8 @@ let seasons = loadDB().filter(s => !isArchiveYear(s.year)).map(s=>String(s.leagu
 let busy = false;
 let selectedYear = 'all';
 let rivalryYear = 'all';
+let transferYear = 'all';
+const transferFetchState=new Map();
 let allTimeView = 'regular';
 
 // Nur eine lokale Bedienungssperre für GitHub Pages – keine serverseitige Authentifizierung.
@@ -743,11 +765,13 @@ const sortState = {
   allTime: { key: 'winPct', dir: -1 },
   allTimePlayoffs: { key: 'winPct', dir: -1 },
   allTimeParticipation: { key: 'championships', dir: -1 },
-  teamStats: { key: 'w', dir: -1 }
+  teamStats: { key: 'w', dir: -1 },
+  transfers: { key: 'total', dir: -1 }
 };
 
 function sortTeams(list, state) {
   return Array.from(list).sort((a, b) => {
+    if(state.key==='transferTotal'&&(a.transferTotal==null)!==(b.transferTotal==null))return a.transferTotal==null?1:-1;
     const valA = state.key === 'avgPf' ? (a.regGp ? a.pf / a.regGp : 0) : a[state.key];
     const valB = state.key === 'avgPf' ? (b.regGp ? b.pf / b.regGp : 0) : b[state.key];
     if (typeof valA === 'string') return valA.localeCompare(valB) * state.dir;
@@ -771,9 +795,9 @@ function table(headers, rows, tableId = null, footer = '') {
   const firstLabel=typeof headers[0]==='string'?headers[0]:headers[0]?.label;
   const numbered=!['Platz','Pick'].includes(firstLabel);
   const participation=tableId==='allTimeParticipation';
-  const standings=tableId==='allTime'||tableId==='allTimePlayoffs';
-  const tableClass=[numbered?'numbered-table':'',participation?'participation-table':'',standings?'standings-table':'',tableId==='allTimePlayoffs'?'playoffs-table':''].filter(Boolean).join(' ');
-  const cols=participation?'<colgroup><col class="part-rank"><col class="part-team"><col class="part-champ"><col class="part-playoffs"><col class="part-consolation"><col class="part-klos"><col class="part-seasons"></colgroup>':
+  const standings=tableId==='allTime'||tableId==='allTimePlayoffs'||tableId==='transfers';
+  const tableClass=[numbered?'numbered-table':'',participation?'participation-table':'',standings?'standings-table':'',tableId==='allTimePlayoffs'?'playoffs-table':'',tableId==='transfers'?'transfer-table':''].filter(Boolean).join(' ');
+  const cols=participation?'<colgroup><col class="part-rank"><col class="part-team"><col class="part-champ"><col class="part-playoffs"><col class="part-consolation"><col class="part-klos"><col class="part-seasons"><col class="part-transfer"></colgroup>':
     standings?'<colgroup><col class="stand-col-rank">'+headers.map(h=>'<col class="stand-col-'+esc(h.key)+'">').join('')+'</colgroup>':'';
   let rowNumber=0;
   const numberedRows=numbered?rows.replace(/<tr(?: class="[^"]*")?>/g,tag=>{
@@ -790,7 +814,7 @@ function table(headers, rows, tableId = null, footer = '') {
     const cls = `${isNum ? 'num' : ''} ${key ? 'sortable' : ''}`.trim();
     if(participation||standings){
       const direction=active?(s.dir===-1?'descending':'ascending'):'none';
-      return `<th scope="col" class="${cls}" aria-sort="${direction}"${click}><span class="part-heading-label">${label}</span><span class="part-sort-arrow" aria-hidden="true">${arrow.trim()}</span></th>`;
+      return `<th scope="col" class="${cls}" aria-sort="${direction}"${click}><span class="part-heading-label">${label}${typeof h==='object'&&h.subLabel?'<small class="column-sublabel">'+esc(h.subLabel)+'</small>':''}</span><span class="part-sort-arrow" aria-hidden="true">${arrow.trim()}</span></th>`;
     }
     return `<th class="${cls}"${click}>${label}${arrow}</th>`;
   }).join('')}</tr></thead><tbody>${numberedRows}</tbody>${footer?'<tfoot>'+footer+'</tfoot>':''}</table></div><p class="mobile-table-hint">Tabelle bei Bedarf seitlich wischen.</p>`;
@@ -1373,6 +1397,7 @@ function participationStandings(teams,seasonList=activeseasons(),identity=identi
 function sortParticipationRows(rows){
   const state=sortState.allTimeParticipation;
   return [...rows].sort((a,b)=>{
+    if(state.key==='transferTotal'&&(a.transferTotal==null)!==(b.transferTotal==null))return a.transferTotal==null?1:-1;
     const x=a[state.key],y=b[state.key];
     const main=typeof x==='string'?x.localeCompare(y,'de')*state.dir:(x-y)*state.dir;
     return main||b.playoffAppearances-a.playoffAppearances||b.consolationAppearances-a.consolationAppearances||a.name.localeCompare(b.name,'de');
@@ -1426,6 +1451,11 @@ function withPlayoffStandings(teams,seasonList=activeseasons()){
   return Array.from(byId.values(),t=>({...t,winPct:t.gp?(t.w+.5*t.t)/t.gp:0}));
 }
 function renderAllTimeTable(teams){
+  const selectedSeasons=activeseasons();
+  const transfers=standingsTransferData(selectedSeasons);
+  const withTransfers=list=>list.map(t=>({...t,...(transfers.get(String(t.id))||{transferTotal:null,transferIncomplete:false})}));
+  const partial=[...transfers.values()].some(t=>t.transferIncomplete);
+  document.getElementById('allTimeTransferNote').textContent='Transfers: Sleeper, Wochen 1–18 inkl. Playoffs. — = keine Daten.'+(partial?' * = unvollständiger oder zuletzt gespeicherter Stand.':'');
   const includePlayoffs=allTimeView==='playoffs',showParticipation=allTimeView==='participation';
   const tableId=includePlayoffs?'allTimePlayoffs':'allTime';
   document.getElementById('allTimeRegular').setAttribute('aria-pressed',String(!includePlayoffs&&!showParticipation));
@@ -1436,22 +1466,24 @@ function renderAllTimeTable(teams){
   if(showParticipation){
     const seasonList=activeseasons();
     const {rows,pendingYears,pendingPlacements}=participationStandings(teams,seasonList);
-    const sorted=sortParticipationRows(rows);
+    const sorted=sortParticipationRows(withTransfers(rows));
     const missingSleeper=selectedYear==='all'&&!seasonList.some(s=>s.provider!=='nfl-archive');
     // Count qualifications, not played games; unknown brackets are not treated as certain zeros.
     note.textContent='Titel und Klos wie auf den beiden Walls; Playoff-Teilnahmen zählen ab der Qualifikation.'+
       (pendingYears.length?' Bracket-Teilnehmer noch nicht vollständig verfügbar: '+pendingYears.join(', ')+'.':'')+
       (pendingPlacements.length?' Endplatzierungen noch nicht vollständig verfügbar: '+pendingPlacements.join(', ')+'.':'')+
       (missingSleeper?' Sleeper-Teilnahmen werden nach erfolgreichem Abgleich ergänzt.':'');
-    const headers=[{label:'Team',key:'name'},{label:'Championships',key:'championships'},{label:'Playoffs',key:'playoffAppearances'},{label:'Consolation',key:'consolationAppearances'},{label:'Klos',key:'toilets'},{label:'Saisons',key:'seasonsPlayed'}];
+    const headers=[{label:'Team',key:'name'},{label:'Championships',key:'championships'},{label:'Playoffs',key:'playoffAppearances'},{label:'Consolation',key:'consolationAppearances'},{label:'Klos',key:'toilets'},{label:'Saisons',key:'seasonsPlayed'},{label:'Transfers',key:'transferTotal',subLabel:'(Sleeper)'}];
     const total=sorted.reduce((sum,t)=>({ch:sum.ch+t.championships,p:sum.p+t.playoffAppearances,c:sum.c+t.consolationAppearances,k:sum.k+t.toilets,s:sum.s+t.seasonsPlayed}),{ch:0,p:0,c:0,k:0,s:0});
-    const footer=`<tr><td class="num row-number"></td><th scope="row">Gesamt</th><th class="num">${total.ch}</th><th class="num">${total.p}</th><th class="num">${total.c}</th><th class="num">${total.k}</th><th class="num">${total.s}</th></tr>`;
-    document.getElementById('allTime').innerHTML=sorted.length?table(headers,teamTableRows(sorted,t=>`<td>${teamCell(t)}</td><td class="num">${t.championships}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.toilets}</td><td class="num">${t.seasonsPlayed}</td>`),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
+    const known=sorted.filter(t=>t.transferTotal!=null);
+    const transferSum={transferTotal:known.length?known.reduce((sum,t)=>sum+t.transferTotal,0):null,transferIncomplete:partial};
+    const footer=`<tr><td class="num row-number"></td><th scope="row">Gesamt</th><th class="num">${total.ch}</th><th class="num">${total.p}</th><th class="num">${total.c}</th><th class="num">${total.k}</th><th class="num">${total.s}</th><th class="num">${transferValue(transferSum)}</th></tr>`;
+    document.getElementById('allTime').innerHTML=sorted.length?table(headers,teamTableRows(sorted,t=>`<td>${teamCell(t)}</td><td class="num">${t.championships}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.toilets}</td><td class="num">${t.seasonsPlayed}</td><td class="num">${transferValue(t)}</td>`),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
     return;
   }
   const seasonList=activeseasons();
   const hasSleeper=seasonList.some(s=>s.provider!=='nfl-archive');
-  const list=sortTeams(includePlayoffs?withPlayoffStandings(teams,seasonList):teams,sortState[tableId]);
+  const list=sortTeams(withTransfers(includePlayoffs?withPlayoffStandings(teams,seasonList):teams),sortState[tableId]);
   if(includePlayoffs){
     const hasArchive=seasonList.some(s=>s.provider==='nfl-archive');
     const missing=seasonList.some(s=>s.provider!=='nfl-archive'&&!Array.isArray(s.playoffResults));
@@ -1461,8 +1493,8 @@ function renderAllTimeTable(teams){
   }
   const headers=[{label:'Team',key:'name'},{label:'GP',key:'gp'},{label:'W-L-T',key:'w'},{label:'Win %',key:'winPct'}];
   if(includePlayoffs)headers.push({label:'PO W-L',key:'poW'});
-  headers.push({label:includePlayoffs?(hasSleeper?'PF (inkl. PO)':'PF (Reg.)'):'PF',key:'pf'},{label:includePlayoffs?(hasSleeper?'PA (inkl. PO)':'PA (Reg.)'):'PA',key:'pa'});
-  document.getElementById('allTime').innerHTML=list.length?table(headers,teamTableRows(list,t=>`<td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td>`),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
+  headers.push({label:includePlayoffs?(hasSleeper?'PF (inkl. PO)':'PF (Reg.)'):'PF',key:'pf'},{label:includePlayoffs?(hasSleeper?'PA (inkl. PO)':'PA (Reg.)'):'PA',key:'pa'},{label:'Transfers',key:'transferTotal',subLabel:'(Sleeper)'});
+  document.getElementById('allTime').innerHTML=list.length?table(headers,teamTableRows(list,t=>`<td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${transferValue(t)}</td>`),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
 }
 
 function syncSeasonFilters(){
@@ -1617,6 +1649,7 @@ document.getElementById('teamStats').innerHTML = statsSorted.length
   : '<div class="empty">Noch keine Daten vorhanden.</div>';
 
   renderRivalries();
+  renderTransfers();
   renderSeasons();
   renderChips();
 }
@@ -1695,6 +1728,143 @@ function renderRivalries() {
     : '<div class="empty">Keine direkten Duelle für die gewählte Saison überliefert.</div>';
 }
 
+// Transfer history is keyed by Sleeper roster in a particular season. Only
+// completed transactions count, and a trade is one participation per roster.
+const TRANSFER_TYPES={waiver:'waivers',free_agent:'freeAgents',trade:'trades'};
+function summarizeTransfers(teams,transactions){
+  const counts=new Map(teams.filter(t=>t.rosterId!=null).map(t=>[String(t.rosterId),{rosterId:String(t.rosterId),waivers:0,freeAgents:0,trades:0}]));
+  const seen=new Set();
+  let unassigned=0;
+  for(const tx of transactions){
+    if(!tx||tx.status!=='complete'||!Object.hasOwn(TRANSFER_TYPES,tx.type))continue;
+    const id=String(tx.transaction_id??'');
+    if(!id){unassigned++;continue;}
+    if(seen.has(id))continue;
+    seen.add(id);
+    const involved=new Set(Array.isArray(tx.roster_ids)?tx.roster_ids.map(String):[]);
+    // In case of an incomplete API record, don't guess from the transaction creator.
+    if(!involved.size||[...involved].some(id=>!counts.has(id)))unassigned++;
+    for(const roster of involved){
+      const team=counts.get(roster);
+      if(team)team[TRANSFER_TYPES[tx.type]]++;
+    }
+  }
+  return {version:1,counts:[...counts.values()],unassigned,fetchedAt:new Date().toISOString()};
+}
+function transferSnapshot(s){
+  const snapshot=s.transferStats;
+  return snapshot?.version===1&&Array.isArray(snapshot.counts)&&snapshot.counts.every(r=>r&&r.rosterId!=null&&[r.waivers,r.freeAgents,r.trades].every(v=>Number.isSafeInteger(v)&&v>=0))?snapshot:null;
+}
+async function refreshSeasonTransfers(season){
+  const id=String(season.leagueId);
+  transferFetchState.set(id,'loading');
+  renderTransfers();
+  try{
+    const transactions=[];
+    for(let start=1;start<=18;start+=6){
+      const weeks=Array.from({length:Math.min(6,19-start)},(_,i)=>start+i);
+      const pages=await Promise.all(weeks.map(async week=>{
+        const data=await sleeper('/league/'+encodeURIComponent(id)+'/transactions/'+week);
+        if(!Array.isArray(data))throw new Error('Ungültige Transaktionsdaten in Woche '+week);
+        return data;
+      }));
+      transactions.push(...pages.flat());
+    }
+    const snapshot=summarizeTransfers(season.teams,transactions);
+    // Import operations are serialized by busy; don't replace another season's data.
+    if(!seasons.includes(season))return;
+    season.transferStats=snapshot;
+    saveDB();
+    transferFetchState.set(id,'ok');
+  }catch(error){
+    // A request failing in any week must never overwrite a previously complete snapshot.
+    transferFetchState.set(id,'error');
+    console.warn('Sleeper-Transfers nicht vollständig geladen:',season.year,error.message);
+  }finally{renderTransfers();renderAllTimeTable(aggregate().teams);}
+}
+function transferRows(seasonList,identity=identityMap()){
+  const byId=new Map();
+  for(const s of [...seasonList].sort((a,b)=>a.year-b.year)){
+    const snapshot=transferSnapshot(s);
+    if(!snapshot)continue;
+    const counts=new Map(snapshot.counts.map(r=>[String(r.rosterId),r]));
+    for(const t of s.teams||[]){
+      const c=counts.get(String(t.rosterId));
+      if(!c)continue;
+      const id=identity.resolve(t.id), profile=identity.profiles.get(id)||t;
+      const row=byId.get(id)||{id,name:profile.name||t.name,owner:profile.owner||t.owner||'',logo:profile.logo||t.logo||'',waivers:0,freeAgents:0,trades:0,total:0};
+      row.waivers+=c.waivers;row.freeAgents+=c.freeAgents;row.trades+=c.trades;
+      row.total=row.waivers+row.freeAgents+row.trades;
+      byId.set(id,row);
+    }
+  }
+  return [...byId.values()];
+}
+// The same transfer count is shown in all standings views, including the
+// playoff/regular-season views. It is not a game-stat denominator.
+function standingsTransferData(seasonList,identity=identityMap()){
+  const data=new Map();
+  for(const s of seasonList.filter(seasonHasDetails)){
+    const snap=transferSnapshot(s);
+    const counts=new Map((snap?.counts||[]).map(r=>[String(r.rosterId),r]));
+    for(const t of s.teams||[]){
+      const id=identity.resolve(t.id);
+      if(!data.has(id))data.set(id,{transferTotal:null,transferIncomplete:false});
+      const row=data.get(id),c=counts.get(String(t.rosterId));
+      if(c){
+        row.transferTotal=(row.transferTotal??0)+c.waivers+c.freeAgents+c.trades;
+      }
+      if(!c||snap?.unassigned>0||transferFetchState.get(String(s.leagueId))==='error')row.transferIncomplete=true;
+    }
+  }
+  return data;
+}
+function transferValue(t){
+  return t.transferTotal==null?'—':fmt(t.transferTotal)+(t.transferIncomplete?'*':'');
+}
+function sortTransferRows(rows){
+  const {key,dir}=sortState.transfers;
+  return [...rows].sort((a,b)=>{
+    const main=key==='name'?a.name.localeCompare(b.name,'de')*dir:(a[key]-b[key])*dir;
+    return main||b.total-a.total||a.name.localeCompare(b.name,'de');
+  });
+}
+function transferLeaderCell(rows,key){
+  const max=Math.max(0,...rows.map(t=>t[key]));
+  if(!max)return '<span class="muted">—</span>';
+  const tied=rows.filter(t=>t[key]===max).map(t=>t.name).sort((a,b)=>a.localeCompare(b,'de'));
+  return '<span class="leader-name">'+esc(tied.join(' / '))+'</span><span class="leader-count">'+fmt(max)+'</span>';
+}
+function renderTransfers(){
+  const available=seasons.filter(s=>seasonHasDetails(s)).sort((a,b)=>b.year-a.year);
+  const years=[...new Set(available.map(s=>String(s.year)))];
+  if(transferYear!=='all'&&!years.includes(transferYear))transferYear='all';
+  const selector=document.getElementById('transferSeasonFilter');
+  selector.innerHTML='<option value="all">Alle Sleeper-Saisons (All-Time)</option>'+years.map(y=>'<option value="'+esc(y)+'">Saison '+esc(seasonYearLabel(y))+'</option>').join('');
+  selector.value=transferYear;
+  const list=transferYear==='all'?available:available.filter(s=>String(s.year)===transferYear);
+  document.getElementById('transferHeading').textContent='Transfers (Sleeper) · '+(transferYear==='all'?'All-Time':'Saison '+seasonYearLabel(transferYear));
+  const loaded=list.filter(s=>transferSnapshot(s));
+  document.getElementById('transferSeasonCount').textContent=loaded.length+' von '+list.length+' Saisons';
+  const missing=list.filter(s=>!transferSnapshot(s)).map(s=>s.year);
+  const loading=list.filter(s=>transferFetchState.get(String(s.leagueId))==='loading').map(s=>s.year);
+  const stale=list.filter(s=>transferSnapshot(s)&&transferFetchState.get(String(s.leagueId))==='error').map(s=>s.year);
+  const incomplete=loaded.filter(s=>transferSnapshot(s).unassigned>0).map(s=>s.year);
+  document.getElementById('transferStatus').textContent=[
+    loading.length?'Transfers werden aktualisiert: '+loading.join(', ')+'.':'',
+    missing.length?'Noch keine vollständigen Transaktionsdaten: '+missing.join(', ')+'. Diese Saisons fehlen in der Summe.':'',
+    stale.length?'Letzter gespeicherter Stand: '+stale.join(', ')+'.':'',
+    incomplete.length?'Nicht alle Transaktionen zuordenbar: '+incomplete.join(', ')+'.':''
+  ].filter(Boolean).join(' ');
+  const identity=identityMap(), rows=sortTransferRows(transferRows(list,identity));
+  const headers=[{label:'Team',key:'name'},{label:'Gesamt',key:'total'},{label:'Waiver',key:'waivers'},{label:'Free Agents',key:'freeAgents'},{label:'Trades',key:'trades'}];
+  document.getElementById('transferTable').innerHTML=rows.length?table(headers,rows.map(t=>`<tr><td>${teamCell(t)}</td><td class="num"><strong>${fmt(t.total)}</strong></td><td class="num">${fmt(t.waivers)}</td><td class="num">${fmt(t.freeAgents)}</td><td class="num">${fmt(t.trades)}</td></tr>`).join(''),'transfers'):'<div class="empty">Noch keine Transaktionsdaten verfügbar.</div>';
+  document.getElementById('transferLeadersCard').hidden=transferYear!=='all'||!loaded.length;
+  document.getElementById('transferLeaders').innerHTML=loaded.length?table([{label:'Saison',align:'text'},{label:'Gesamt',align:'text'},{label:'Waiver',align:'text'},{label:'Free Agents',align:'text'},{label:'Trades',align:'text'}],loaded.map(s=>{
+    const seasonRows=transferRows([s],identity);
+    return `<tr><td><strong>${esc(seasonYearLabel(s.year))}</strong></td>${['total','waivers','freeAgents','trades'].map(key=>'<td>'+transferLeaderCell(seasonRows,key)+'</td>').join('')}</tr>`;
+  }).join('')):'';
+}
 function renderSeasons() {
   const el=document.getElementById('seasonArchive');
   const sorted=activeseasons().sort((a,b)=>b.year-a.year);
@@ -1752,6 +1922,7 @@ async function importSeason({automatic=false}={}) {
   if (btn) btn.disabled = true;
   setSync('Sleeper · Daten werden aktualisiert …');
   let importedCount = 0;
+  const transferQueue=[];
 
   try {
     const seen = new Set();
@@ -1836,7 +2007,9 @@ async function importSeason({automatic=false}={}) {
       const playoffParticipation=confirmedPlayoffParticipation(brackets,rosterOwnerMap);
       const lastPlace=resolveSeasonLoser(league,brackets,rosters,rosterOwnerMap,regularStandingsVerified);
 
+const previous=seasons.find(s=>String(s.leagueId)===String(league.league_id));
 const seasonObj = {
+  ...(previous&&transferSnapshot(previous)?{transferStats:transferSnapshot(previous)}:{}),
   leagueId: String(league.league_id),
   year,
   name: league.name,
@@ -1857,6 +2030,8 @@ const seasonObj = {
 };
       seasons = seasons.filter(s => String(s.leagueId) !== seasonObj.leagueId && Number(s.year) !== year);
       seasons.push(seasonObj);
+      transferQueue.push(seasonObj);
+      transferFetchState.set(seasonObj.leagueId,'loading');
       importedCount++;
       // Publish each complete season immediately. Older cached seasons survive later failures.
       saveDB();
@@ -1874,6 +2049,8 @@ const seasonObj = {
     setSync(seasons.length ? 'Sleeper · Aktualisierung unvollständig – vorhandene Daten bleiben sichtbar.' : 'Sleeper · nicht erreichbar – NFL.com-Archiv bleibt verfügbar.', 'error');
     if (status) status.textContent = 'Fehler beim Import: ' + err.message;
   } finally {
+    // Core league/score history is published first, even if transactions fail.
+    for(const season of transferQueue)await refreshSeasonTransfers(season);
     busy = false;
     if (btn) btn.disabled = false;
   }
@@ -1919,6 +2096,10 @@ document.getElementById('addSeason')?.addEventListener('click', () => importSeas
 document.getElementById('rivalrySeasonFilter')?.addEventListener('change',e=>{
   rivalryYear=e.target.value;
   renderRivalries();
+});
+document.getElementById('transferSeasonFilter').addEventListener('change',e=>{
+  transferYear=String(e.target.value);
+  renderTransfers();
 });
 for(const id of ['seasonFilter','recordsSeasonFilter','archiveSeasonFilter']){
   document.getElementById(id).addEventListener('change',e=>selectSharedSeason(e.target.value));
