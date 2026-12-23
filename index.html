@@ -373,6 +373,12 @@ th.row-number,td.row-number{width:40px;min-width:40px;max-width:40px;padding-lef
 .participation-table .part-heading-label{display:block}
 .participation-table .part-sort-arrow{display:block;height:11px;line-height:11px;font-size:9px;color:var(--gold)}
 .participation-table .team>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+/* Ehemalige Teams bleiben im All-Time-Archiv erhalten, aber außerhalb der aktiven Rangliste. */
+.table-scroll .numbered-table tbody tr.former-team td{background:#242d28;color:var(--muted)}
+.table-scroll .numbered-table tbody tr.former-team:hover td{background:#303a34}
+.table-scroll .numbered-table tbody tr.former-team-start td{border-top:2px solid #637267}
+.table-scroll .numbered-table tbody tr.former-team .logo{filter:saturate(.25)}
+.dnp-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:0;line-height:1.2;color:#bcc8bf;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -708,8 +714,8 @@ function seasonPointRecords(seasonList,identity,excludedIds){
 }
 
 const sortState = {
-  allTime: { key: 'w', dir: -1 },
-  allTimePlayoffs: { key: 'w', dir: -1 },
+  allTime: { key: 'winPct', dir: -1 },
+  allTimePlayoffs: { key: 'winPct', dir: -1 },
   allTimeParticipation: { key: 'championships', dir: -1 },
   teamStats: { key: 'w', dir: -1 }
 };
@@ -742,7 +748,10 @@ function table(headers, rows, tableId = null, footer = '') {
   const tableClass=[numbered?'numbered-table':'',participation?'participation-table':''].filter(Boolean).join(' ');
   const cols=participation?'<colgroup><col class="part-rank"><col class="part-team"><col class="part-champ"><col class="part-playoffs"><col class="part-consolation"><col class="part-klos"><col class="part-seasons"></colgroup>':'';
   let rowNumber=0;
-  const numberedRows=numbered?rows.replace(/<tr>/g,()=>`<tr><td class="num row-number">${++rowNumber}</td>`):rows;
+  const numberedRows=numbered?rows.replace(/<tr(?: class="[^"]*")?>/g,tag=>{
+    const rank=tag.includes('former-team')?'<span class="dnp-badge" title="Ehemaliges Team – nicht mehr aktiv">DNP</span>':++rowNumber;
+    return `${tag}<td class="num row-number">${rank}</td>`;
+  }):rows;
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="Statistiktabelle, horizontal scrollbar" style="overflow-x:auto"><table${tableClass?' class="'+tableClass+'"':''}>${cols}<thead><tr>${numbered?'<th scope="col" class="num row-number">#</th>':''}${headers.map((h, i) => {
     const label = typeof h === 'string' ? h : h.label;
     const key = typeof h === 'object' ? h.key : null;
@@ -757,6 +766,17 @@ function table(headers, rows, tableId = null, footer = '') {
     }
     return `<th class="${cls}"${click}>${label}${arrow}</th>`;
   }).join('')}</tr></thead><tbody>${numberedRows}</tbody>${footer?'<tfoot>'+footer+'</tfoot>':''}</table></div><p class="mobile-table-hint">Tabelle bei Bedarf seitlich wischen.</p>`;
+}
+
+// Preserve the chosen sort within each group. Former teams are unranked only
+// in the All-Time view; historical season standings retain their actual ranks.
+function teamTableRows(list, renderCells, identity=identityMap()){
+  const formerIds=new Set(['archive:allstars','archive:blacksheeps'].map(id=>identity.resolve(id)));
+  const isFormer=t=>selectedYear==='all'&&formerIds.has(identity.resolve(t.id));
+  const active=list.filter(t=>!isFormer(t));
+  const former=list.filter(isFormer);
+  return active.map(t=>`<tr>${renderCells(t)}</tr>`).join('')+
+    former.map((t,i)=>`<tr class="former-team${i===0?' former-team-start':''}">${renderCells(t)}</tr>`).join('');
 }
 
 function teamCell(t) {
@@ -1374,7 +1394,7 @@ function renderAllTimeTable(teams){
     const headers=[{label:'Team',key:'name'},{label:'Championships',key:'championships'},{label:'Playoffs',key:'playoffAppearances'},{label:'Consolation',key:'consolationAppearances'},{label:'Klos',key:'toilets'},{label:'Saisons',key:'seasonsPlayed'}];
     const total=sorted.reduce((sum,t)=>({ch:sum.ch+t.championships,p:sum.p+t.playoffAppearances,c:sum.c+t.consolationAppearances,k:sum.k+t.toilets,s:sum.s+t.seasonsPlayed}),{ch:0,p:0,c:0,k:0,s:0});
     const footer=`<tr><td class="num row-number"></td><th scope="row">Gesamt</th><th class="num">${total.ch}</th><th class="num">${total.p}</th><th class="num">${total.c}</th><th class="num">${total.k}</th><th class="num">${total.s}</th></tr>`;
-    document.getElementById('allTime').innerHTML=sorted.length?table(headers,sorted.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.championships}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.toilets}</td><td class="num">${t.seasonsPlayed}</td></tr>`).join(''),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
+    document.getElementById('allTime').innerHTML=sorted.length?table(headers,teamTableRows(sorted,t=>`<td>${teamCell(t)}</td><td class="num">${t.championships}</td><td class="num">${t.playoffAppearances}</td><td class="num">${t.consolationAppearances}</td><td class="num">${t.toilets}</td><td class="num">${t.seasonsPlayed}</td>`),'allTimeParticipation',footer):'<div class="empty">Noch keine Teams vorhanden.</div>';
     return;
   }
   if(includePlayoffs){
@@ -1385,7 +1405,7 @@ function renderAllTimeTable(teams){
   const headers=[{label:'Team',key:'name'},{label:'W-L-T',key:'w'},{label:'Win %',key:'winPct'}];
   if(includePlayoffs)headers.push({label:'PO W-L',key:'poW'});
   headers.push({label:includePlayoffs?'PF (Reg.)':'PF',key:'pf'},{label:includePlayoffs?'PA (Reg.)':'PA',key:'pa'});
-  document.getElementById('allTime').innerHTML=list.length?table(headers,list.map(t=>`<tr><td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td></tr>`).join(''),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
+  document.getElementById('allTime').innerHTML=list.length?table(headers,teamTableRows(list,t=>`<td>${teamCell(t)}</td><td class="num">${t.w}-${t.l}-${t.t}</td><td class="num">${(t.winPct*100).toFixed(1)}%</td>${includePlayoffs?`<td class="num">${t.poW}-${t.poL}</td>`:''}<td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td>`),tableId):'<div class="empty">Noch keine Teams vorhanden.</div>';
 }
 
 function syncSeasonFilters(){
@@ -1534,7 +1554,7 @@ document.getElementById('teamStats').innerHTML = statsSorted.length
         { label: 'PA', key: 'pa' },
         { label: 'Ø PF', key: 'avgPf' }
       ],
-      statsSorted.map(t => `<tr><td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${fmtDec(t.regGp ? t.pf / t.regGp : 0)}</td></tr>`).join(''),
+      teamTableRows(statsSorted,t => `<td>${teamCell(t)}</td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${fmtDec(t.pf)}</td><td class="num">${fmtDec(t.pa)}</td><td class="num">${fmtDec(t.regGp ? t.pf / t.regGp : 0)}</td>`),
       'teamStats'
     )
   : '<div class="empty">Noch keine Daten vorhanden.</div>';
